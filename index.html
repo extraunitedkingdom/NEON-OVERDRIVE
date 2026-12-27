@@ -24,14 +24,15 @@ const material=(c,m=.25,r=.55)=>new T.MeshStandardMaterial({color:c,metalness:m,
 const basicC=new T.MeshBasicMaterial({color:0x29eaff}),basicP=new T.MeshBasicMaterial({color:0xff39c5}),road=material(0x101c2c,.4,.4);
 function cube(w,h,d,mat,x,y,z,parent=scene){let o=new T.Mesh(new T.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 cube(1000,2,1500,material(0x070e1b),0,-10,-500);
-const trackX=z=>18*Math.sin((z+40)/155)+7*Math.sin(z/67);
+const turnBlend=(z,a,b)=>{const t=T.MathUtils.clamp((a-z)/(a-b),0,1);return t*t*(3-2*t)};
+const trackX=z=>72*turnBlend(z,-165,-235)-92*turnBlend(z,-390,-465)+70*turnBlend(z,-650,-725)+5*Math.sin(z/105);
 const trackSlope=z=>(trackX(z-1)-trackX(z+1))/2;
 // Smooth continuous road ribbon: dense samples remove the angular joins between old road slabs.
 function buildRibbon(zStart,zEnd,width,materialObj,samples=900,y=-3){
  const positions=[],indices=[];
  for(let i=0;i<=samples;i++){const z=zStart+(zEnd-zStart)*i/samples,x=trackX(z),s=trackSlope(z),inv=1/Math.sqrt(1+s*s),px=inv,pz=s*inv;
  positions.push(x-px*width/2,y,z-pz*width/2,x+px*width/2,y,z+pz*width/2);
- if(i<samples){const a=i*2;indices.push(a,a+2,a+1,a+1,a+2,a+3)}
+ if(i<samples){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();const mesh=new T.Mesh(g,materialObj);mesh.receiveShadow=true;scene.add(mesh);return mesh;
 }
