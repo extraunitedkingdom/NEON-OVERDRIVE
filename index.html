@@ -72,7 +72,7 @@ for(let i=0;i<coursePoints.length-1;i++){
  const a=coursePoints[i],b=coursePoints[i+1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),yaw=Math.atan2(dx,-dz),midX=(a.x+b.x)/2,midZ=(a.z+b.z)/2;
  courseSegments.push({a,b,dx,dz,len,yaw});
  const surface=cube(COURSE_WIDTH,.85,len+4,road,midX,-2.82,midZ);surface.rotation.y=yaw;
- for(const side of [-1,1]){const wx=Math.cos(yaw)*(side*(COURSE_WIDTH/2+1)),wz=-Math.sin(yaw)*(side*(COURSE_WIDTH/2+1));const wall=cube(1,18,len+4,wallMat,midX+wx,6.2,midZ+wz);wall.rotation.y=yaw;const edge=cube(1.2,.22,len+4,side<0?basicP:basicC,midX+wx,15.3,midZ+wz);edge.rotation.y=yaw;}
+ const wallLength=Math.max(0,len-COURSE_WIDTH);for(const side of [-1,1]){const wx=Math.cos(yaw)*(side*(COURSE_WIDTH/2+1)),wz=-Math.sin(yaw)*(side*(COURSE_WIDTH/2+1));if(wallLength>4){const wall=cube(1,18,wallLength,wallMat,midX+wx,6.2,midZ+wz);wall.rotation.y=yaw;const edge=cube(1.2,.22,wallLength,side<0?basicP:basicC,midX+wx,15.3,midZ+wz);edge.rotation.y=yaw;}}
  // Direction arrows repeat along every straight, always pointing toward the next 90-degree turn.
  const dir=new T.Vector3(dx/len,0,dz/len);for(let d=28;d<len-10;d+=42){const p=a.clone().addScaledVector(dir,d);const arrow=new T.ArrowHelper(dir,new T.Vector3(p.x,.35,p.z),17,0x35eaff,5,3.2);scene.add(arrow)}
 }
