@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.5.1.5</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.5.1.6</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,13 +28,15 @@
 </style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.5.1.5</b></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.5.1.6</b></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button><button class="pad vup" data-k="e">ALT ↑</button><button class="pad vdown" data-k="q">ALT ↓</button></div>
 <div id="modal"><div id="dialog"></div></div>
 <section id="garageView" aria-label="Vehicle garage"><div id="garageStage"></div><div id="garageTop"><div id="garageTitle">GARAGE<small>VEHICLE SHOWROOM / 360° VIEW</small></div><button id="garageBack">← BACK</button></div><div id="garageVehicle"><strong>YORU-01 HOVER GT</strong><small>CURRENTLY EQUIPPED VEHICLE</small></div><div id="garageControls"><div id="garageHelp">DRAG：ROTATE　・　WHEEL / PINCH：ZOOM</div><button id="garageReset">RESET VIEW</button></div></section>
 <script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+window.__NEON_BOOT_READY__=false;
+try{
 const $=id=>document.getElementById(id),scene=new T.Scene();scene.background=new T.Color(0x050b18);scene.fog=new T.FogExp2(0x10263b,.00024);
 const camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,4200),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('world').appendChild(renderer.domElement);
 scene.add(new T.HemisphereLight(0x9bdcff,0x111322,1.8));const sun=new T.DirectionalLight(0xa4caff,2);sun.position.set(-70,120,50);sun.castShadow=true;scene.add(sun);const cyan=new T.PointLight(0x16dfff,100,100);cyan.position.set(0,24,-35);scene.add(cyan);const pink=new T.PointLight(0xff31b6,85,110);pink.position.set(45,30,-90);scene.add(pink);
@@ -56,6 +58,13 @@ let prevT=null,transportRight=null,transportUp=null;
 for(let i=0;i<=routeSampleCount;i++){const t=i/routeSampleCount,center=routeCurve.getPointAt(t),tangent=routeCurve.getTangentAt(t).normalize();if(!prevT){transportRight=new T.Vector3().crossVectors(tangent,new T.Vector3(0,1,0)).normalize();if(transportRight.lengthSq()<.01)transportRight.set(1,0,0);transportUp=new T.Vector3().crossVectors(transportRight,tangent).normalize()}else{const axis=new T.Vector3().crossVectors(prevT,tangent),len=axis.length();if(len>1e-7){axis.normalize();const q=new T.Quaternion().setFromAxisAngle(axis,Math.atan2(len,T.MathUtils.clamp(prevT.dot(tangent),-1,1)));transportRight.applyQuaternion(q);transportUp.applyQuaternion(q)}}const bank=routeBankAt(t),qBank=new T.Quaternion().setFromAxisAngle(tangent,bank),right=transportRight.clone().applyQuaternion(qBank).normalize(),up=transportUp.clone().applyQuaternion(qBank).normalize();routeSamples.push({center,tangent,right,up,bank,distance:routeTotal*t,t});prevT=tangent.clone()}
 const coursePoints=routeSamples.map(p=>p.center);
 for(let i=0;i<routeSamples.length-1;i++){const a=routeSamples[i],b=routeSamples[i+1],v=b.center.clone().sub(a.center);courseSegments.push({a:a.center,b:b.center,dx:v.x,dy:v.y,dz:v.z,len:v.length(),startDistance:a.distance,endDistance:b.distance,frame:a})}
+ // Spatial index for city placement: avoid scanning the entire 20 km route for every building.
+ const CITY_CLEARANCE_CELL=128,cityCourseGrid=new Map();
+ function cityGridKey(x,z){return x+','+z}
+ for(let i=0;i<courseSegments.length;i++){
+  const seg=courseSegments[i],minX=Math.floor(Math.min(seg.a.x,seg.b.x)/CITY_CLEARANCE_CELL),maxX=Math.floor(Math.max(seg.a.x,seg.b.x)/CITY_CLEARANCE_CELL),minZ=Math.floor(Math.min(seg.a.z,seg.b.z)/CITY_CLEARANCE_CELL),maxZ=Math.floor(Math.max(seg.a.z,seg.b.z)/CITY_CLEARANCE_CELL);
+  for(let gx=minX;gx<=maxX;gx++)for(let gz=minZ;gz<=maxZ;gz++){const key=cityGridKey(gx,gz);let bucket=cityCourseGrid.get(key);if(!bucket)cityCourseGrid.set(key,bucket=[]);bucket.push(i)}
+ }
 function routeSampleAt(distance){const d=T.MathUtils.clamp(distance,0,routeTotal),v=d/routeTotal*routeSampleCount,i=Math.min(routeSampleCount-1,Math.floor(v)),f=v-i,a=routeSamples[i],b=routeSamples[i+1],n=(x,y)=>x.clone().lerp(y,f).normalize();return{center:a.center.clone().lerp(b.center,f),tangent:n(a.tangent,b.tangent),right:n(a.right,b.right),up:n(a.up,b.up),bank:T.MathUtils.lerp(a.bank,b.bank,f),distance:d,t:d/routeTotal}}
 const COURSE_SECTIONS=[
  {name:'HIGH-SPEED START',from:0,to:.08},
@@ -175,11 +184,11 @@ const cityLandmarkSpots=[
 ];
 function cityCourseClearance(x,z){
  let nearest=Infinity;
- for(const seg of courseSegments){
-  const den=seg.dx*seg.dx+seg.dz*seg.dz;
-  const t=T.MathUtils.clamp(((x-seg.a.x)*seg.dx+(z-seg.a.z)*seg.dz)/den,0,1);
-  const px=seg.a.x+seg.dx*t,pz=seg.a.z+seg.dz*t;
-  nearest=Math.min(nearest,Math.hypot(x-px,z-pz));
+ const gx=Math.floor(x/CITY_CLEARANCE_CELL),gz=Math.floor(z/CITY_CLEARANCE_CELL),seen=new Set();
+ // Two neighboring cells cover the maximum building clearance radius with margin.
+ for(let ox=-2;ox<=2;ox++)for(let oz=-2;oz<=2;oz++){
+  const bucket=cityCourseGrid.get(cityGridKey(gx+ox,gz+oz));if(!bucket)continue;
+  for(const index of bucket){if(seen.has(index))continue;seen.add(index);const seg=courseSegments[index],den=seg.dx*seg.dx+seg.dz*seg.dz,t=T.MathUtils.clamp(((x-seg.a.x)*seg.dx+(z-seg.a.z)*seg.dz)/den,0,1),px=seg.a.x+seg.dx*t,pz=seg.a.z+seg.dz*t;nearest=Math.min(nearest,Math.hypot(x-px,z-pz))}
  }
  return nearest;
 }
@@ -542,4 +551,14 @@ if(started&&!garageActive&&!paused&&racePhase==='racing'){
 if(started)updateEngineAudio(!paused&&!garageActive&&racePhase==='racing',boostingLastFrame&&!garageActive&&racePhase==='racing');else updateEngineAudio(false,false);
 updatePlasmaEffects(dt,t,started&&!paused&&!garageActive&&boostingLastFrame);if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').classList.remove('on')}renderer.render(garageActive?garageScene:scene,garageActive?garageCamera:camera)}
 reset();animate();
+window.__NEON_BOOT_READY__=true;
+}catch(error){
+ console.error('NEON OVERDRIVE boot failed:',error);
+ const panel=document.createElement('div');
+ panel.style.cssText='position:fixed;z-index:9999;inset:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;background:#071426f2;border:1px solid #ff6488;color:#f4f8ff;font:14px/1.8 sans-serif;text-align:center;overflow:auto';
+ const heading=document.createElement('h2');heading.textContent='GAME INITIALIZATION ERROR';heading.style.color='#ff7896';
+ const message=document.createElement('pre');message.textContent=String(error&&error.stack||error);message.style.cssText='max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd4df;font-size:11px;text-align:left';
+ const reload=document.createElement('button');reload.textContent='ページを再読み込み';reload.style.cssText='margin-top:18px;padding:12px 22px;background:#123b53;color:white;border:1px solid #42d9f5;border-radius:7px;cursor:pointer';reload.onclick=()=>location.reload();
+ panel.append(heading,document.createTextNode('初期化中にエラーが発生しました。下記の内容を開発時の診断に使用できます。'),message,reload);document.body.appendChild(panel);
+}
 </script></body></html>
