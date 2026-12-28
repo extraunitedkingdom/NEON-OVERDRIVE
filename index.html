@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.1.1</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.1.2</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,7 +28,7 @@
 #fpsMonitor{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:5;padding:6px 9px;border:1px solid #42eaff66;border-radius:5px;background:#041326d9;color:#52f0ff;font:700 12px Orbitron;letter-spacing:1px;text-shadow:0 0 9px #22dfff88;pointer-events:none;backdrop-filter:blur(6px)}#fpsMonitor span{color:#eafaff}#fpsMonitor.low{color:#ffbd55;border-color:#ffbd5588;text-shadow:0 0 9px #ff9c5588}@media(max-width:700px){#fpsMonitor{top:10px;font-size:10px;padding:5px 7px}}\n</style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.1.1</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.1.2</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button><button class="pad vup" data-k="e">ALT ↑</button><button class="pad vdown" data-k="q">ALT ↓</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -129,12 +129,17 @@ const BUILDING_COLLISION_CELL=256,buildingCollisionGrid=new Map();
 function buildingCollisionKey(x,z){return Math.floor(x/BUILDING_COLLISION_CELL)+','+Math.floor(z/BUILDING_COLLISION_CELL)}
 function registerBuildingCollider(b){
  buildingColliders.push(b);
- const minX=Math.floor((b.minX-3)/BUILDING_COLLISION_CELL),maxX=Math.floor((b.maxX+3)/BUILDING_COLLISION_CELL),minZ=Math.floor((b.minZ-3)/BUILDING_COLLISION_CELL),maxZ=Math.floor((b.maxZ+3)/BUILDING_COLLISION_CELL);
+ const c=Math.cos(b.yaw||0),sn=Math.sin(b.yaw||0),ex=Math.abs(c)*b.w*.5+Math.abs(sn)*b.d*.5+4,ez=Math.abs(sn)*b.w*.5+Math.abs(c)*b.d*.5+4;
+ const minX=Math.floor((b.x-ex)/BUILDING_COLLISION_CELL),maxX=Math.floor((b.x+ex)/BUILDING_COLLISION_CELL),minZ=Math.floor((b.z-ez)/BUILDING_COLLISION_CELL),maxZ=Math.floor((b.z+ez)/BUILDING_COLLISION_CELL);
  for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++){const key=buildingCollisionKey(x*BUILDING_COLLISION_CELL,z*BUILDING_COLLISION_CELL);let bucket=buildingCollisionGrid.get(key);if(!bucket)buildingCollisionGrid.set(key,bucket=[]);bucket.push(b)}
 }
 function hitsBuilding(p){
  const bucket=buildingCollisionGrid.get(buildingCollisionKey(p.x,p.z));if(!bucket)return false;
- for(const b of bucket)if(p.y<=b.top&&p.y>=b.bottom&&p.x>b.minX-3&&p.x<b.maxX+3&&p.z>b.minZ-3&&p.z<b.maxZ+3)return true;
+ for(const b of bucket){
+  if(p.y>b.top||p.y<b.bottom)continue;
+  const dx=p.x-b.x,dz=p.z-b.z,c=Math.cos(b.yaw||0),sn=Math.sin(b.yaw||0),lx=dx*c-dz*sn,lz=dx*sn+dz*c;
+  if(Math.abs(lx)<b.w*.5+3&&Math.abs(lz)<b.d*.5+3)return true;
+ }
  return false;
 }
 
@@ -219,18 +224,28 @@ function cityCourseClearance(x,z){
  }
  return nearest;
 }
-const CITY_BUILDING_CELL=96,cityBuildingGrid=new Map();
+const CITY_BUILDING_CELL=128,cityBuildingGrid=new Map();
 function cityBuildingKey(x,z){return Math.floor(x/CITY_BUILDING_CELL)+','+Math.floor(z/CITY_BUILDING_CELL)}
-function cityBuildingClear(x,z,radius){
- const gx=Math.floor(x/CITY_BUILDING_CELL),gz=Math.floor(z/CITY_BUILDING_CELL),reach=Math.ceil(radius/CITY_BUILDING_CELL)+1;
- for(let ox=-reach;ox<=reach;ox++)for(let oz=-reach;oz<=reach;oz++){
-  const bucket=cityBuildingGrid.get(cityBuildingKey((gx+ox)*CITY_BUILDING_CELL,(gz+oz)*CITY_BUILDING_CELL));if(!bucket)continue;
-  for(const b of bucket)if(Math.hypot(x-b.x,z-b.z)<radius+b.radius)return false;
+function cityOBBOverlap(a,b){
+ const ac=Math.cos(a.yaw),as=Math.sin(a.yaw),bc=Math.cos(b.yaw),bs=Math.sin(b.yaw),dx=b.x-a.x,dz=b.z-a.z,gap=3;
+ const axes=[[ac,-as],[as,ac],[bc,-bs],[bs,bc]];
+ for(const axis of axes){
+  const [ax,az]=axis,ra=Math.abs(ax*ac-az*as)*a.w*.5+Math.abs(ax*as+az*ac)*a.d*.5;
+  const rb=Math.abs(ax*bc-az*bs)*b.w*.5+Math.abs(ax*bs+az*bc)*b.d*.5;
+  if(Math.abs(dx*ax+dz*az)>=ra+rb+gap)return false;
  }
  return true;
 }
-function cityRegisterBuilding(x,z,radius){
- const key=cityBuildingKey(x,z);let bucket=cityBuildingGrid.get(key);if(!bucket)cityBuildingGrid.set(key,bucket=[]);bucket.push({x,z,radius});
+function cityBuildingClear(x,z,w,d,yaw){
+ const radius=Math.hypot(w,d)*.5+8,gx=Math.floor(x/CITY_BUILDING_CELL),gz=Math.floor(z/CITY_BUILDING_CELL),reach=Math.ceil(radius/CITY_BUILDING_CELL)+1,candidate={x,z,w,d,yaw};
+ for(let ox=-reach;ox<=reach;ox++)for(let oz=-reach;oz<=reach;oz++){
+  const bucket=cityBuildingGrid.get(cityBuildingKey((gx+ox)*CITY_BUILDING_CELL,(gz+oz)*CITY_BUILDING_CELL));if(!bucket)continue;
+  for(const b of bucket)if(cityOBBOverlap(candidate,b))return false;
+ }
+ return true;
+}
+function cityRegisterBuilding(x,z,w,d,yaw){
+ const key=cityBuildingKey(x,z);let bucket=cityBuildingGrid.get(key);if(!bucket)cityBuildingGrid.set(key,bucket=[]);bucket.push({x,z,w,d,yaw});
 }
 function citySpot(distance,side,offset,w,d,skipLandmark=false){
  const route=cityRouteSample(distance),normal=new T.Vector3(-route.forward.z,0,route.forward.x);
@@ -245,9 +260,9 @@ function citySpot(distance,side,offset,w,d,skipLandmark=false){
   clearance=cityCourseClearance(x,z);attempts++;
  }
  if(clearance<safeRadius)return null;
- const footprintRadius=Math.hypot(w,d)*.5+8;
- if(!cityBuildingClear(x,z,footprintRadius))return null;
- return {x,z,yaw:Math.atan2(route.forward.x,-route.forward.z),routeY:route.y,clearance,distance,footprintRadius};
+ const yaw=Math.atan2(route.forward.x,-route.forward.z);
+ if(!cityBuildingClear(x,z,w,d,yaw))return null;
+ return {x,z,yaw,routeY:route.y,clearance,distance};
 }
 const cityAdSites=[];
 const cityDistrictProfiles=[
@@ -264,11 +279,11 @@ const cityLayerStats={near:0,middle:0,far:0};
 const cityTypeStats=[0,0,0,0];
 let cityBuildingTotal=0,cityBuildingFootprint=0,cityRejectedPlacements=0,cityLandmarkCount=0;
 function cityBuild(data){
- const {x,z,yaw,w,h,d,type,layer,index,routeDistance,district,blockId}=data,base=-8,coreColor=new T.Color().setHSL(cityRange(.53,.68),cityRange(.28,.48),cityRange(.12,.22));
+ const {x,z,yaw,w,h,d,type,layer,index,routeDistance,district,blockId}=data,base=-9,coreColor=new T.Color().setHSL(cityRange(.53,.68),cityRange(.28,.48),cityRange(.12,.22));
  cityCurrentRouteDistance=routeDistance||0;
  cityMatrix(cityCoreBuckets[type],x,base+h*.5,z,w,h,d,yaw,coreColor);
- const boundRadius=Math.hypot(w,d)*.5+5;registerBuildingCollider({minX:x-boundRadius,maxX:x+boundRadius,minZ:z-boundRadius,maxZ:z+boundRadius,bottom:base-2,top:base+h+18});
- const footprintRadius=Math.hypot(w,d)*.5+8;cityRegisterBuilding(x,z,footprintRadius);
+ registerBuildingCollider({x,z,w,d,yaw,bottom:base-2,top:base+h+18});
+ cityRegisterBuilding(x,z,w,d,yaw);
  const districtName=district||cityDistrictAt(routeDistance||0).name,ds=cityDistrictStats[districtName]||cityDistrictStats['CENTRAL CORE'];
  const rowSet=cityDistrictRowSets.get(districtName);if(rowSet&&blockId){rowSet.add(blockId);ds.rows=rowSet.size}
  ds.buildings++;ds.footprintArea+=w*d;ds.types[type]++;cityLayerStats[layer===0?'near':layer===1?'middle':'far']++;cityTypeStats[type]++;cityBuildingTotal++;cityBuildingFootprint+=w*d;
@@ -350,7 +365,7 @@ function cityFlush(bucket,geometry,mat){
  }
 }
 function cityCreateLandmark(distance,side,offset,index){
- const spot=citySpot(distance,side,offset,190,190,true);if(!spot)return;const x=spot.x,z=spot.z,base=-8,h=index===1?360:300;registerBuildingCollider({minX:x-92,maxX:x+92,minZ:z-92,maxZ:z+92,bottom:base-5,top:base+h+25});cityRegisterBuilding(x,z,132);cityLandmarkCount++;
+ const spot=citySpot(distance,side,offset,190,190,true);if(!spot)return;const x=spot.x,z=spot.z,base=-9,h=index===1?360:300;registerBuildingCollider({x,z,w:184,d:184,yaw:spot.yaw,bottom:base-5,top:base+h+25});cityRegisterBuilding(x,z,184,184,spot.yaw);cityLandmarkCount++;
  const group=new T.Group();group.position.set(x,base,z);group.rotation.y=spot.yaw;cityRoot.add(group);
  const dark=new T.MeshPhysicalMaterial({color:0x142c42,metalness:.82,roughness:.2,clearcoat:.8});
  const glass=new T.MeshPhysicalMaterial({color:0x0b4057,metalness:.58,roughness:.14,clearcoat:1,clearcoatRoughness:.1});
@@ -374,9 +389,10 @@ function cityCreateLandmark(distance,side,offset,index){
 }
 // Dense parcel grid: two near rows, three middle rows and four outer rows on both sides.
 const cityParcelRows=[
- {layer:0,name:'NEAR',offsets:[208,326],step:68,stepJitter:9,w:[28,43],d:[27,43],heightScale:1},
- {layer:1,name:'MIDDLE',offsets:[476,590,710],step:104,stepJitter:15,w:[32,54],d:[34,58],heightScale:1},
- {layer:2,name:'FAR',offsets:[858,1050,1242,1440],step:148,stepJitter:20,w:[42,70],d:[46,76],heightScale:1}
+ {layer:0,name:'FRONTAGE',offsets:[190],step:58,stepJitter:4,w:[18,26],d:[20,30],types:[0],height:[24,52]},
+ {layer:0,name:'NEAR',offsets:[270,365],step:62,stepJitter:4,w:[34,48],d:[30,44]},
+ {layer:1,name:'MIDDLE',offsets:[470,565,660,755],step:86,stepJitter:5,w:[38,52],d:[34,50]},
+ {layer:2,name:'FAR',offsets:[850,980,1110,1240,1370,1500],step:128,stepJitter:6,w:[56,74],d:[48,72]}
 ];
 for(const row of cityParcelRows){
  for(let sideIndex=0;sideIndex<2;sideIndex++){
@@ -385,9 +401,9 @@ for(const row of cityParcelRows){
    const offset=row.offsets[rowIndex],phase=(rowIndex*31+sideIndex*19+row.layer*13)%row.step;
    for(let distance=phase+36;distance<cityRouteLength-30;distance+=row.step){
     const district=cityDistrictAt(distance),w=cityRange(row.w[0],row.w[1]),d=cityRange(row.d[0],row.d[1]);
-    const jitter=cityRange(-row.stepJitter,row.stepJitter),spot=citySpot(distance+jitter,side,offset+cityRange(-13,13),w,d);
+    const jitter=cityRange(-row.stepJitter,row.stepJitter),spot=citySpot(distance+jitter,side,offset+cityRange(-4,4),w,d);
     if(!spot){cityRejectedPlacements++;continue}
-    const type=district.types[Math.floor(cityRange(0,district.types.length))],height=cityRange(district.height[0],district.height[1])*(row.layer===0?1:row.layer===1?1.12:1.2);
+    const typePool=row.types||district.types,type=typePool[Math.floor(cityRange(0,typePool.length))],heightRange=row.height||district.height,height=cityRange(heightRange[0],heightRange[1])*(row.layer===0?1:row.layer===1?1.12:1.2);
     const index=Math.floor(distance/10)+side+rowIndex*17+row.layer*31;
     cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:height,d,type,layer:row.layer,index,routeDistance:spot.distance,district:district.name,blockId:row.name+'-'+rowIndex+'-'+side});
    }
@@ -396,7 +412,7 @@ for(const row of cityParcelRows){
 }
 cityLandmarkSpots.forEach((p,i)=>cityCreateLandmark(p.distance,p.side,p.offset,i));
 window.NEON_CITY_STATS={
- version:'BETA.7.1.1',
+ version:'BETA.7.1.2',
  totalBuildings:cityBuildingTotal,landmarks:cityLandmarkCount,
  districts:cityDistrictStats,
  layers:cityLayerStats,
@@ -504,7 +520,7 @@ function cityDrawAd(ad,time){
  else{c.strokeStyle='#54eaff';c.lineWidth=2;for(let q=0;q<7;q++){c.beginPath();for(let x=0;x<=w;x+=5){const y=82+Math.sin(x*.035+time*1.6+q*.65)*15+q*7;if(x===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke()}c.fillStyle='#fff';c.font='bold 25px Arial';c.fillText('SYNTHETIC DREAMS',18,34);c.font='13px Arial';c.fillText('A NEW FREQUENCY FOR TOMORROW',18,164)}c.restore();
 }
 function cityCreateAd(site,kind){
- const f=cityRouteSample(site.routeDistance||0),angle=Math.atan2(f.x-site.x,f.z-site.z),toward=new T.Vector3(Math.sin(angle),0,Math.cos(angle)),group=new T.Group();group.position.set(site.x+toward.x*(site.d*.5+.65),-8+site.h*.57,site.z+toward.z*(site.d*.5+.65));group.rotation.y=angle;
+ const f=cityRouteSample(site.routeDistance||0),angle=Math.atan2(f.x-site.x,f.z-site.z),toward=new T.Vector3(Math.sin(angle),0,Math.cos(angle)),group=new T.Group();group.position.set(site.x+toward.x*(site.d*.5+.65),-9+site.h*.57,site.z+toward.z*(site.d*.5+.65));group.rotation.y=angle;
  const width=T.MathUtils.clamp(site.w*.72,18,34),height=width*.55,frameMat=new T.MeshStandardMaterial({color:0x10253a,metalness:.86,roughness:.22,emissive:0x061522}),trimMat=new T.MeshBasicMaterial({color:kind%2?0xff4bc9:0x39eaff}),frame=new T.Mesh(new T.BoxGeometry(width+2.2,height+2.2,.9),frameMat);group.add(frame);
  const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;const ctx=canvas.getContext('2d'),texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:texture,toneMapped:false,side:T.DoubleSide}));panel.position.z=.49;group.add(panel);
  for(const y of [-height*.5-.48,height*.5+.48]){const bar=new T.Mesh(new T.BoxGeometry(width+2,.55,.7),trimMat);bar.position.y=y;bar.position.z=.54;group.add(bar)}for(const x of [-width*.5-.48,width*.5+.48]){const bar=new T.Mesh(new T.BoxGeometry(.55,height+2,.7),trimMat);bar.position.x=x;bar.position.z=.54;group.add(bar)}
