@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.5.0.0</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.5.1.0</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,7 +28,7 @@
 </style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.5.0.0</b></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.5.1.0</b></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -41,14 +41,14 @@ scene.add(new T.HemisphereLight(0x9bdcff,0x111322,1.8));const sun=new T.Directio
 const material=(c,m=.25,r=.55)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
 const basicC=new T.MeshBasicMaterial({color:0x29eaff}),basicP=new T.MeshBasicMaterial({color:0xff39c5}),road=material(0x101c2c,.4,.4);
 function cube(w,h,d,mat,x,y,z,parent=scene){let o=new T.Mesh(new T.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-cube(3600,2,3800,material(0x070e1b),0,-10,-1120);
+cube(5200,2,22000,material(0x070e1b),0,-10,-10100);
 // City-layout helper only. Obsolete flat race-road meshes, markings and cross streets are removed.
 // The elevated course below is now the only visible race-road geometry.
 const turnBlend=(z,a,b)=>{const t=T.MathUtils.clamp((a-z)/(a-b),0,1);return t*t*(3-2*t)};
 const cityLayoutX=z=>72*turnBlend(z,-165,-235)-92*turnBlend(z,-390,-465)+70*turnBlend(z,-650,-725)+5*Math.sin(z/105);
 // NEXT-GENERATION RACING CIRCUIT — continuous spline road with parallel-transport frames.
 const COURSE_WIDTH=120,COURSE_HALF=60,courseSegments=[],buildingColliders=[];
-const routeControls=[[0,0,90],[0,0,-900],[0,0,-1750],[280,12,-2250],[760,70,-3050],[1040,150,-3900],[1050,180,-4650],[920,500,-5500],[650,690,-6350],[180,110,-7100],[-480,75,-7800],[-720,80,-8650],[180,155,-9450],[760,180,-10300],[60,230,-11100],[-850,320,-11950],[-900,185,-12950],[30,100,-13850],[720,85,-14700],[900,90,-15550],[180,125,-16350],[-850,220,-17150],[-320,310,-18050],[780,225,-18850],[820,225,-20450]].map(p=>new T.Vector3(...p));
+const routeControls=[[0,0,90],[0,0,-900],[0,0,-1750],[280,12,-2250],[760,70,-3050],[1040,150,-3900],[1050,180,-4650],[920,500,-5500],[650,690,-6350],[180,110,-7100],[-480,75,-7800],[-720,80,-8650],[180,155,-9450],[760,180,-10300],[60,230,-11100],[-850,320,-11950],[-900,185,-12950],[30,100,-13850],[720,85,-14700],[900,90,-15550],[180,125,-16350],[-850,220,-17150],[-320,310,-18050],[780,225,-18850],[820,225,-20450]].map(p=>new T.Vector3(p[0]*.78,p[1],p[2]*.78));
 const routeCurve=new T.CatmullRomCurve3(routeControls,false,'centripetal',.45),routeTotal=routeCurve.getLength(),routeSampleCount=Math.max(900,Math.ceil(routeTotal/14)),routeSamples=[];
 const smooth01=x=>{x=T.MathUtils.clamp(x,0,1);return x*x*(3-2*x)};
 function routeBankAt(t){const z=(a,b,sgn,v)=>t<a||t>b?0:sgn*v*Math.sin(Math.PI*smooth01((t-a)/(b-a)));return z(.105,.245,1,.42)+z(.385,.515,-1,.28)+z(.535,.645,1,.3)+z(.755,.91,-1,.34)}
@@ -60,13 +60,29 @@ function routeSampleAt(distance){const d=T.MathUtils.clamp(distance,0,routeTotal
 function projectToRoute(position,hintDistance,window=520){const lo=Math.max(0,hintDistance-window),hi=Math.min(routeTotal,hintDistance+window),first=Math.max(0,Math.floor(lo/routeTotal*routeSampleCount)-1),last=Math.min(courseSegments.length-1,Math.ceil(hi/routeTotal*routeSampleCount)+1);let best=null;for(let i=first;i<=last;i++){const seg=courseSegments[i],v=new T.Vector3(seg.dx,seg.dy,seg.dz),t=T.MathUtils.clamp(position.clone().sub(seg.a).dot(v)/v.lengthSq(),0,1),point=seg.a.clone().addScaledVector(v,t),offset=position.clone().sub(point),distSq=offset.lengthSq();if(!best||distSq<best.distSq)best={distance:T.MathUtils.lerp(seg.startDistance,seg.endDistance,t),point,frame:seg.frame,lateral:offset.dot(seg.frame.right),height:offset.dot(seg.frame.up),distSq}}return best}
 function insideCourse(x,z,margin=7){const p=projectToRoute(new T.Vector3(x,car?car.position.y:0,z),routeProgress||0,700);return!!p&&Math.abs(p.lateral)<=COURSE_HALF-margin&&p.height>-12&&p.height<105}
 function orientTrackObject(o,forward,right,up){o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right,up,forward.clone().negate()))}
-const roadMat=new T.MeshStandardMaterial({color:0x202b36,metalness:.28,roughness:.82,side:T.DoubleSide}),shoulderMat=new T.MeshStandardMaterial({color:0x394652,metalness:.62,roughness:.48,side:T.DoubleSide}),whiteLineMat=new T.MeshBasicMaterial({color:0xdcebf0}),cyanLineMat=new T.MeshBasicMaterial({color:0x24dcf5}),shieldMat=new T.MeshBasicMaterial({color:0x32dff5,transparent:true,opacity:.035,depthWrite:false,side:T.DoubleSide});
+const roadTextureCanvas=document.createElement('canvas');roadTextureCanvas.width=roadTextureCanvas.height=256;const roadTextureCtx=roadTextureCanvas.getContext('2d'),roadImage=roadTextureCtx.createImageData(256,256);for(let i=0;i<roadImage.data.length;i+=4){const n=25+Math.random()*34;roadImage.data[i]=n;roadImage.data[i+1]=n+3;roadImage.data[i+2]=n+7;roadImage.data[i+3]=255}roadTextureCtx.putImageData(roadImage,0,0);const roadTexture=new T.CanvasTexture(roadTextureCanvas);roadTexture.wrapS=roadTexture.wrapT=T.RepeatWrapping;roadTexture.colorSpace=T.SRGBColorSpace;
+const roadMat=new T.MeshStandardMaterial({color:0x8d9aa4,map:roadTexture,metalness:.2,roughness:.88,side:T.DoubleSide}),shoulderMat=new T.MeshStandardMaterial({color:0x394652,metalness:.62,roughness:.48,side:T.DoubleSide}),whiteLineMat=new T.MeshBasicMaterial({color:0xdcebf0}),cyanLineMat=new T.MeshBasicMaterial({color:0x24dcf5}),shieldMat=new T.MeshBasicMaterial({color:0x32dff5,transparent:true,opacity:.035,depthWrite:false,side:T.DoubleSide});
 function makeRibbon(name,oa,ob,mat,y=0){const pos=[],uv=[],idx=[];for(let i=0;i<routeSamples.length;i++){const p=routeSamples[i],a=p.center.clone().addScaledVector(p.right,oa).addScaledVector(p.up,y),b=p.center.clone().addScaledVector(p.right,ob).addScaledVector(p.up,y);pos.push(a.x,a.y,a.z,b.x,b.y,b.z);uv.push(0,p.distance/28,1,p.distance/28);if(i<routeSamples.length-1){const n=i*2;idx.push(n,n+1,n+2,n+1,n+3,n+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new T.Mesh(g,mat);m.name=name;scene.add(m);return m}
-makeRibbon('continuous-asphalt-road',-60,60,roadMat);makeRibbon('left-racing-shoulder',-63,-60,shoulderMat,-.12);makeRibbon('right-racing-shoulder',60,63,shoulderMat,-.12);makeRibbon('left-white-edge-line',-58,-57,whiteLineMat,.025);makeRibbon('right-white-edge-line',57,58,whiteLineMat,.025);makeRibbon('left-cyan-guide-rail',-61.1,-60.45,cyanLineMat,.18);makeRibbon('right-cyan-guide-rail',60.45,61.1,cyanLineMat,.18);makeRibbon('left-energy-shield',-61.2,-59.8,shieldMat,9);makeRibbon('right-energy-shield',59.8,61.2,shieldMat,9);
+makeRibbon('continuous-asphalt-road',-60,60,roadMat);makeRibbon('left-racing-shoulder',-63,-60,shoulderMat,-.12);makeRibbon('right-racing-shoulder',60,63,shoulderMat,-.12);makeRibbon('left-white-edge-line',-58,-57,whiteLineMat,.025);makeRibbon('right-white-edge-line',57,58,whiteLineMat,.025);makeRibbon('left-cyan-guide-rail',-61.1,-60.45,cyanLineMat,.18);makeRibbon('right-cyan-guide-rail',60.45,61.1,cyanLineMat,.18);function makeShieldWall(side){
+ const pos=[],idx=[];for(let i=0;i<routeSamples.length;i++){const p=routeSamples[i],base=p.center.clone().addScaledVector(p.right,side*61),top=base.clone().addScaledVector(p.up,18);pos.push(base.x,base.y,base.z,top.x,top.y,top.z);if(i<routeSamples.length-1){const n=i*2;idx.push(n,n+1,n+2,n+1,n+3,n+2)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const wall=new T.Mesh(g,shieldMat);wall.name=side<0?'left-transparent-energy-shield':'right-transparent-energy-shield';scene.add(wall);
+}
+makeShieldWall(-1);makeShieldWall(1);
 function makeRouteLine(name,side,height,color){const p=[];for(const s of routeSamples){const v=s.center.clone().addScaledVector(s.right,side).addScaledVector(s.up,height);p.push(v.x,v.y,v.z)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));scene.add(new T.Line(g,new T.LineBasicMaterial({color,transparent:true,opacity:.72})))}
 for(const side of [-60,60]){makeRouteLine('shield-upper-rail',side,18,0x35eaff);makeRouteLine('shield-lower-rail',side,1,0x35eaff)}
 const dashPos=[],dashIdx=[];let dv=0;for(let d=18;d<routeTotal-12;d+=74){const p=routeSampleAt(d),a=p.center.clone().addScaledVector(p.right,-.7).addScaledVector(p.up,.045),b=p.center.clone().addScaledVector(p.right,.7).addScaledVector(p.up,.045),c=a.clone().addScaledVector(p.tangent,-10),e=b.clone().addScaledVector(p.tangent,-10);dashPos.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,e.x,e.y,e.z);dashIdx.push(dv,dv+2,dv+1,dv+1,dv+2,dv+3);dv+=4}
 const dashGeo=new T.BufferGeometry();dashGeo.setAttribute('position',new T.Float32BufferAttribute(dashPos,3));dashGeo.setIndex(dashIdx);dashGeo.computeVertexNormals();scene.add(new T.Mesh(dashGeo,whiteLineMat));
+const tunnelMaterial=new T.MeshStandardMaterial({color:0x132d43,metalness:.72,roughness:.3}),tunnelGlow=new T.MeshBasicMaterial({color:0x2be8ff});
+function addTrackBox(frame,x,y,z,w,h,d,mat){const center=frame.center.clone().addScaledVector(frame.right,x).addScaledVector(frame.up,y).addScaledVector(frame.tangent,z),mesh=cube(w,h,d,mat,center.x,center.y,center.z);orientTrackObject(mesh,frame.tangent,frame.right,frame.up);return mesh}
+// A separated transverse skyway crosses above Section 05; it is scenery, not a second player route.
+const crossingFrame=routeSampleAt(routeTotal*.595),crossForward=crossingFrame.right.clone(),crossUp=crossingFrame.up.clone(),crossRight=new T.Vector3().crossVectors(crossForward,crossUp).normalize(),crossCenter=crossingFrame.center.clone().addScaledVector(crossingFrame.up,148);
+const crossDeck=cube(118,5,820,tunnelMaterial,crossCenter.x,crossCenter.y,crossCenter.z);orientTrackObject(crossDeck,crossForward,crossRight,crossUp);
+for(const side of [-1,1]){const support=crossCenter.clone().addScaledVector(crossForward,side*350).addScaledVector(crossUp,-72),pillar=cube(18,145,18,tunnelMaterial,support.x,support.y,support.z);orientTrackObject(pillar,crossUp,crossRight,crossForward)}
+const tunnelStart=routeTotal*.685,tunnelEnd=routeTotal*.755;
+for(let d=tunnelStart;d<=tunnelEnd;d+=48){const f=routeSampleAt(d);addTrackBox(f,-64,19,0,3,38,3,tunnelMaterial);addTrackBox(f,64,19,0,3,38,3,tunnelMaterial);addTrackBox(f,0,38,0,132,3,3,tunnelMaterial);addTrackBox(f,-63,19,0,.8,1.1,2,tunnelGlow);addTrackBox(f,63,19,0,.8,1.1,2,tunnelGlow)}
+const tunnelMouthA=routeSampleAt(tunnelStart),tunnelMouthB=routeSampleAt(tunnelEnd);
+for(const f of [tunnelMouthA,tunnelMouthB]){addTrackBox(f,0,39,0,136,1.4,5,tunnelGlow)}
+
 const wallMat=shieldMat;
 function hitsBuilding(p){for(const b of buildingColliders){if(p.y>b.top||p.y<b.bottom)continue;if(p.x>b.minX-3&&p.x<b.maxX+3&&p.z>b.minZ-3&&p.z<b.maxZ+3)return true}return false}
 function hitsBuilding(p){for(const b of buildingColliders){if(p.y>b.top||p.y<b.bottom)continue;if(p.x>b.minX-3&&p.x<b.maxX+3&&p.z>b.minZ-3&&p.z<b.maxZ+3)return true}return false}
@@ -170,7 +186,7 @@ function citySpot(distance,side,offset,w,d,skipLandmark=false){
 function cityBuild(data){
  const {x,z,yaw,w,h,d,type,layer,index}=data,base=-8,coreColor=new T.Color().setHSL(cityRange(.53,.68),cityRange(.28,.48),cityRange(.12,.22));
  cityMatrix(cityCoreBuckets[type],x,base+h*.5,z,w,h,d,yaw,coreColor);
- buildingColliders.push({minX:x-w*.5,maxX:x+w*.5,minZ:z-d*.5,maxZ:z+d*.5,bottom:base,top:base+h});
+ const boundRadius=Math.hypot(w,d)*.5+5;buildingColliders.push({minX:x-boundRadius,maxX:x+boundRadius,minZ:z-boundRadius,maxZ:z+boundRadius,bottom:base-2,top:base+h+18});
  const floors=Math.max(3,Math.min(layer===0?15:layer===1?11:7,Math.floor(h/(layer===0?8.5:10.5))));
  const cols=Math.max(2,Math.min(8,Math.floor(w/(layer===0?5.2:7.5))));
  const sideCols=Math.max(2,Math.min(7,Math.floor(d/(layer===0?5:7.5))));
@@ -242,7 +258,7 @@ function cityFlush(bucket,geometry,mat){
  mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=true;mesh.computeBoundingSphere();cityRoot.add(mesh);
 }
 function cityCreateLandmark(distance,side,offset,index){
- const spot=citySpot(distance,side,offset,190,190,true);if(!spot)return;const x=spot.x,z=spot.z,base=-8,h=index===1?360:300;
+ const spot=citySpot(distance,side,offset,190,190,true);if(!spot)return;const x=spot.x,z=spot.z,base=-8,h=index===1?360:300;buildingColliders.push({minX:x-92,maxX:x+92,minZ:z-92,maxZ:z+92,bottom:base-5,top:base+h+25});
  const group=new T.Group();group.position.set(x,base,z);group.rotation.y=spot.yaw;cityRoot.add(group);
  const dark=new T.MeshPhysicalMaterial({color:0x142c42,metalness:.82,roughness:.2,clearcoat:.8});
  const glass=new T.MeshPhysicalMaterial({color:0x0b4057,metalness:.58,roughness:.14,clearcoat:1,clearcoatRoughness:.1});
