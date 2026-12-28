@@ -334,6 +334,6 @@ camera.position.lerp(camPos,1-Math.pow(.00002,dt));camera.lookAt(camTarget);cons
 $('mt').textContent=mode==='time'?'TIME ATTACK':mode==='rush'?'DAILY RUSH':'NEON GRAND PRIX';$('md').textContent='CHECKPOINT '+checkpointCount+' / '+TOTAL_CHECKPOINTS+'　｜　順番に通過してゴールへ';
 }else if(!started&&!garageActive){$('speedfx').style.opacity='0';const menuCarX=15+Math.sin(t*.35)*2,menuCarY=15+Math.sin(t*.7)*1.5,menuCarZ=-25;car.position.set(menuCarX,menuCarY,menuCarZ);car.rotation.y=Math.sin(t*.22)*.12;const menuAspect=camera.aspect,compactMenu=menuAspect<1.25,menuTarget=new T.Vector3(menuCarX-7,menuCarY-1,menuCarZ),menuCameraOffset=compactMenu?new T.Vector3(22,10,27):new T.Vector3(25,12,29),menuCameraPosition=menuTarget.clone().add(menuCameraOffset),menuFov=compactMenu?43:39;camera.fov=T.MathUtils.lerp(camera.fov,menuFov,.045);camera.updateProjectionMatrix();camera.position.lerp(menuCameraPosition,.045);camera.lookAt(menuTarget)}
 if(started)updateEngineAudio(!paused&&!garageActive,boostingLastFrame&&!garageActive);else updateEngineAudio(false,false);
-updatePlasmaEffects(dt,t,boostingLastFrame&&!garageActive);if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').classList.remove('on')}renderer.render(garageActive?garageScene:scene,garageActive?garageCamera:camera)}
+updatePlasmaEffects(dt,t,started&&!paused&&!garageActive&&boostingLastFrame);if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').classList.remove('on')}renderer.render(garageActive?garageScene:scene,garageActive?garageCamera:camera)}
 reset();animate();
 </script></body></html>
