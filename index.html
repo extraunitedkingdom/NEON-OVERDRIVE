@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.1.2</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.1.3</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,7 +28,7 @@
 #fpsMonitor{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:5;padding:6px 9px;border:1px solid #42eaff66;border-radius:5px;background:#041326d9;color:#52f0ff;font:700 12px Orbitron;letter-spacing:1px;text-shadow:0 0 9px #22dfff88;pointer-events:none;backdrop-filter:blur(6px)}#fpsMonitor span{color:#eafaff}#fpsMonitor.low{color:#ffbd55;border-color:#ffbd5588;text-shadow:0 0 9px #ff9c5588}@media(max-width:700px){#fpsMonitor{top:10px;font-size:10px;padding:5px 7px}}\n</style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.1.2</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.1.3</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button><button class="pad vup" data-k="e">ALT ↑</button><button class="pad vdown" data-k="q">ALT ↓</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -289,7 +289,7 @@ function cityBuild(data){
  ds.buildings++;ds.footprintArea+=w*d;ds.types[type]++;cityLayerStats[layer===0?'near':layer===1?'middle':'far']++;cityTypeStats[type]++;cityBuildingTotal++;cityBuildingFootprint+=w*d;
  const floors=Math.max(3,Math.min(layer===0?15:layer===1?11:7,Math.floor(h/(layer===0?8.5:10.5))));
  const cols=Math.max(2,Math.min(8,Math.floor(w/(layer===0?5.2:7.5))));
- const sideCols=Math.max(2,Math.min(7,Math.floor(d/(layer===0?5:7.5))));
+ const sideCols=Math.max(2,Math.min(7,Math.floor(d/(layer===0?5:7.5)))),windowChance=layer===0?.56:layer===1?.42:.28;
  if(type===1||type===2||type===3){
   const sides=type===1?12:type===2?10:8,rad=Math.min(w,d)*.49;
   for(let fl=0;fl<floors;fl++){
@@ -297,7 +297,7 @@ function cityBuild(data){
    for(let k=0;k<sides;k++){
     const a=(k/sides)*Math.PI*2,lx=Math.sin(a)*(rad+.06),lz=Math.cos(a)*(rad+.06);
     const p=cityLocalPoint(x,z,lx,lz,yaw);
-    if(cityRand()<.56){const idx=Math.floor(cityRand()*5);cityMatrix(cityWindowBuckets[idx],p.x,yy,p.z,.72,1.45,.055,yaw+a)}
+    if(cityRand()<windowChance){const idx=Math.floor(cityRand()*5);cityMatrix(cityWindowBuckets[idx],p.x,yy,p.z,.72,1.45,.055,yaw+a)}
    }
   }
   for(let k=0;k<4;k++){const a=k*Math.PI*.5,lx=Math.sin(a)*(rad+.22),lz=Math.cos(a)*(rad+.22);cityAddTrim(x,base+h*.5,z,lx,0,lz,.34,h*.92,.34,yaw,k%3===0?1:0)}
@@ -308,14 +308,14 @@ function cityBuild(data){
     const lx=(col/(cols-1)-.5)*w*.76;
     for(const face of [-1,1]){
      const p=cityLocalPoint(x,z,lx,face*(d*.5+.065),yaw);
-     if(cityRand()<.58){const idx=Math.floor(cityRand()*5);cityMatrix(cityWindowBuckets[idx],p.x,yy,p.z,Math.min(1.35,w/cols*.56),1.45,.055,yaw+(face<0?0:Math.PI))}
+     if(cityRand()<windowChance){const idx=Math.floor(cityRand()*5);cityMatrix(cityWindowBuckets[idx],p.x,yy,p.z,Math.min(1.35,w/cols*.56),1.45,.055,yaw+(face<0?0:Math.PI))}
     }
    }
    for(let col=0;col<sideCols;col++){
     const lz=(col/(sideCols-1)-.5)*d*.72;
     for(const face of [-1,1]){
      const p=cityLocalPoint(x,z,face*(w*.5+.065),lz,yaw);
-     if(cityRand()<.55){const idx=Math.floor(cityRand()*5);cityMatrix(cityWindowBuckets[idx],p.x,yy,p.z,Math.min(1.2,d/sideCols*.54),1.4,.055,yaw+(face<0?Math.PI/2:-Math.PI/2))}
+     if(cityRand()<windowChance){const idx=Math.floor(cityRand()*5);cityMatrix(cityWindowBuckets[idx],p.x,yy,p.z,Math.min(1.2,d/sideCols*.54),1.4,.055,yaw+(face<0?Math.PI/2:-Math.PI/2))}
     }
    }
   }
@@ -389,10 +389,10 @@ function cityCreateLandmark(distance,side,offset,index){
 }
 // Dense parcel grid: two near rows, three middle rows and four outer rows on both sides.
 const cityParcelRows=[
- {layer:0,name:'FRONTAGE',offsets:[190],step:58,stepJitter:4,w:[18,26],d:[20,30],types:[0],height:[24,52]},
- {layer:0,name:'NEAR',offsets:[270,365],step:62,stepJitter:4,w:[34,48],d:[30,44]},
- {layer:1,name:'MIDDLE',offsets:[470,565,660,755],step:86,stepJitter:5,w:[38,52],d:[34,50]},
- {layer:2,name:'FAR',offsets:[850,980,1110,1240,1370,1500],step:128,stepJitter:6,w:[56,74],d:[48,72]}
+ {layer:0,name:'FRONTAGE',offsets:[190],step:42,stepJitter:2,w:[18,26],d:[28,36],types:[0],height:[24,52]},
+ {layer:0,name:'NEAR',offsets:[250,315,380],step:58,stepJitter:2,w:[42,54],d:[42,50]},
+ {layer:1,name:'MIDDLE',offsets:[465,535,605,675,745],step:76,stepJitter:2,w:[48,60],d:[56,68]},
+ {layer:2,name:'FAR',offsets:[850,955,1060,1165,1270,1375,1480,1585],step:108,stepJitter:2,w:[68,84],d:[82,100]}
 ];
 for(const row of cityParcelRows){
  for(let sideIndex=0;sideIndex<2;sideIndex++){
@@ -412,7 +412,7 @@ for(const row of cityParcelRows){
 }
 cityLandmarkSpots.forEach((p,i)=>cityCreateLandmark(p.distance,p.side,p.offset,i));
 window.NEON_CITY_STATS={
- version:'BETA.7.1.2',
+ version:'BETA.7.1.3',
  totalBuildings:cityBuildingTotal,landmarks:cityLandmarkCount,
  districts:cityDistrictStats,
  layers:cityLayerStats,
