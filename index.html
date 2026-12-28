@@ -33,7 +33,21 @@
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button><button class="pad vup" data-k="e">ALT ↑</button><button class="pad vdown" data-k="q">ALT ↓</button></div>
 <div id="modal"><div id="dialog"></div></div>
 <section id="garageView" aria-label="Vehicle garage"><div id="garageStage"></div><div id="garageTop"><div id="garageTitle">GARAGE<small>VEHICLE SHOWROOM / 360° VIEW</small></div><button id="garageBack">← BACK</button></div><div id="garageVehicle"><strong>YORU-01 HOVER GT</strong><small>CURRENTLY EQUIPPED VEHICLE</small></div><div id="garageControls"><div id="garageHelp">DRAG：ROTATE　・　WHEEL / PINCH：ZOOM</div><button id="garageReset">RESET VIEW</button></div></section>
-<script type="module">
+<script>
+window.addEventListener('error',function(e){
+ if(document.getElementById('neonFatalError'))return;
+ const box=document.createElement('div');box.id='neonFatalError';box.style.cssText='position:fixed;z-index:10000;inset:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;background:#071426f5;border:1px solid #ff6488;color:#f4f8ff;font:14px/1.8 sans-serif;text-align:center;overflow:auto';
+ const h=document.createElement('h2');h.textContent='GAME SCRIPT ERROR';h.style.color='#ff7896';
+ const p=document.createElement('pre');p.textContent=String(e.message||'外部スクリプトの読み込みに失敗しました')+'\\n'+String(e.filename||'')+':'+String(e.lineno||'');p.style.cssText='max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd4df;font-size:11px;text-align:left';
+ const b=document.createElement('button');b.textContent='ページを再読み込み';b.style.cssText='margin-top:18px;padding:12px 22px;background:#123b53;color:white;border:1px solid #42d9f5;border-radius:7px';b.onclick=function(){location.reload()};
+ box.append(h,p,b);document.body.appendChild(box);
+});
+window.addEventListener('unhandledrejection',function(e){
+ if(document.getElementById('neonFatalError'))return;
+ const box=document.createElement('div');box.id='neonFatalError';box.style.cssText='position:fixed;z-index:10000;inset:12px;padding:24px;background:#071426f5;border:1px solid #ff6488;color:#f4f8ff;overflow:auto';
+ const h=document.createElement('h2');h.textContent='ASYNC SCRIPT ERROR';const p=document.createElement('pre');p.textContent=String(e.reason&&e.reason.stack||e.reason);p.style.whiteSpace='pre-wrap';box.append(h,p);document.body.appendChild(box);
+});
+</script><script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 window.__NEON_BOOT_READY__=false;
 try{
