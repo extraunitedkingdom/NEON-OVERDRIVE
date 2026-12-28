@@ -35,7 +35,7 @@
 <section id="garageView" aria-label="Vehicle garage"><div id="garageStage"></div><div id="garageTop"><div id="garageTitle">GARAGE<small>VEHICLE SHOWROOM / 360° VIEW</small></div><button id="garageBack">← BACK</button></div><div id="garageVehicle"><strong>YORU-01 HOVER GT</strong><small>CURRENTLY EQUIPPED VEHICLE</small></div><div id="garageControls"><div id="garageHelp">DRAG：ROTATE　・　WHEEL / PINCH：ZOOM</div><button id="garageReset">RESET VIEW</button></div></section>
 <script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const $=id=>document.getElementById(id),scene=new T.Scene();scene.background=new T.Color(0x050b18);scene.fog=new T.FogExp2(0x10263b,.00038);
+const $=id=>document.getElementById(id),scene=new T.Scene();scene.background=new T.Color(0x050b18);scene.fog=new T.FogExp2(0x10263b,.00024);
 const camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,4200),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('world').appendChild(renderer.domElement);
 scene.add(new T.HemisphereLight(0x9bdcff,0x111322,1.8));const sun=new T.DirectionalLight(0xa4caff,2);sun.position.set(-70,120,50);sun.castShadow=true;scene.add(sun);const cyan=new T.PointLight(0x16dfff,100,100);cyan.position.set(0,24,-35);scene.add(cyan);const pink=new T.PointLight(0xff31b6,85,110);pink.position.set(45,30,-90);scene.add(pink);
 const material=(c,m=.25,r=.55)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
