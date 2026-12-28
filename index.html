@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.3.3.0</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.3.3.1</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -22,7 +22,7 @@
 #garageVehicle small{display:block;margin-top:8px;color:#83a9c0;font:9px Orbitron;letter-spacing:3px}
 #garageControls{position:absolute;z-index:2;left:50%;bottom:clamp(16px,3vh,28px);transform:translateX(-50%);display:flex;align-items:center;gap:14px;color:#a9c4d8;font-size:10px;white-space:nowrap}
 #garageHelp{padding:9px 13px;border:1px solid #3dddf533;border-radius:7px;background:#061426aa}
-#garageStage{position:absolute;inset:0;touch-action:none;cursor:grab}
+#garageStage{position:absolute;inset:0;touch-action:none;cursor:grab}#garageStage canvas{position:absolute;inset:0;display:block}
 #garageStage:active{cursor:grabbing}
 @media(max-width:700px){#garageTop{align-items:flex-start}#garageTitle{font-size:24px;letter-spacing:3px}#garageTitle small{font-size:8px}#garageBack,#garageReset{padding:9px 10px;font-size:9px}#garageControls{bottom:13px;gap:7px;flex-direction:column}#garageHelp{font-size:9px;padding:7px 10px}#garageVehicle{bottom:94px}}
 </style></head><body>
@@ -236,8 +236,8 @@ function panel(title,html){$('dialog').innerHTML='<h2>'+title+'</h2>'+html;$('mo
 function close(){ $('modal').style.display='none'}
 function start(m){initAudio();setBgm('race');sfx('start');mode=m;started=true;paused=false;close();$('menu').style.display='none';$('hud').style.display='block';reset();$('mt').textContent=m==='time'?'TIME ATTACK':m==='rush'?'DAILY RUSH':m==='cruise'?'FREE DRIVE':'NEON GRAND PRIX';$('md').textContent=m==='cruise'?'ネオンの街を自由に走ろう。':'5つのチェックポイントを順番に通過してゴールへ。高低差のあるロングコース！';toast('GET READY　//　RACE START')}
 function home(){started=false;paused=false;keys.clear();updateEngineAudio(false,false);setBgm('menu');$('hud').style.display='none';$('menu').style.display='block';close()}
-function openGarage(){if(garageActive)return;garageWasStarted=started;garageWasPaused=paused;garageActive=true;close();$('menu').style.display='none';$('hud').style.display='none';$('garageView').style.display='block';updateGarageCamera()}
-function closeGarage(){if(!garageActive)return;garageActive=false;$('garageView').style.display='none';if(garageWasStarted){started=true;paused=garageWasPaused;$('menu').style.display='none';$('hud').style.display='block'}else{started=false;paused=false;$('hud').style.display='none';$('menu').style.display='block'}garagePointers.clear();garagePinchDistance=0}
+function openGarage(){if(garageActive)return;garageWasStarted=started;garageWasPaused=paused;garageActive=true;close();$('menu').style.display='none';$('hud').style.display='none';$('garageView').style.display='block';garageStage.appendChild(renderer.domElement);updateGarageCamera()}
+function closeGarage(){if(!garageActive)return;garageActive=false;$('world').appendChild(renderer.domElement);$('garageView').style.display='none';if(garageWasStarted){started=true;paused=garageWasPaused;$('menu').style.display='none';$('hud').style.display='block'}else{started=false;paused=false;$('hud').style.display='none';$('menu').style.display='block'}garagePointers.clear();garagePinchDistance=0}
 $('garageBack').onclick=closeGarage;$('garageReset').onclick=resetGarageView;
 const garageStage=$('garageStage');
 garageStage.addEventListener('pointerdown',e=>{if(!garageActive)return;e.preventDefault();garageStage.setPointerCapture(e.pointerId);garagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(garagePointers.size===2){const p=[...garagePointers.values()];garagePinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
