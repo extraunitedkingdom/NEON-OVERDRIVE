@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.4.0.2</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.5.0.0</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,8 +28,8 @@
 </style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.4.0.2</b></div>
-<section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.5.0.0</b></div>
+<section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button></div>
 <div id="modal"><div id="dialog"></div></div>
 <section id="garageView" aria-label="Vehicle garage"><div id="garageStage"></div><div id="garageTop"><div id="garageTitle">GARAGE<small>VEHICLE SHOWROOM / 360° VIEW</small></div><button id="garageBack">← BACK</button></div><div id="garageVehicle"><strong>YORU-01 HOVER GT</strong><small>CURRENTLY EQUIPPED VEHICLE</small></div><div id="garageControls"><div id="garageHelp">DRAG：ROTATE　・　WHEEL / PINCH：ZOOM</div><button id="garageReset">RESET VIEW</button></div></section>
@@ -46,33 +46,29 @@ cube(3600,2,3800,material(0x070e1b),0,-10,-1120);
 // The elevated course below is now the only visible race-road geometry.
 const turnBlend=(z,a,b)=>{const t=T.MathUtils.clamp((a-z)/(a-b),0,1);return t*t*(3-2*t)};
 const cityLayoutX=z=>72*turnBlend(z,-165,-235)-92*turnBlend(z,-390,-465)+70*turnBlend(z,-650,-725)+5*Math.sin(z/105);
-// 3D race course: the original route is preserved, with deliberate climbs and drops.
-const COURSE_WIDTH=120,coursePoints=[new T.Vector3(0,0,20),new T.Vector3(0,0,-180),new T.Vector3(180,24,-180),new T.Vector3(180,24,-380),new T.Vector3(-180,-12,-380),new T.Vector3(-180,-12,-580),new T.Vector3(180,34,-580),new T.Vector3(180,34,-780),new T.Vector3(0,0,-780),new T.Vector3(0,0,-980),new T.Vector3(0,0,-1180),new T.Vector3(220,28,-1180),new T.Vector3(220,28,-1450),new T.Vector3(-220,-8,-1450),new T.Vector3(-220,-8,-1730),new T.Vector3(220,42,-1730),new T.Vector3(220,42,-2000),new T.Vector3(0,0,-2000),new T.Vector3(0,0,-2240)],courseSegments=[],buildingColliders=[];
-const wallMat=new T.MeshBasicMaterial({color:0x32dff5,transparent:true,opacity:.075,depthWrite:false,side:T.DoubleSide});
-function routeHeightAt(x,z){let best=null;for(const seg of courseSegments){const vx=seg.dx,vz=seg.dz,den=seg.len*seg.len,t=T.MathUtils.clamp(((x-seg.a.x)*vx+(z-seg.a.z)*vz)/den,0,1),px=seg.a.x+vx*t,pz=seg.a.z+vz*t,dist=(x-px)**2+(z-pz)**2;if(!best||dist<best.dist)best={dist,y:seg.a.y+(seg.b.y-seg.a.y)*t}}return best?best.y:0}
-function insideCourse(x,z,margin=7){const half=COURSE_WIDTH/2-margin;for(const seg of courseSegments){const vx=seg.dx,vz=seg.dz,den=seg.len*seg.len,t=T.MathUtils.clamp(((x-seg.a.x)*vx+(z-seg.a.z)*vz)/den,0,1),cx=seg.a.x+vx*t,cz=seg.a.z+vz*t;if((x-cx)*(x-cx)+(z-cz)*(z-cz)<=half*half)return true}for(const p of coursePoints)if(Math.abs(x-p.x)<=half&&Math.abs(z-p.z)<=half)return true;return false}
-function orientTrackObject(object,forward,right,up){const backward=forward.clone().negate();const basis=new T.Matrix4().makeBasis(right,up,backward);object.quaternion.setFromRotationMatrix(basis)}
-for(let i=0;i<coursePoints.length-1;i++){
- const a=coursePoints[i],b=coursePoints[i+1],dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,len=Math.hypot(dx,dy,dz),horizontalLen=Math.hypot(dx,dz),mid=a.clone().add(b).multiplyScalar(.5);
- const forward=new T.Vector3(dx,dy,dz).normalize(),right=forward.clone().cross(new T.Vector3(0,1,0)).normalize(),up=right.clone().cross(forward).normalize();
- courseSegments.push({a,b,dx,dz,len:horizontalLen,yaw:Math.atan2(dx,-dz)});
- const surface=cube(COURSE_WIDTH,.85,len+4,road,mid.x-up.x*.425,mid.y-up.y*.425,mid.z-up.z*.425);orientTrackObject(surface,forward,right,up);
- const wallLength=Math.max(0,len-COURSE_WIDTH);for(const side of [-1,1]){const offset=right.clone().multiplyScalar(side*(COURSE_WIDTH/2+1));if(wallLength>4){const wallPos=mid.clone().add(offset).addScaledVector(up,8.6),wall=cube(1,18,wallLength,wallMat,wallPos.x,wallPos.y,wallPos.z);orientTrackObject(wall,forward,right,up);const edgePos=mid.clone().add(offset).addScaledVector(up,17.7),edge=cube(1.2,.22,wallLength,side<0?basicP:basicC,edgePos.x,edgePos.y,edgePos.z);orientTrackObject(edge,forward,right,up)}}
- const dir=forward;for(let d=28;d<len-10;d+=42){const p=a.clone().lerp(b,d/len);const arrow=new T.ArrowHelper(dir,p.clone().addScaledVector(up,1),17,0x35eaff,5,3.2);scene.add(arrow)}
-}
-// Fill every course vertex with a shared, overlapping junction deck.
-// The previous road pieces ended as separate rectangular slabs; at sharp turns
-// their corners could leave visible and traversable gaps. These decks overlap
-// both neighboring slabs and provide one continuous road surface through turns.
-for(let i=1;i<coursePoints.length-1;i++){
- const p=coursePoints[i],incoming=coursePoints[i].clone().sub(coursePoints[i-1]).normalize(),outgoing=coursePoints[i+1].clone().sub(coursePoints[i]).normalize();
- const forward=incoming.add(outgoing);
- if(forward.lengthSq()<1e-6)forward.copy(outgoing);else forward.normalize();
- const right=forward.clone().cross(new T.Vector3(0,1,0)).normalize(),up=right.clone().cross(forward).normalize();
- const deck=cube(COURSE_WIDTH,.9,COURSE_WIDTH,road,p.x-up.x*.45,p.y-up.y*.45,p.z-up.z*.45);
- orientTrackObject(deck,forward,right,up);
-}
-
+// NEXT-GENERATION RACING CIRCUIT — continuous spline road with parallel-transport frames.
+const COURSE_WIDTH=120,COURSE_HALF=60,courseSegments=[],buildingColliders=[];
+const routeControls=[[0,0,90],[0,0,-900],[0,0,-1750],[280,12,-2250],[760,70,-3050],[1040,150,-3900],[1050,180,-4650],[920,500,-5500],[650,690,-6350],[180,110,-7100],[-480,75,-7800],[-720,80,-8650],[180,155,-9450],[760,180,-10300],[60,230,-11100],[-850,320,-11950],[-900,185,-12950],[30,100,-13850],[720,85,-14700],[900,90,-15550],[180,125,-16350],[-850,220,-17150],[-320,310,-18050],[780,225,-18850],[820,225,-20450]].map(p=>new T.Vector3(...p));
+const routeCurve=new T.CatmullRomCurve3(routeControls,false,'centripetal',.45),routeTotal=routeCurve.getLength(),routeSampleCount=Math.max(900,Math.ceil(routeTotal/14)),routeSamples=[];
+const smooth01=x=>{x=T.MathUtils.clamp(x,0,1);return x*x*(3-2*x)};
+function routeBankAt(t){const z=(a,b,sgn,v)=>t<a||t>b?0:sgn*v*Math.sin(Math.PI*smooth01((t-a)/(b-a)));return z(.105,.245,1,.42)+z(.385,.515,-1,.28)+z(.535,.645,1,.3)+z(.755,.91,-1,.34)}
+let prevT=null,transportRight=null,transportUp=null;
+for(let i=0;i<=routeSampleCount;i++){const t=i/routeSampleCount,center=routeCurve.getPointAt(t),tangent=routeCurve.getTangentAt(t).normalize();if(!prevT){transportRight=new T.Vector3().crossVectors(tangent,new T.Vector3(0,1,0)).normalize();if(transportRight.lengthSq()<.01)transportRight.set(1,0,0);transportUp=new T.Vector3().crossVectors(transportRight,tangent).normalize()}else{const axis=new T.Vector3().crossVectors(prevT,tangent),len=axis.length();if(len>1e-7){axis.normalize();const q=new T.Quaternion().setFromAxisAngle(axis,Math.atan2(len,T.MathUtils.clamp(prevT.dot(tangent),-1,1)));transportRight.applyQuaternion(q);transportUp.applyQuaternion(q)}}const bank=routeBankAt(t),qBank=new T.Quaternion().setFromAxisAngle(tangent,bank),right=transportRight.clone().applyQuaternion(qBank).normalize(),up=transportUp.clone().applyQuaternion(qBank).normalize();routeSamples.push({center,tangent,right,up,bank,distance:routeTotal*t,t});prevT=tangent.clone()}
+const coursePoints=routeSamples.map(p=>p.center);
+for(let i=0;i<routeSamples.length-1;i++){const a=routeSamples[i],b=routeSamples[i+1],v=b.center.clone().sub(a.center);courseSegments.push({a:a.center,b:b.center,dx:v.x,dy:v.y,dz:v.z,len:v.length(),startDistance:a.distance,endDistance:b.distance,frame:a})}
+function routeSampleAt(distance){const d=T.MathUtils.clamp(distance,0,routeTotal),v=d/routeTotal*routeSampleCount,i=Math.min(routeSampleCount-1,Math.floor(v)),f=v-i,a=routeSamples[i],b=routeSamples[i+1],n=(x,y)=>x.clone().lerp(y,f).normalize();return{center:a.center.clone().lerp(b.center,f),tangent:n(a.tangent,b.tangent),right:n(a.right,b.right),up:n(a.up,b.up),bank:T.MathUtils.lerp(a.bank,b.bank,f),distance:d,t:d/routeTotal}}
+function projectToRoute(position,hintDistance,window=520){const lo=Math.max(0,hintDistance-window),hi=Math.min(routeTotal,hintDistance+window),first=Math.max(0,Math.floor(lo/routeTotal*routeSampleCount)-1),last=Math.min(courseSegments.length-1,Math.ceil(hi/routeTotal*routeSampleCount)+1);let best=null;for(let i=first;i<=last;i++){const seg=courseSegments[i],v=new T.Vector3(seg.dx,seg.dy,seg.dz),t=T.MathUtils.clamp(position.clone().sub(seg.a).dot(v)/v.lengthSq(),0,1),point=seg.a.clone().addScaledVector(v,t),offset=position.clone().sub(point),distSq=offset.lengthSq();if(!best||distSq<best.distSq)best={distance:T.MathUtils.lerp(seg.startDistance,seg.endDistance,t),point,frame:seg.frame,lateral:offset.dot(seg.frame.right),height:offset.dot(seg.frame.up),distSq}}return best}
+function insideCourse(x,z,margin=7){const p=projectToRoute(new T.Vector3(x,car?car.position.y:0,z),routeProgress||0,700);return!!p&&Math.abs(p.lateral)<=COURSE_HALF-margin&&p.height>-12&&p.height<105}
+function orientTrackObject(o,forward,right,up){o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right,up,forward.clone().negate()))}
+const roadMat=new T.MeshStandardMaterial({color:0x202b36,metalness:.28,roughness:.82,side:T.DoubleSide}),shoulderMat=new T.MeshStandardMaterial({color:0x394652,metalness:.62,roughness:.48,side:T.DoubleSide}),whiteLineMat=new T.MeshBasicMaterial({color:0xdcebf0}),cyanLineMat=new T.MeshBasicMaterial({color:0x24dcf5}),shieldMat=new T.MeshBasicMaterial({color:0x32dff5,transparent:true,opacity:.035,depthWrite:false,side:T.DoubleSide});
+function makeRibbon(name,oa,ob,mat,y=0){const pos=[],uv=[],idx=[];for(let i=0;i<routeSamples.length;i++){const p=routeSamples[i],a=p.center.clone().addScaledVector(p.right,oa).addScaledVector(p.up,y),b=p.center.clone().addScaledVector(p.right,ob).addScaledVector(p.up,y);pos.push(a.x,a.y,a.z,b.x,b.y,b.z);uv.push(0,p.distance/28,1,p.distance/28);if(i<routeSamples.length-1){const n=i*2;idx.push(n,n+1,n+2,n+1,n+3,n+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new T.Mesh(g,mat);m.name=name;scene.add(m);return m}
+makeRibbon('continuous-asphalt-road',-60,60,roadMat);makeRibbon('left-racing-shoulder',-63,-60,shoulderMat,-.12);makeRibbon('right-racing-shoulder',60,63,shoulderMat,-.12);makeRibbon('left-white-edge-line',-58,-57,whiteLineMat,.025);makeRibbon('right-white-edge-line',57,58,whiteLineMat,.025);makeRibbon('left-cyan-guide-rail',-61.1,-60.45,cyanLineMat,.18);makeRibbon('right-cyan-guide-rail',60.45,61.1,cyanLineMat,.18);makeRibbon('left-energy-shield',-61.2,-59.8,shieldMat,9);makeRibbon('right-energy-shield',59.8,61.2,shieldMat,9);
+function makeRouteLine(name,side,height,color){const p=[];for(const s of routeSamples){const v=s.center.clone().addScaledVector(s.right,side).addScaledVector(s.up,height);p.push(v.x,v.y,v.z)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));scene.add(new T.Line(g,new T.LineBasicMaterial({color,transparent:true,opacity:.72})))}
+for(const side of [-60,60]){makeRouteLine('shield-upper-rail',side,18,0x35eaff);makeRouteLine('shield-lower-rail',side,1,0x35eaff)}
+const dashPos=[],dashIdx=[];let dv=0;for(let d=18;d<routeTotal-12;d+=74){const p=routeSampleAt(d),a=p.center.clone().addScaledVector(p.right,-.7).addScaledVector(p.up,.045),b=p.center.clone().addScaledVector(p.right,.7).addScaledVector(p.up,.045),c=a.clone().addScaledVector(p.tangent,-10),e=b.clone().addScaledVector(p.tangent,-10);dashPos.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,e.x,e.y,e.z);dashIdx.push(dv,dv+2,dv+1,dv+1,dv+2,dv+3);dv+=4}
+const dashGeo=new T.BufferGeometry();dashGeo.setAttribute('position',new T.Float32BufferAttribute(dashPos,3));dashGeo.setIndex(dashIdx);dashGeo.computeVertexNormals();scene.add(new T.Mesh(dashGeo,whiteLineMat));
+const wallMat=shieldMat;
+function hitsBuilding(p){for(const b of buildingColliders){if(p.y>b.top||p.y<b.bottom)continue;if(p.x>b.minX-3&&p.x<b.maxX+3&&p.z>b.minZ-3&&p.z<b.maxZ+3)return true}return false}
 function hitsBuilding(p){for(const b of buildingColliders){if(p.y>b.top||p.y<b.bottom)continue;if(p.x>b.minX-3&&p.x<b.maxX+3&&p.z>b.minZ-3&&p.z<b.maxZ+3)return true}return false}
 
 // FUTURISTIC MEGACITY: deterministic, route-aware architecture built independently of race geometry.
@@ -429,21 +425,13 @@ function updateGarageCamera(){const sin=Math.sin(garagePhi);garageCamera.positio
 function resetGarageView(){garageTheta=.82;garagePhi=1.18;garageMinDistance=garageFitDistance();garageMaxDistance=Math.max(garageMinDistance*3.6,garageRadius*7.2);garageDistance=garageMinDistance*1.2;updateGarageCamera()}
 resetGarageView();
 const rainN=1300,rg=new T.BufferGeometry(),rp=new Float32Array(rainN*3);for(let i=0;i<rainN;i++){rp[i*3]=(Math.random()-.5)*250;rp[i*3+1]=Math.random()*100-5;rp[i*3+2]=Math.random()*400-220}rg.setAttribute('position',new T.BufferAttribute(rp,3));const rain=new T.Points(rg,new T.PointsMaterial({color:0x9bdfff,size:.22,transparent:true,opacity:.55}));scene.add(rain);
-const routeTotal=courseSegments.reduce((sum,seg)=>sum+seg.len,0);
-function pointAtRouteDistance(distance){let left=distance;for(const seg of courseSegments){if(left<=seg.len){const t=left/seg.len;return new T.Vector3(seg.a.x+seg.dx*t,seg.a.y+(seg.b.y-seg.a.y)*t,seg.a.z+seg.dz*t)}left-=seg.len}return coursePoints[coursePoints.length-1].clone()}
-const checkpoints=[];
-const TOTAL_CHECKPOINTS=5;
-for(let i=1;i<=TOTAL_CHECKPOINTS;i++){
- const distance=routeTotal*i/(TOTAL_CHECKPOINTS+1),p=pointAtRouteDistance(distance);
- let left=distance,seg=courseSegments[0];for(const candidate of courseSegments){if(left<=candidate.len){seg=candidate;break}left-=candidate.len}
- const dir=new T.Vector3(seg.dx/seg.len,(seg.b.y-seg.a.y)/seg.len,seg.dz/seg.len).normalize(),side=new T.Vector3(dir.z,0,-dir.x),yaw=Math.atan2(dir.x,-dir.z),gateMat=i%2?basicC:basicP;
- for(const sign of [-1,1])cube(2,16,2,gateMat,p.x+side.x*sign*46,p.y+6,p.z+side.z*sign*46);
- const beam=cube(94,2,2,gateMat,p.x,p.y+14,p.z);const gateRight=dir.clone().cross(new T.Vector3(0,1,0)).normalize(),gateUp=gateRight.clone().cross(dir).normalize();orientTrackObject(beam,dir,gateRight,gateUp);
- checkpoints.push({p,dir,side,done:false});
-}
-// A visible finish arch replaces the former invisible -900 boundary.
-const finishPoint=coursePoints[coursePoints.length-1],finishX=finishPoint.x,finishY=finishPoint.y,finishZ=finishPoint.z,finishDir=coursePoints[coursePoints.length-1].clone().sub(coursePoints[coursePoints.length-2]).normalize(),finishRight=finishDir.clone().cross(new T.Vector3(0,1,0)).normalize(),finishUp=finishRight.clone().cross(finishDir).normalize();for(let side of [-1,1]){const postPos=finishPoint.clone().addScaledVector(finishRight,side*46).addScaledVector(finishUp,6);const post=cube(2,16,2,basicC,postPos.x,postPos.y,postPos.z);orientTrackObject(post,finishDir,finishRight,finishUp)}const finishBeamPos=finishPoint.clone().addScaledVector(finishUp,14),finishBeam=cube(94,2,2,basicP,finishBeamPos.x,finishBeamPos.y,finishBeamPos.z);orientTrackObject(finishBeam,finishDir,finishRight,finishUp);
-let keys=new Set(),started=false,paused=false,mode='race',speed=0,boost=100,boostLocked=false,boostMustRelease=false,boostingLastFrame=false,credits=0,level=1,checkpointCount=0,nextCheckpoint=0,yaw=0,toastTime=0,raceStart=0,finished=false;
+// Six directional checkpoints and a single terminal finish gate.
+const checkpoints=[],TOTAL_CHECKPOINTS=6;
+for(let i=1;i<=TOTAL_CHECKPOINTS;i++){const distance=routeTotal*i/(TOTAL_CHECKPOINTS+1),p=routeSampleAt(distance),mat=i%2?basicC:basicP;for(const sign of [-1,1]){const v=p.center.clone().addScaledVector(p.right,sign*58).addScaledVector(p.up,8),post=cube(2,16,2,mat,v.x,v.y,v.z);orientTrackObject(post,p.tangent,p.right,p.up)}const v=p.center.clone().addScaledVector(p.up,16),beam=cube(116,2,2,mat,v.x,v.y,v.z);orientTrackObject(beam,p.tangent,p.right,p.up);checkpoints.push({distance,p:p.center.clone(),dir:p.tangent.clone(),side:p.right.clone(),up:p.up.clone(),done:false})}
+const finishSample=routeSampleAt(routeTotal),finishPoint=finishSample.center,finishX=finishPoint.x,finishY=finishPoint.y,finishZ=finishPoint.z,finishDir=finishSample.tangent,finishRight=finishSample.right,finishUp=finishSample.up;
+for(const side of [-1,1]){const v=finishPoint.clone().addScaledVector(finishRight,side*58).addScaledVector(finishUp,8),post=cube(2,16,2,basicC,v.x,v.y,v.z);orientTrackObject(post,finishDir,finishRight,finishUp)}
+const finishBeamPos=finishPoint.clone().addScaledVector(finishUp,16),finishBeam=cube(116,2,2,basicP,finishBeamPos.x,finishBeamPos.y,finishBeamPos.z);orientTrackObject(finishBeam,finishDir,finishRight,finishUp);
+let keys=new Set(),started=false,paused=false,mode='race',speed=0,boost=100,boostLocked=false,boostMustRelease=false,boostingLastFrame=false,credits=0,level=1,checkpointCount=0,nextCheckpoint=0,yaw=0,toastTime=0,raceStart=0,finished=false;let routeProgress=0,flightAltitude=0,steeringOffset=0,offCourseTime=0,lastSafeCheckpointDistance=0,racePhase='idle',phaseTimer=0,lastRouteProjection=null;
 const baseFov=65;const clock=new T.Clock();
 // Locally synthesized Web Audio system. No external sound files or runtime network dependencies.
 const AUDIO_DEFAULTS={master:.78,bgm:.48,sfx:.68,muted:false};let audioSettings={...AUDIO_DEFAULTS};
@@ -463,13 +451,14 @@ function updateEngineAudio(isDriving,boosting){if(!audioCtx||audioCtx.state!=='r
 function updateAudioSetting(key,value){audioSettings[key]=value;applyAudioLevels();saveAudioSettings();const el=$('audio-'+key);if(el&&key!=='muted')el.value=String(Math.round(value*100));const out=$('audio-'+key+'-value');if(out)out.textContent=Math.round(value*100)+'%';const mute=$('audio-muted');if(mute)mute.textContent=audioSettings.muted?'ミュート解除':'ミュート'}
 document.addEventListener('pointerdown',initAudio,{once:true,capture:true});document.addEventListener('keydown',initAudio,{once:true,capture:true});document.addEventListener('click',e=>{if(e.target.closest('button')){const n=performance.now();if(n-lastUiSoundAt>65){lastUiSoundAt=n;sfx('ui')}}},true);
 
-function reset(){car.position.set(0,7,10);car.rotation.set(0,0,0);yaw=speed=0;boost=100;boostLocked=false;boostMustRelease=false;boostingLastFrame=false;finished=false;checkpointCount=0;nextCheckpoint=0;checkpoints.forEach(c=>c.done=false);raceStart=clock.elapsedTime}
+function reset(){const p=routeSampleAt(0);car.position.copy(p.center).addScaledVector(p.up,7);yaw=Math.atan2(p.tangent.x,-p.tangent.z);car.rotation.set(0,yaw,0);speed=0;boost=100;boostLocked=false;boostMustRelease=false;boostingLastFrame=false;finished=false;checkpointCount=0;nextCheckpoint=0;routeProgress=0;flightAltitude=0;steeringOffset=0;offCourseTime=0;lastSafeCheckpointDistance=0;lastRouteProjection=projectToRoute(car.position,0,240);checkpoints.forEach(c=>c.done=false);raceStart=0}
+function respawnAtCheckpoint(){const p=routeSampleAt(Math.min(routeTotal-20,lastSafeCheckpointDistance+8));car.position.copy(p.center).addScaledVector(p.up,7);yaw=Math.atan2(p.tangent.x,-p.tangent.z);car.rotation.set(0,yaw,0);routeProgress=p.distance;flightAltitude=0;steeringOffset=0;speed=Math.min(speed,18);offCourseTime=0;lastRouteProjection=projectToRoute(car.position,routeProgress,180);toast('COURSE RECOVERY　//　CHECKPOINT')}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');toastTime=2}
 function stats(){$('credits').textContent='¢ '+credits.toLocaleString();$('level').textContent=String(level).padStart(2,'0')}
 function panel(title,html){$('dialog').innerHTML='<h2>'+title+'</h2>'+html;$('modal').style.display='flex'}
 function close(){ $('modal').style.display='none'}
-function start(m){initAudio();setBgm('race');sfx('start');mode=m;started=true;paused=false;close();$('menu').style.display='none';$('hud').style.display='block';reset();$('mt').textContent=m==='time'?'TIME ATTACK':m==='rush'?'DAILY RUSH':m==='cruise'?'FREE DRIVE':'NEON GRAND PRIX';$('md').textContent=m==='cruise'?'ネオンの街を自由に走ろう。':'5つのチェックポイントを順番に通過してゴールへ。高低差のあるロングコース！';toast('GET READY　//　RACE START')}
-function home(){started=false;paused=false;keys.clear();updateEngineAudio(false,false);setBgm('menu');$('hud').style.display='none';$('menu').style.display='block';close()}
+function start(m){initAudio();setBgm('menu');mode=m;started=true;paused=false;racePhase='cinematic';phaseTimer=0;close();$('menu').style.display='none';$('hud').style.display='block';reset();$('mt').textContent=m==='time'?'TIME ATTACK':m==='rush'?'DAILY RUSH':m==='cruise'?'FREE DRIVE':'NEON GRAND PRIX';$('md').textContent='8 SECTIONS　｜　6 CHECKPOINTS　｜　ONE-WAY SKY CIRCUIT';$('toast').style.fontSize='22px';toast('NEON OVERDRIVE　//　CIRCUIT PREVIEW')}
+function home(){started=false;paused=false;racePhase='idle';keys.clear();updateEngineAudio(false,false);setBgm('menu');$('hud').style.display='none';$('menu').style.display='block';close()}
 function openGarage(){if(garageActive)return;garageWasStarted=started;garageWasPaused=paused;garageActive=true;close();$('menu').style.display='none';$('hud').style.display='none';$('garageView').style.display='block';garageStage.appendChild(renderer.domElement);updateGarageCamera()}
 function closeGarage(){if(!garageActive)return;garageActive=false;$('world').appendChild(renderer.domElement);$('garageView').style.display='none';if(garageWasStarted){started=true;paused=garageWasPaused;$('menu').style.display='none';$('hud').style.display='block'}else{started=false;paused=false;$('hud').style.display='none';$('menu').style.display='block'}garagePointers.clear();garagePinchDistance=0}
 $('garageBack').onclick=closeGarage;$('garageReset').onclick=resetGarageView;
@@ -488,43 +477,37 @@ document.querySelectorAll('.pad').forEach(b=>{let k=b.dataset.k;b.onpointerdown=
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();garageCamera.aspect=innerWidth/innerHeight;garageCamera.updateProjectionMatrix();garageMinDistance=garageFitDistance();garageMaxDistance=Math.max(garageMinDistance*3.6,garageRadius*7.2);garageDistance=T.MathUtils.clamp(garageDistance,garageMinDistance,garageMaxDistance);updateGarageCamera();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
 camera.position.set(0,15,42);camera.lookAt(0,7,-20);
 function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;rain.position.z+=dt*34;if(rain.position.z>100)rain.position.z=-250;for(const a of cityAnimated){a.mesh.rotation.y=a.baseRotation+Math.sin(t*.16+a.phase)*.18;a.material.emissiveIntensity=.82+.28*Math.sin(t*.72+a.phase)}
-if(started&&!paused&&!garageActive){let f=keys.has('w')||keys.has('arrowup'),bk=keys.has('s')||keys.has('arrowdown'),l=keys.has('a')||keys.has('arrowleft'),r=keys.has('d')||keys.has('arrowright'),boostKey=keys.has(' '),drifting=keys.has('shift');
-if(boostingLastFrame&&!boostKey&&boost<=20){boostLocked=true;boostMustRelease=true;}
-if(boostLocked&&boost>20){boostLocked=false;boostMustRelease=true;}
-if(boostMustRelease&&!boostKey)boostMustRelease=false;
-let boosting=boostKey&&!boostLocked&&!boostMustRelease&&boost>0&&(boost>20||boostingLastFrame);
-speed+=(f?(boosting?62:36):0)*dt-(bk?78*dt:0);speed*=Math.pow(.994,dt*60);speed=T.MathUtils.clamp(speed,0,boosting?145:92);
-if(boosting){boost=Math.max(0,boost-24*dt);if(boost<=0){boost=0;boostLocked=true;boostMustRelease=true;boosting=false;}}else{boost=Math.min(100,boost+17*dt);}
-boostingLastFrame=boosting;if(boosting&&!lastBoostSound){sfx('boost');lastBoostSound=true}else if(!boosting){lastBoostSound=false}
-// Steering changes heading, not lateral position. Keep the vehicle level to prevent unwanted roll/pitch drift.
-yaw+=((l?1:0)-(r?1:0))*dt*(drifting?1.8:1.35)*(0.55+Math.min(speed,90)/90);
-const oldPos=car.position.clone(),forward=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
-const candidate=car.position.clone().addScaledVector(forward,speed*dt*.78);
- const roadY=routeHeightAt(candidate.x,candidate.z);candidate.y=roadY+7;
- if(insideCourse(candidate.x,candidate.z,7)&&!hitsBuilding(candidate)){car.position.copy(candidate)}
- else{if(speed>24&&clock.elapsedTime-lastCollisionAt>.48){sfx('collision',T.MathUtils.clamp(speed/92,.25,1.35));lastCollisionAt=clock.elapsedTime}speed=Math.min(speed,7)}
- if(nextCheckpoint<checkpoints.length){
-  const cp=checkpoints[nextCheckpoint],before=oldPos.clone().sub(cp.p).dot(cp.dir),after=car.position.clone().sub(cp.p).dot(cp.dir);
-  const lateral=Math.abs(car.position.clone().sub(cp.p).dot(cp.side));
-  if(before<0&&after>=0&&lateral<44){
-   cp.done=true;nextCheckpoint++;checkpointCount++;sfx('checkpoint');credits+=500;stats();toast('CHECKPOINT '+checkpointCount+'/'+TOTAL_CHECKPOINTS+'　+¢500');
-   if(checkpointCount===TOTAL_CHECKPOINTS){level++;stats();toast('FINAL SPRINT!')}
-  }
- }
- // Vehicle stays upright. Camera uses the same heading-relative chase offset everywhere, with no zone-based camera switching.
-car.rotation.set(0,yaw,0);
-const chaseOffset=new T.Vector3(Math.sin(yaw)*15,5.5,Math.cos(yaw)*15);
-const camPos=car.position.clone().add(chaseOffset);
-const camTarget=car.position.clone().add(new T.Vector3(-Math.sin(yaw)*9.5,1.2,-Math.cos(yaw)*9.5));
-camera.position.lerp(camPos,1-Math.pow(.00002,dt));camera.lookAt(camTarget);const speedRatio=T.MathUtils.clamp(speed/92,0,1);const targetFov=baseFov+12*speedRatio+(boosting?8:0);camera.fov=T.MathUtils.lerp(camera.fov,targetFov,1-Math.pow(.0008,dt));camera.updateProjectionMatrix();$('speedfx').style.opacity=String(Math.min(.78,Math.max(0,(speedRatio-.12)*.48)+(boosting?.32:0)));$('speedfx').style.transform='scale('+(1+speedRatio*.16+(boosting?.1:0))+')';$('speed').textContent=String(Math.round(speed*2.7)).padStart(3,'0');$('fill').style.width=boost+'%';$('fill').style.background=boost<=20?'linear-gradient(90deg,#ff2929,#ff7138)':'linear-gradient(90deg,#20eaff,#f43cc8)';$('fill').style.boxShadow=boost<=20?'0 0 10px #ff3030':'none';const finishBefore=oldPos.clone().sub(new T.Vector3(finishX,finishY,finishZ)).dot(finishDir),finishAfter=car.position.clone().sub(new T.Vector3(finishX,finishY,finishZ)).dot(finishDir);
- if(nextCheckpoint===TOTAL_CHECKPOINTS&&finishBefore<0&&finishAfter>=0&&Math.abs(car.position.x-finishX)<44&&!finished){
-  finished=true;paused=true;sfx('finish');setBgm('menu');let time=(clock.elapsedTime-raceStart).toFixed(2);credits+=1500;stats();
-  panel('RACE COMPLETE','<p>FINISH LINE　//　COMPLETE!<br>TIME：'+time+' 秒<br>CHECKPOINT：'+TOTAL_CHECKPOINTS+' / '+TOTAL_CHECKPOINTS+'<br>レース完走報酬：¢1,500</p><button class="act" id="retry">もう一度レース</button><button class="act" id="home">タイトルへ</button>');
-  $('retry').onclick=()=>start(mode);$('home').onclick=home;
- }
-$('mt').textContent=mode==='time'?'TIME ATTACK':mode==='rush'?'DAILY RUSH':'NEON GRAND PRIX';$('md').textContent='CHECKPOINT '+checkpointCount+' / '+TOTAL_CHECKPOINTS+'　｜　順番に通過してゴールへ';
+if(started&&!garageActive&&!paused&&racePhase==='racing'){
+ let f=keys.has('w')||keys.has('arrowup'),bk=keys.has('s')||keys.has('arrowdown'),l=keys.has('a')||keys.has('arrowleft'),r=keys.has('d')||keys.has('arrowright'),boostKey=keys.has(' '),drifting=keys.has('shift');
+ if(boostingLastFrame&&!boostKey&&boost<=20){boostLocked=true;boostMustRelease=true}if(boostLocked&&boost>20){boostLocked=false;boostMustRelease=true}if(boostMustRelease&&!boostKey)boostMustRelease=false;
+ let boosting=boostKey&&!boostLocked&&!boostMustRelease&&boost>0&&(boost>20||boostingLastFrame);
+ speed+=(f?(boosting?62:36):0)*dt-(bk?78*dt:0);speed*=Math.pow(.994,dt*60);speed=T.MathUtils.clamp(speed,0,boosting?145:92);
+ if(boosting){boost=Math.max(0,boost-24*dt);if(boost<=0){boost=0;boostLocked=true;boostMustRelease=true;boosting=false}}else boost=Math.min(100,boost+17*dt);
+ boostingLastFrame=boosting;if(boosting&&!lastBoostSound){sfx('boost');lastBoostSound=true}else if(!boosting)lastBoostSound=false;
+ const before=car.position.clone(),expected=Math.min(routeTotal,routeProgress+speed*dt*.78),base=routeSampleAt(routeProgress),baseYaw=Math.atan2(base.tangent.x,-base.tangent.z),steer=(l?1:0)-(r?1:0);
+ steeringOffset=T.MathUtils.clamp(steeringOffset+steer*dt*(drifting?1.05:.78),-.78,.78);steeringOffset*=Math.exp(-1.45*dt);yaw=baseYaw+steeringOffset;
+ const forward=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),candidate=car.position.clone().addScaledVector(forward,speed*dt*.78),vertical=(keys.has('e')?1:0)-(keys.has('q')?1:0);
+ flightAltitude=T.MathUtils.clamp(flightAltitude+vertical*dt*24,-12,64);
+ const projection=projectToRoute(candidate,expected,Math.max(240,speed*dt*.78+180));
+ if(projection){const frame=routeSampleAt(projection.distance);candidate.copy(projection.point).addScaledVector(frame.right,projection.lateral).addScaledVector(frame.up,7+flightAltitude);
+  if(Math.abs(projection.lateral)>55&&Math.abs(projection.lateral)<84&&projection.height<34){candidate.addScaledVector(frame.right,-Math.sign(projection.lateral)*(Math.abs(projection.lateral)-55));if(speed>18&&clock.elapsedTime-lastCollisionAt>.48){sfx('collision',T.MathUtils.clamp(speed/92,.25,1.25));lastCollisionAt=clock.elapsedTime}}
+  const out=Math.abs(projection.lateral)>94||projection.height<-18||projection.height>118;if(out)offCourseTime+=dt;else offCourseTime=Math.max(0,offCourseTime-dt*1.8);
+  if(offCourseTime>1.15)respawnAtCheckpoint();else if(!hitsBuilding(candidate)){car.position.copy(candidate);routeProgress=Math.max(routeProgress,projection.distance);lastRouteProjection=projection}else{if(speed>18&&clock.elapsedTime-lastCollisionAt>.48){sfx('collision',T.MathUtils.clamp(speed/92,.25,1.25));lastCollisionAt=clock.elapsedTime}speed=Math.min(speed,8)}
+ }else offCourseTime+=dt;
+ if(nextCheckpoint<checkpoints.length){const cp=checkpoints[nextCheckpoint],b=before.clone().sub(cp.p).dot(cp.dir),a=car.position.clone().sub(cp.p).dot(cp.dir),off=car.position.clone().sub(cp.p),lat=Math.abs(off.dot(cp.side)),h=off.dot(cp.up);if(b<0&&a>=0&&lat<56&&h>-8&&h<70){cp.done=true;nextCheckpoint++;checkpointCount++;lastSafeCheckpointDistance=cp.distance;sfx('checkpoint');credits+=500;stats();toast('CHECKPOINT '+checkpointCount+'/'+TOTAL_CHECKPOINTS+'　+¢500');if(checkpointCount===TOTAL_CHECKPOINTS){level++;stats();toast('FINAL SPRINT!')}}}
+ const current=routeSampleAt(routeProgress),ahead=routeSampleAt(Math.min(routeTotal,routeProgress+28+Math.min(34,speed*.24)));yaw=Math.atan2(current.tangent.x,-current.tangent.z)+steeringOffset;car.rotation.set(0,yaw,0);
+ const camPos=car.position.clone().addScaledVector(current.tangent,-(19+Math.min(5,speed*.045))).addScaledVector(current.up,7.5),safeCam=camPos.clone();for(let k=1;k<=7;k++){const probe=car.position.clone().lerp(camPos,k/7);if(hitsBuilding(probe)){safeCam.lerp(car.position,.22);break}}
+ const target=car.position.clone().lerp(ahead.center,.22).addScaledVector(current.up,2.1);camera.position.lerp(safeCam,1-Math.exp(-dt*8.5));camera.lookAt(target);
+ const ratio=T.MathUtils.clamp(speed/92,0,1);camera.fov=T.MathUtils.lerp(camera.fov,baseFov+10*ratio+(boosting?6:0),1-Math.exp(-dt*3.2));camera.updateProjectionMatrix();
+ $('speedfx').style.opacity=String(Math.min(.78,Math.max(0,(ratio-.12)*.48)+(boosting?.32:0)));$('speedfx').style.transform='scale('+(1+ratio*.16+(boosting?.1:0))+')';$('speed').textContent=String(Math.round(speed*2.7)).padStart(3,'0');$('fill').style.width=boost+'%';$('fill').style.background=boost<=20?'linear-gradient(90deg,#ff2929,#ff7138)':'linear-gradient(90deg,#20eaff,#f43cc8)';$('fill').style.boxShadow=boost<=20?'0 0 10px #ff3030':'none';
+ if(nextCheckpoint===TOTAL_CHECKPOINTS&&routeProgress>=routeTotal-18&&!finished){finished=true;paused=true;sfx('finish');setBgm('menu');const time=(clock.elapsedTime-raceStart).toFixed(2);credits+=1500;stats();panel('RACE COMPLETE','<p>FINISH LINE　//　COMPLETE!<br>TIME：'+time+' 秒<br>CHECKPOINT：'+TOTAL_CHECKPOINTS+' / '+TOTAL_CHECKPOINTS+'<br>レース完走報酬：¢1,500</p><button class="act" id="retry">もう一度レース</button><button class="act" id="home">タイトルへ</button>');$('retry').onclick=()=>start(mode);$('home').onclick=home}
+ $('mt').textContent=mode==='time'?'TIME ATTACK':mode==='rush'?'DAILY RUSH':'NEON GRAND PRIX';$('md').textContent='SECTION '+Math.min(8,Math.floor(routeProgress/routeTotal*8)+1)+' / 8　｜　CHECKPOINT '+checkpointCount+' / '+TOTAL_CHECKPOINTS;
+}else if(started&&!garageActive&&!paused&&racePhase!=='racing'){
+ phaseTimer+=dt;
+ if(racePhase==='cinematic'){const shot=routeSampleAt(Math.min(routeTotal*.28,routeTotal*.045+phaseTimer*135)),desired=phaseTimer<3.1?shot.center.clone().addScaledVector(shot.right,150).addScaledVector(shot.up,62).addScaledVector(shot.tangent,95):car.position.clone().addScaledVector(routeSampleAt(0).tangent,-21).addScaledVector(routeSampleAt(0).up,8),look=phaseTimer<3.1?shot.center.clone().addScaledVector(shot.tangent,65):car.position.clone().addScaledVector(routeSampleAt(0).tangent,24);camera.position.lerp(desired,1-Math.exp(-dt*2.6));camera.lookAt(look);if(phaseTimer>=4){racePhase='countdown';phaseTimer=0;$('toast').style.fontSize='58px';toast('3')}}
+ else if(racePhase==='countdown'){const n=Math.floor(phaseTimer),label=n===0?'3':n===1?'2':n===2?'1':'GO!';if(Math.floor(phaseTimer*5)!==Math.floor((phaseTimer-dt)*5)){toast(label);$('toast').style.fontSize='58px'}if(phaseTimer>=4){racePhase='racing';phaseTimer=0;raceStart=clock.elapsedTime;setBgm('race');sfx('start');$('toast').style.fontSize='22px';toast('GO!')}}
 }else if(!started&&!garageActive){$('speedfx').style.opacity='0';const menuCarX=15+Math.sin(t*.35)*2,menuCarY=15+Math.sin(t*.7)*1.5,menuCarZ=-25;car.position.set(menuCarX,menuCarY,menuCarZ);car.rotation.y=Math.sin(t*.22)*.12;const menuAspect=camera.aspect,compactMenu=menuAspect<1.25,menuTarget=new T.Vector3(menuCarX-7,menuCarY-1,menuCarZ),menuCameraOffset=compactMenu?new T.Vector3(22,10,27):new T.Vector3(25,12,29),menuCameraPosition=menuTarget.clone().add(menuCameraOffset),menuFov=compactMenu?43:39;camera.fov=T.MathUtils.lerp(camera.fov,menuFov,.045);camera.updateProjectionMatrix();camera.position.lerp(menuCameraPosition,.045);camera.lookAt(menuTarget)}
-if(started)updateEngineAudio(!paused&&!garageActive,boostingLastFrame&&!garageActive);else updateEngineAudio(false,false);
+if(started)updateEngineAudio(!paused&&!garageActive&&racePhase==='racing',boostingLastFrame&&!garageActive&&racePhase==='racing');else updateEngineAudio(false,false);
 updatePlasmaEffects(dt,t,started&&!paused&&!garageActive&&boostingLastFrame);if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').classList.remove('on')}renderer.render(garageActive?garageScene:scene,garageActive?garageCamera:camera)}
 reset();animate();
 </script></body></html>
