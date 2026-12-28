@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.6.1.2</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.0.0</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,7 +28,7 @@
 </style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.6.1.2</b></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.0.0</b></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button><button class="pad vup" data-k="e">ALT ↑</button><button class="pad vdown" data-k="q">ALT ↓</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -51,7 +51,7 @@ window.addEventListener('unhandledrejection',function(e){
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 window.__NEON_BOOT_READY__=false;
 try{
-const $=id=>document.getElementById(id),scene=new T.Scene();scene.background=new T.Color(0x050b18);scene.fog=new T.FogExp2(0x10263b,.00024);
+const $=id=>document.getElementById(id),scene=new T.Scene();scene.background=new T.Color(0x050b18);scene.fog=new T.FogExp2(0x10263b,.00019);
 const camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,4200),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('world').appendChild(renderer.domElement);
 scene.add(new T.HemisphereLight(0x9bdcff,0x111322,1.8));const sun=new T.DirectionalLight(0xa4caff,2);sun.position.set(-70,120,50);sun.castShadow=true;scene.add(sun);const cyan=new T.PointLight(0x16dfff,100,100);cyan.position.set(0,24,-35);scene.add(cyan);const pink=new T.PointLight(0xff31b6,85,110);pink.position.set(45,30,-90);scene.add(pink);
 const material=(c,m=.25,r=.55)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
@@ -221,10 +221,11 @@ function citySpot(distance,side,offset,w,d,skipLandmark=false){
   clearance=cityCourseClearance(x,z);attempts++;
  }
  if(clearance<safeRadius)return null;
- return {x,z,yaw:Math.atan2(route.forward.x,-route.forward.z),routeY:route.y,clearance};
+ return {x,z,yaw:Math.atan2(route.forward.x,-route.forward.z),routeY:route.y,clearance,distance};
 }
+const cityAdSites=[];
 function cityBuild(data){
- const {x,z,yaw,w,h,d,type,layer,index}=data,base=-8,coreColor=new T.Color().setHSL(cityRange(.53,.68),cityRange(.28,.48),cityRange(.12,.22));
+ const {x,z,yaw,w,h,d,type,layer,index,routeDistance}=data,base=-8,coreColor=new T.Color().setHSL(cityRange(.53,.68),cityRange(.28,.48),cityRange(.12,.22));
  cityMatrix(cityCoreBuckets[type],x,base+h*.5,z,w,h,d,yaw,coreColor);
  const boundRadius=Math.hypot(w,d)*.5+5;buildingColliders.push({minX:x-boundRadius,maxX:x+boundRadius,minZ:z-boundRadius,maxZ:z+boundRadius,bottom:base-2,top:base+h+18});
  const floors=Math.max(3,Math.min(layer===0?15:layer===1?11:7,Math.floor(h/(layer===0?8.5:10.5))));
@@ -288,6 +289,7 @@ function cityBuild(data){
   const p=cityLocalPoint(x,z,cityRange(-w*.2,w*.2),cityRange(-d*.2,d*.2),yaw);
   cityAddRoof(x,base+h+7,z,p.x-x,p.z-z,.55,13,.55,yaw,new T.Color(0x66b8ce));
  }
+ cityAdSites.push({x,z,yaw,w,h,d,layer,index,routeDistance});
 }
 function cityFlush(bucket,geometry,mat){
  if(!bucket.length)return;
@@ -320,23 +322,23 @@ function cityCreateLandmark(distance,side,offset,index){
  const beaconRing=new T.Mesh(new T.TorusGeometry(4,.5,6,24),cyanMat);beaconRing.rotation.x=Math.PI/2;beaconRing.position.y=h+12;group.add(beaconRing);
  cityAnimated.push({mesh:beacon,material:beaconMat,phase:index*1.7,baseRotation:0});
 }
-const cityNearStep=108,cityMidStep=108,cityFarStep=128;
+const cityNearStep=142,cityMidStep=214,cityFarStep=286;
 for(let distance=48;distance<cityRouteLength-28;distance+=cityNearStep){
  for(const side of [-1,1]){
-  const w=cityRange(25,47),d=cityRange(22,43),spot=citySpot(distance+cityRange(-22,22),side,cityRange(170,285),w,d);
-  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(72,218),d,type:Math.floor(cityRange(0,4)),layer:0,index:Math.floor(distance/10)+side+1});
+  const w=cityRange(25,47),d=cityRange(22,43),spot=citySpot(distance+cityRange(-22,22),side,cityRange(232,345),w,d);
+  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(72,218),d,type:Math.floor(cityRange(0,4)),layer:0,index:Math.floor(distance/10)+side+1,routeDistance:spot.distance});
  }
 }
 for(let distance=28;distance<cityRouteLength-20;distance+=cityMidStep){
  for(const side of [-1,1]){
-  const w=cityRange(30,68),d=cityRange(27,62),spot=citySpot(distance+cityRange(-20,20),side,cityRange(365,620),w,d);
-  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(105,285),d,type:Math.floor(cityRange(0,4)),layer:1,index:Math.floor(distance/8)+side+3});
+  const w=cityRange(30,68),d=cityRange(27,62),spot=citySpot(distance+cityRange(-20,20),side,cityRange(492,705),w,d);
+  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(105,285),d,type:Math.floor(cityRange(0,4)),layer:1,index:Math.floor(distance/8)+side+3,routeDistance:spot.distance});
  }
 }
 for(let distance=22;distance<cityRouteLength-15;distance+=cityFarStep){
  for(const side of [-1,1]){
-  const w=cityRange(38,88),d=cityRange(34,82),spot=citySpot(distance+cityRange(-18,18),side,cityRange(760,1320),w,d);
-  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(105,345),d,type:Math.floor(cityRange(0,4)),layer:2,index:Math.floor(distance/7)+side+7});
+  const w=cityRange(38,88),d=cityRange(34,82),spot=citySpot(distance+cityRange(-18,18),side,cityRange(900,1260),w,d);
+  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(105,345),d,type:Math.floor(cityRange(0,4)),layer:2,index:Math.floor(distance/7)+side+7,routeDistance:spot.distance});
  }
 }
 cityLandmarkSpots.forEach((p,i)=>cityCreateLandmark(p.distance,p.side,p.offset,i));
@@ -346,6 +348,76 @@ for(let i=0;i<cityTrimBuckets.length;i++){cityFlush(cityTrimBuckets[i],cityTrimG
 cityFlush(cityMassBucket,cityMassGeo,cityMassMat);
 
 cityFlush(cityRoofBucket,cityMassGeo,cityRoofMat);
+
+
+const cityStreetRoot=new T.Group();scene.add(cityStreetRoot);
+const cityStreetAsphalt=new T.MeshStandardMaterial({color:0x9aa9b7,map:roadTexture,metalness:.28,roughness:.86,side:T.DoubleSide});
+const cityStreetSidewalk=new T.MeshStandardMaterial({color:0x26394b,metalness:.48,roughness:.7});
+const cityStreetMark=new T.MeshBasicMaterial({color:0xd8f0f5});
+const cityStreetGlow=new T.MeshBasicMaterial({color:0x25dff4});
+const cityStreetRoadPos=[],cityStreetRoadUv=[],cityStreetRoadIdx=[],cityStreetWalkPos=[],cityStreetWalkUv=[],cityStreetWalkIdx=[],cityStreetMarkPos=[],cityStreetMarkIdx=[];
+function cityAppendStrip(pos,uv,idx,points,width,y){
+ const start=pos.length/3;
+ for(let i=0;i<points.length;i++){const p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1,nx=-dz/len,nz=dx/len,half=width*.5;pos.push(p.x+nx*half,y,p.z+nz*half,p.x-nx*half,y,p.z-nz*half);const u=i/Math.max(1,points.length-1);uv.push(0,u*width/24,1,u*width/24);if(i<points.length-1){const q=start+i*2;idx.push(q,q+2,q+1,q+1,q+2,q+3)}}
+}
+function cityAppendMarkQuad(cx,cz,dx,dz,width,length,y){
+ const l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l,nx=-uz,nz=ux,h=length*.5,w=width*.5,q=cityStreetMarkPos.length/3;
+ cityStreetMarkPos.push(cx-ux*h-nx*w,y,cz-uz*h-nz*w,cx-ux*h+nx*w,y,cz-uz*h+nz*w,cx+ux*h-nx*w,y,cz+uz*h-nz*w,cx+ux*h+nx*w,y,cz+uz*h+nz*w);cityStreetMarkIdx.push(q,q+1,q+2,q+1,q+3,q+2);
+}
+const cityRoadOffsets=[155,420,780,1320];
+for(const side of [-1,1])for(let lane=0;lane<cityRoadOffsets.length;lane++){
+ const offset=cityRoadOffsets[lane],points=[];for(let d=0;d<=cityRouteLength;d+=18){const f=cityRouteSample(Math.min(cityRouteLength,d)),n=new T.Vector3(-f.forward.z,0,f.forward.x);points.push(new T.Vector3(f.x+n.x*side*offset,-8.72,f.z+n.z*side*offset))}
+ if(points.length>1){const width=lane===0?28:lane===1?24:lane===2?22:20;cityAppendStrip(cityStreetWalkPos,cityStreetWalkUv,cityStreetWalkIdx,points,width+10,-8.88);cityAppendStrip(cityStreetRoadPos,cityStreetRoadUv,cityStreetRoadIdx,points,width,-8.69);
+  for(let i=0;i<points.length-1;i+=4){const a=points[i],b=points[Math.min(points.length-1,i+1)];cityAppendMarkQuad((a.x+b.x)*.5,(a.z+b.z)*.5,b.x-a.x,b.z-a.z,.38,5,-8.65)}
+  for(let i=0;i<points.length-3;i+=8){const a=points[i],b=points[Math.min(points.length-1,i+2)];cityAppendMarkQuad((a.x+b.x)*.5,(a.z+b.z)*.5,b.x-a.x,b.z-a.z,.22,8,-8.64)}
+  for(const edge of [-1,1])for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,cx=(a.x+b.x)*.5+nx*edge*(width*.5-1.1),cz=(a.z+b.z)*.5+nz*edge*(width*.5-1.1);cityAppendMarkQuad(cx,cz,dx,dz,.28,l,-8.635)}
+ }
+}
+for(const side of [-1,1])for(let d=90;d<cityRouteLength-40;d+=218){
+ const f=cityRouteSample(d),n=new T.Vector3(-f.forward.z,0,f.forward.x),a=new T.Vector3(f.x+n.x*side*cityRoadOffsets[0],-8.72,f.z+n.z*side*cityRoadOffsets[0]),b=new T.Vector3(f.x+n.x*side*cityRoadOffsets[3],-8.72,f.z+n.z*side*cityRoadOffsets[3]),points=[a,b],v=b.clone().sub(a),length=v.length();
+ if(length>100){cityAppendStrip(cityStreetWalkPos,cityStreetWalkUv,cityStreetWalkIdx,points,29,-8.88);cityAppendStrip(cityStreetRoadPos,cityStreetRoadUv,cityStreetRoadIdx,points,19,-8.69);const dir=v.normalize();
+  for(let k=0;k<Math.floor(length/18);k++){const p=a.clone().addScaledVector(dir,k*18+9);cityAppendMarkQuad(p.x,p.z,dir.x,dir.z,.24,6,-8.64)}
+  for(const offset of cityRoadOffsets){const c=new T.Vector3(f.x+n.x*side*offset,-8.63,f.z+n.z*side*offset);for(let stripe=-3;stripe<=3;stripe++){const p=c.clone().addScaledVector(dir,stripe*2.05);cityAppendMarkQuad(p.x,p.z,n.x*side,n.z*side,7.5,1.05,-8.625)}const curb=c.clone().addScaledVector(n,side*15);cityAppendMarkQuad(curb.x,curb.z,dir.x,dir.z,2.2,5.5,-8.62)}
+ }
+}
+function cityCommitGeometry(pos,uv,idx,mat,name){if(!pos.length)return null;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new T.Mesh(g,mat);m.name=name;m.receiveShadow=true;cityStreetRoot.add(m);return m}
+cityCommitGeometry(cityStreetWalkPos,cityStreetWalkUv,cityStreetWalkIdx,cityStreetSidewalk,'RAIN CITY — sidewalks and curb bands');
+cityCommitGeometry(cityStreetRoadPos,cityStreetRoadUv,cityStreetRoadIdx,cityStreetAsphalt,'RAIN CITY — continuous arterial and cross-street asphalt');
+if(cityStreetMarkPos.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(cityStreetMarkPos,3));g.setIndex(cityStreetMarkIdx);g.computeVertexNormals();const m=new T.Mesh(g,cityStreetMark);m.name='RAIN CITY — lane dividers and crosswalks';cityStreetRoot.add(m)}
+const cityAmberPos=[],cityAmberUv=[],cityAmberIdx=[];
+for(const side of [-1,1])for(const offset of cityRoadOffsets.slice(0,3)){const pts=[];for(let d=0;d<=cityRouteLength;d+=36){const f=cityRouteSample(Math.min(cityRouteLength,d)),n=new T.Vector3(-f.forward.z,0,f.forward.x);pts.push(new T.Vector3(f.x+n.x*side*offset,-8.625,f.z+n.z*side*offset))}cityAppendStrip(cityAmberPos,cityAmberUv,cityAmberIdx,pts,.16,-8.625)}
+cityCommitGeometry(cityAmberPos,cityAmberUv,cityAmberIdx,cityStreetGlow,'RAIN CITY — embedded cyan guidance filaments');
+
+const cityAds=[];
+function cityDrawAd(ad,time){
+ const c=ad.ctx,w=ad.canvas.width,h=ad.canvas.height,k=ad.kind,grad=c.createLinearGradient(0,0,w,h);grad.addColorStop(0,k%2?'#071d35':'#10102d');grad.addColorStop(.55,k%3?'#092d46':'#31133f');grad.addColorStop(1,'#050b18');c.fillStyle=grad;c.fillRect(0,0,w,h);c.strokeStyle='rgba(79,229,255,.18)';c.lineWidth=1;for(let x=0;x<w;x+=24){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<h;y+=24){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+ const sweep=(time*72+ad.phase*91)%(w+90)-45,sg=c.createLinearGradient(sweep-36,0,sweep+36,0);sg.addColorStop(0,'rgba(60,230,255,0)');sg.addColorStop(.5,'rgba(60,230,255,.2)');sg.addColorStop(1,'rgba(60,230,255,0)');c.fillStyle=sg;c.fillRect(sweep-36,0,72,h);c.save();c.shadowBlur=14;c.shadowColor=k%2?'#ff4bc8':'#3cecff';
+ if(k===0){const x=42+((time*58+ad.phase*37)%(w+130))-65,y=92+Math.sin(time*2+ad.phase)*8;c.fillStyle='#eafaff';c.beginPath();c.moveTo(x-42,y+9);c.lineTo(x-25,y-8);c.lineTo(x+20,y-11);c.lineTo(x+43,y+5);c.lineTo(x+38,y+14);c.lineTo(x-38,y+14);c.closePath();c.fill();c.fillStyle='#38eaff';for(const q of [-23,24]){c.beginPath();c.arc(x+q,y+13,7,0,Math.PI*2);c.fill()}c.fillStyle='#eafaff';c.font='bold 25px Arial';c.fillText('YORU / HOVER GT',18,35);c.font='bold 12px Arial';c.fillText('ENGINEERED FOR THE NIGHT',20,158)}
+ else if(k===1){const x=250+Math.cos(time*.9+ad.phase)*48,y=88+Math.sin(time*.9+ad.phase)*25;for(let q=0;q<4;q++){c.strokeStyle=q%2?'#ff55c8':'#51efff';c.lineWidth=2+q*.8;c.beginPath();c.ellipse(x,y,24+q*15,14+q*12,time*.4+q,0,Math.PI*2);c.stroke()}c.fillStyle='#f4fdff';c.font='bold 24px Arial';c.fillText('NEXUS ENERGY',18,34);c.font='13px Arial';c.fillText('POWER THE NEXT HORIZON',18,158)}
+ else if(k===2){c.translate(256,84);c.rotate(time*.28+ad.phase);c.strokeStyle='#55eaff';c.lineWidth=5;c.strokeRect(-38,-38,76,76);c.rotate(-time*.56-ad.phase);c.strokeStyle='#ff5bd4';c.strokeRect(-25,-25,50,50);c.restore();c.save();c.fillStyle='#f4fbff';c.font='bold 25px Arial';c.textAlign='center';c.fillText('NEON//NOVA',256,155);c.textAlign='left'}
+ else if(k===3){c.translate(256,83);c.rotate(time*.8+ad.phase);c.strokeStyle='#5beaff';c.lineWidth=5;c.beginPath();c.moveTo(0,-42);c.lineTo(44,0);c.lineTo(0,42);c.lineTo(-44,0);c.closePath();c.stroke();c.fillStyle='rgba(65,220,255,.3)';c.fill();c.restore();c.save();c.fillStyle='#f4fbff';c.font='bold 24px Arial';c.textAlign='center';c.fillText('QUANTUM DRIVE',256,155);c.textAlign='left'}
+ else if(k===4){c.fillStyle='#f7fbff';c.font='bold 28px Arial';c.fillText('NIGHT CITY FEST',18,48);c.font='bold 50px Arial';c.fillStyle='#ff64d7';c.fillText(String(24-Math.floor(time*1.5%24)).padStart(2,'0')+':'+String(Math.floor(time*3%60)).padStart(2,'0'),18,112);c.font='13px Arial';c.fillStyle='#8defff';c.fillText('LIVE ABOVE THE CLOUDS',18,158)}
+ else{c.strokeStyle='#54eaff';c.lineWidth=2;for(let q=0;q<7;q++){c.beginPath();for(let x=0;x<=w;x+=5){const y=82+Math.sin(x*.035+time*1.6+q*.65)*15+q*7;if(x===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke()}c.fillStyle='#fff';c.font='bold 25px Arial';c.fillText('SYNTHETIC DREAMS',18,34);c.font='13px Arial';c.fillText('A NEW FREQUENCY FOR TOMORROW',18,164)}c.restore();
+}
+function cityCreateAd(site,kind){
+ const f=cityRouteSample(site.routeDistance||0),angle=Math.atan2(f.x-site.x,f.z-site.z),toward=new T.Vector3(Math.sin(angle),0,Math.cos(angle)),group=new T.Group();group.position.set(site.x+toward.x*(site.d*.5+.65),-8+site.h*.57,site.z+toward.z*(site.d*.5+.65));group.rotation.y=angle;
+ const width=T.MathUtils.clamp(site.w*.72,18,34),height=width*.55,frameMat=new T.MeshStandardMaterial({color:0x10253a,metalness:.86,roughness:.22,emissive:0x061522}),trimMat=new T.MeshBasicMaterial({color:kind%2?0xff4bc9:0x39eaff}),frame=new T.Mesh(new T.BoxGeometry(width+2.2,height+2.2,.9),frameMat);group.add(frame);
+ const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;const ctx=canvas.getContext('2d'),texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:texture,toneMapped:false,side:T.DoubleSide}));panel.position.z=.49;group.add(panel);
+ for(const y of [-height*.5-.48,height*.5+.48]){const bar=new T.Mesh(new T.BoxGeometry(width+2,.55,.7),trimMat);bar.position.y=y;bar.position.z=.54;group.add(bar)}for(const x of [-width*.5-.48,width*.5+.48]){const bar=new T.Mesh(new T.BoxGeometry(.55,height+2,.7),trimMat);bar.position.x=x;bar.position.z=.54;group.add(bar)}
+ cityStreetRoot.add(group);const ad={canvas,ctx,texture,kind,phase:kind*1.73};cityAds.push(ad);cityDrawAd(ad,0);
+}
+cityAdSites.filter(s=>s.layer<2&&((s.index%5===0)||(s.layer===1&&s.index%7===0))).slice(0,18).forEach((site,i)=>cityCreateAd(site,i%6));
+let cityAdClock=0;function updateCityAds(dt,time){cityAdClock+=dt;if(cityAdClock<.085)return;cityAdClock=0;for(const ad of cityAds){cityDrawAd(ad,time);ad.texture.needsUpdate=true}}
+const closeFXZones=[
+{at:.105,run:d=>{envMachine(d,-148,142,34,1.2);envHalo(d+36,152,158,31,1,.62)}},
+{at:.255,run:d=>{envManta(d+18,-158,155,2.2);envBillboard(d-28,155,142,2.8)}},
+{at:.405,run:d=>{envMachine(d,152,165,39,3.1);envHalo(d-32,-150,145,36,3.7)}},
+{at:.545,run:d=>{envDragon(d+22,-158,175);envMachine(d-34,158,148,32,4.3)}},
+{at:.675,run:d=>{envManta(d-16,155,150,5.1);envHalo(d+38,-150,168,34,5.8)}},
+{at:.785,run:d=>{envMachine(d,150,150,36,6.2);envBillboard(d+30,-158,142,6.8)}},
+{at:.91,run:d=>{envDragon(d-18,160,178);envHalo(d+34,-150,150,38,7.3)}}
+];
+for(const z of closeFXZones)z.run(routeTotal*z.at);
 
 // ULTIMATE ENVIRONMENT EXPERIENCE: route-anchored scenery only; no colliders or gameplay changes.
 const environmentFX=new T.Group();scene.add(environmentFX);
@@ -360,23 +432,23 @@ function envGate(d,k=1){const g=envAnchor(d,0,24),a=new T.Mesh(new T.TorusGeomet
 function envBillboard(d,s,h,p){const g=envAnchor(d,s,h),panel=new T.Mesh(new T.PlaneGeometry(48,25),envGlass),edge=new T.Mesh(new T.EdgesGeometry(new T.PlaneGeometry(48,25)),envGlow),ring=new T.Mesh(new T.TorusGeometry(7,.35,6,48),envPink),scan=new T.Mesh(new T.PlaneGeometry(43,.22),envCyan);ring.position.z=.5;scan.position.z=.7;g.add(panel,edge,ring,scan);envAnimators.push({kind:'billboard',group:g,ring,scan,phase:p,baseY:g.position.y})}
 function envMachine(d,s,h,r,p){const g=envAnchor(d,s,h),core=new T.Mesh(new T.IcosahedronGeometry(r*.28,2),envGlass),rings=[],arms=new T.Group();g.add(core,arms);for(let i=0;i<3;i++){const q=new T.Mesh(new T.TorusGeometry(r*(.62+i*.22),i===1?1.35:.8,10,88),i===1?envPink:envCyan);q.rotation.set(i*.72,0,i*.48);g.add(q);rings.push(q)}for(let i=0;i<4;i++){const q=new T.Mesh(new T.BoxGeometry(r*1.9,1.2,1.2),i%2?envPink:envCyan);q.rotation.z=i*Math.PI/4;arms.add(q)}envAnimators.push({kind:'machine',group:g,core,rings,arms,phase:p})}
 function envWing(parent,mirror){const w=new T.Group();w.scale.x=mirror;w.position.set(3.2,0,0);parent.add(w);const sh=new T.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(17,15,43,12);sh.quadraticCurveTo(37,2,57,-7);sh.quadraticCurveTo(31,-5,17,-18);sh.quadraticCurveTo(8,-10,0,0);w.add(new T.Mesh(new T.ShapeGeometry(sh,18),envGlass));envTube([[0,0,0],[14,7,2],[30,10,1],[43,12,0]],.42,envCyan,w,24);envTube([[0,0,0],[15,-5,-2],[33,-4,-5],[57,-7,0]],.34,envGlow,w,24);envTube([[0,0,0],[11,-9,-5],[17,-18,0]],.28,envPink,w,18);return w}
-function envDragon(d,s,h){const anchor=envAnchor(d,s,h),g=new T.Group();anchor.add(g);const body=new T.MeshBasicMaterial({color:0x65eaff,transparent:true,opacity:.48,blending:T.AdditiveBlending}),detail=new T.MeshBasicMaterial({color:0xb5fbff,transparent:true,opacity:.92,blending:T.AdditiveBlending});envTube([[0,0,-53],[0,1,-40],[0,-1,-26],[0,0,-12],[0,2,0],[0,4,13],[0,5,23]],4.1,body,g,96);envTube([[0,0,-53],[0,1,-65],[0,-1,-78],[0,-3,-88]],1.25,envCyan,g,48);const head=new T.Mesh(new T.SphereGeometry(5.8,24,18),body);head.position.set(0,5,28);head.scale.set(1.15,.78,1.45);g.add(head);const muzzle=new T.Mesh(new T.SphereGeometry(3.1,20,14),detail);muzzle.position.set(0,3.4,34);muzzle.scale.set(.9,.62,1.45);g.add(muzzle);for(const q of [-1,1]){const eye=new T.Mesh(new T.SphereGeometry(.7,12,10),envGlow);eye.position.set(q*4.3,6.3,31);g.add(eye);envTube([[q*2.5,8,27],[q*4,13,24],[q*6,15,27]],.72,detail,g,18);const horn=new T.Mesh(new T.ConeGeometry(2.1,8,7),envCyan);horn.position.set(q*2.6,1,17);horn.rotation.x=.35;horn.rotation.z=q*.38;g.add(horn)}const wings=[envWing(g,1),envWing(g,-1)],tail=new T.Group();tail.position.z=-48;g.add(tail);envTube([[0,0,0],[0,-1,-9],[1,-2,-19],[0,-4,-29]],1.45,body,tail,36);const fin=new T.Mesh(new T.ConeGeometry(3.4,12,7),envPink);fin.position.set(0,-3,-29);fin.rotation.x=Math.PI/2;tail.add(fin);const scan=new T.Mesh(new T.TorusGeometry(1,.22,6,40),envGlow);scan.scale.set(8,8,1);scan.position.z=-8;g.add(scan);envCreatures.push({kind:'dragon',anchor,g,wings,tail,head,scan,phase:d*.002,baseY:anchor.position.y})}
+function envDragon(d,s,h){const anchor=envAnchor(d,s,h),g=new T.Group();anchor.add(g);const body=new T.MeshBasicMaterial({color:0x65eaff,transparent:true,opacity:.48,blending:T.AdditiveBlending}),detail=new T.MeshBasicMaterial({color:0xb5fbff,transparent:true,opacity:.92,blending:T.AdditiveBlending});envTube([[0,0,-53],[0,1,-40],[0,-1,-26],[0,0,-12],[0,2,0],[0,4,13],[0,5,23]],4.6,body,g,160);envTube([[0,0,-53],[0,1,-65],[0,-1,-78],[0,-3,-88]],1.25,envCyan,g,48);const head=new T.Mesh(new T.SphereGeometry(5.8,24,18),body);head.position.set(0,5,28);head.scale.set(1.15,.78,1.45);g.add(head);const muzzle=new T.Mesh(new T.SphereGeometry(3.1,20,14),detail);muzzle.position.set(0,3.4,34);muzzle.scale.set(.9,.62,1.45);g.add(muzzle);for(const q of [-1,1]){const eye=new T.Mesh(new T.SphereGeometry(.7,12,10),envGlow);eye.position.set(q*4.3,6.3,31);g.add(eye);envTube([[q*2.5,8,27],[q*4,13,24],[q*6,15,27]],.72,detail,g,18);const horn=new T.Mesh(new T.ConeGeometry(2.1,8,7),envCyan);horn.position.set(q*2.6,1,17);horn.rotation.x=.35;horn.rotation.z=q*.38;g.add(horn)}const scaleGeo=new T.IcosahedronGeometry(1,1),scaleMesh=new T.InstancedMesh(scaleGeo,detail,112),scaleDummy=new T.Object3D();let scaleIndex=0;for(let row=0;row<14;row++){const z=-43+row*4.6,radius=4.1*Math.sqrt(Math.max(.12,1-Math.pow((z+10)/42,2)));for(let ring=0;ring<8;ring++){const a=ring*Math.PI/4;scaleDummy.position.set(Math.cos(a)*radius,Math.sin(a)*radius,z);scaleDummy.rotation.set(Math.sin(a)*.3,0,a);scaleDummy.scale.set(.85,.38,1.45);scaleDummy.updateMatrix();scaleMesh.setMatrixAt(scaleIndex++,scaleDummy.matrix)}}scaleMesh.count=scaleIndex;scaleMesh.instanceMatrix.needsUpdate=true;g.add(scaleMesh);for(let i=0;i<13;i++){const z=-37+i*4.2,fin=new T.Mesh(new T.ConeGeometry(1.5,5.2,8),i%3?detail:envPink);fin.position.set(0,4.2,z);fin.rotation.x=Math.PI/2;g.add(fin)}const wings=[envWing(g,1),envWing(g,-1)],tail=new T.Group();tail.position.z=-48;g.add(tail);envTube([[0,0,0],[0,-1,-9],[1,-2,-19],[0,-4,-29]],1.45,body,tail,36);const fin=new T.Mesh(new T.ConeGeometry(3.4,12,7),envPink);fin.position.set(0,-3,-29);fin.rotation.x=Math.PI/2;tail.add(fin);const scan=new T.Mesh(new T.TorusGeometry(1,.22,6,40),envGlow);scan.scale.set(8,8,1);scan.position.z=-8;g.add(scan);envCreatures.push({kind:'dragon',anchor,g,wings,tail,head,scan,phase:d*.002,baseY:anchor.position.y})}
 function envManta(d,s,h,p){const anchor=envAnchor(d,s,h),g=new T.Group();anchor.add(g);const hull=new T.Mesh(new T.SphereGeometry(1,32,20),envGlass);hull.scale.set(13,3.8,19);g.add(hull);const fins=[];for(const q of [-1,1]){const m=new T.Mesh(new T.SphereGeometry(1,20,14),envGlass);m.scale.set(24,1.2,12);m.position.set(q*23,-1,1);g.add(m);fins.push(m);envTube([[q*5,0,5],[q*20,1,7],[q*39,-2,2]],.42,envCyan,g,28)}envTube([[0,1,-13],[0,5,-23],[0,3,-32]],.65,envPink,g,24);envCreatures.push({kind:'manta',anchor,g,fins,phase:p,baseY:anchor.position.y})}
 // Eight bespoke zones: launch cathedral, turbine garden, ascension spire, chroma S-curve,
 // skybridge orbital, tunnel exterior, prismatic curve and infinity finish.
 const envZones=[
-{at:.035,run:d=>{envGate(d,1.06);envHalo(d+90,-155,390,34,0,.7);envBillboard(d+35,175,390,1)}},
-{at:.165,run:d=>{envMachine(d,-188,410,31,1.1);envHalo(d+115,178,390,43,2,.55);envBillboard(d-70,-182,410,2)}},
-{at:.315,run:d=>{envMachine(d,195,440,42,2.3);envHalo(d+120,-190,430,38,1,.38);envManta(d+55,-255,440,1.5)}},
-{at:.455,run:d=>{envHalo(d-55,165,410,36,2,.9);envHalo(d+75,-172,420,29,3,.7);envBillboard(d+20,210,440,3)}},
-{at:.59,run:d=>{envMachine(d,-205,455,46,3.4);envHalo(d+105,200,445,48,2,.45);envDragon(d+30,235,465)}},
-{at:.72,run:d=>{envGate(d-95,.88);envMachine(d+115,185,410,30,4.1);envManta(d+45,235,430,2.5)}},
-{at:.835,run:d=>{envHalo(d-75,-180,410,42,4,.6);envMachine(d+80,190,420,35,5.2);envBillboard(d+15,-210,420,4)}},
-{at:.995,run:d=>{envGate(d,1.28);envHalo(d-95,175,425,54,5,.8);envMachine(d-35,-195,445,42,6.1)}}];
+{at:.035,run:d=>{envGate(d,1.06);envHalo(d+90,-145,175,34,0,.7);envBillboard(d+35,150,150,1)}},
+{at:.165,run:d=>{envMachine(d,-150,155,31,1.1);envHalo(d+115,150,165,43,2,.55);envBillboard(d-70,-152,145,2)}},
+{at:.315,run:d=>{envMachine(d,152,165,42,2.3);envHalo(d+120,-150,175,38,1,.38);envManta(d+55,-165,170,1.5)}},
+{at:.455,run:d=>{envHalo(d-55,148,155,36,2,.9);envHalo(d+75,-150,165,29,3,.7);envBillboard(d+20,158,175,3)}},
+{at:.59,run:d=>{envMachine(d,-158,180,46,3.4);envHalo(d+105,155,175,48,2,.45);envDragon(d+30,165,185)}},
+{at:.72,run:d=>{envGate(d-95,.88);envMachine(d+115,150,155,30,4.1);envManta(d+45,165,165,2.5)}},
+{at:.835,run:d=>{envHalo(d-75,-150,160,42,4,.6);envMachine(d+80,150,165,35,5.2);envBillboard(d+15,-158,150,4)}},
+{at:.995,run:d=>{envGate(d,1.28);envHalo(d-95,150,175,54,5,.8);envMachine(d-35,-155,180,42,6.1)}}];
 for(const z of envZones)z.run(routeTotal*z.at);
 // Eight autonomous air-traffic vehicles travel in distant lanes, away from the road envelope.
 const droneMat=new T.MeshStandardMaterial({color:0x203d55,metalness:.85,roughness:.22,emissive:0x09283c});
-for(let i=0;i<8;i++){const g=new T.Group(),body=new T.Mesh(new T.SphereGeometry(1,14,10),droneMat);body.scale.set(2.8,1.05,5.8);g.add(body);const canopy=new T.Mesh(new T.SphereGeometry(1,12,8),envGlass);canopy.scale.set(1.65,.8,2.2);canopy.position.y=.9;g.add(canopy);for(const q of [-1,1]){const pod=new T.Mesh(new T.CylinderGeometry(.65,.85,2.6,10),envCyan);pod.rotation.z=Math.PI/2;pod.position.set(q*3.2,0,.4);g.add(pod)}const trail=new T.Mesh(new T.CylinderGeometry(.12,.55,8,8),envGlow);trail.rotation.x=Math.PI/2;trail.position.z=-7;g.add(trail);environmentFX.add(g);envDrones.push({group:g,distance:routeTotal*(.04+i*.112),speed:16+i*1.8,side:i%2?1:-1,offset:175+(i%3)*38,phase:i*1.7})}
+for(let i=0;i<8;i++){const g=new T.Group(),body=new T.Mesh(new T.SphereGeometry(1,14,10),droneMat);body.scale.set(2.8,1.05,5.8);g.add(body);const canopy=new T.Mesh(new T.SphereGeometry(1,12,8),envGlass);canopy.scale.set(1.65,.8,2.2);canopy.position.y=.9;g.add(canopy);for(const q of [-1,1]){const pod=new T.Mesh(new T.CylinderGeometry(.65,.85,2.6,10),envCyan);pod.rotation.z=Math.PI/2;pod.position.set(q*3.2,0,.4);g.add(pod)}const trail=new T.Mesh(new T.CylinderGeometry(.12,.55,8,8),envGlow);trail.rotation.x=Math.PI/2;trail.position.z=-7;g.add(trail);environmentFX.add(g);envDrones.push({group:g,distance:routeTotal*(.04+i*.112),speed:16+i*1.8,side:i%2?1:-1,offset:142+(i%3)*22,phase:i*1.7})}
 // One preallocated 520-point atmospheric field spans the entire route.
 const envParticleCount=520,envParticleGeo=new T.BufferGeometry(),envParticlePositions=new Float32Array(envParticleCount*3),envParticleSeeds=[];
 for(let i=0;i<envParticleCount;i++){const f=routeSampleAt(routeTotal*((i*.61803398875)%1)),p=f.center.clone().addScaledVector(f.right,(i%2?1:-1)*(108+(i%7)*19)).addScaledVector(f.up,12+(i%13)*8);envParticlePositions.set([p.x,p.y,p.z],i*3);envParticleSeeds.push({x:p.x,y:p.y,z:p.z,phase:i*.73})}
@@ -588,7 +660,7 @@ addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('
 document.querySelectorAll('.pad').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys.add(k)};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();garageCamera.aspect=innerWidth/innerHeight;garageCamera.updateProjectionMatrix();garageMinDistance=garageFitDistance();garageMaxDistance=Math.max(garageMinDistance*3.6,garageRadius*7.2);garageDistance=T.MathUtils.clamp(garageDistance,garageMinDistance,garageMaxDistance);updateGarageCamera();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
 camera.position.set(0,15,42);camera.lookAt(0,7,-20);
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;rain.position.z+=dt*34;if(rain.position.z>100)rain.position.z=-250;for(const a of cityAnimated){a.mesh.rotation.y=a.baseRotation+Math.sin(t*.16+a.phase)*.18;a.material.emissiveIntensity=.82+.28*Math.sin(t*.72+a.phase)}updateEnvironmentFX(dt,t);
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;rain.position.z+=dt*34;if(rain.position.z>100)rain.position.z=-250;for(const a of cityAnimated){a.mesh.rotation.y=a.baseRotation+Math.sin(t*.16+a.phase)*.18;a.material.emissiveIntensity=.82+.28*Math.sin(t*.72+a.phase)}updateEnvironmentFX(dt,t);updateCityAds(dt,t);
 if(started&&!garageActive&&!paused&&racePhase==='racing'){
  let f=keys.has('w')||keys.has('arrowup'),bk=keys.has('s')||keys.has('arrowdown'),l=keys.has('a')||keys.has('arrowleft'),r=keys.has('d')||keys.has('arrowright'),boostKey=keys.has(' '),drifting=keys.has('shift');
  if(boostingLastFrame&&!boostKey&&boost<=20){boostLocked=true;boostMustRelease=true}if(boostLocked&&boost>20){boostLocked=false;boostMustRelease=true}if(boostMustRelease&&!boostKey)boostMustRelease=false;
@@ -608,8 +680,8 @@ if(started&&!garageActive&&!paused&&racePhase==='racing'){
  }else offCourseTime+=dt;
  if(nextCheckpoint<checkpoints.length){const cp=checkpoints[nextCheckpoint],b=before.clone().sub(cp.p).dot(cp.dir),a=car.position.clone().sub(cp.p).dot(cp.dir),off=car.position.clone().sub(cp.p),lat=Math.abs(off.dot(cp.side)),h=off.dot(cp.up);if(b<0&&a>=0&&lat<56&&h>-8&&h<70){cp.done=true;nextCheckpoint++;checkpointCount++;lastSafeCheckpointDistance=cp.distance;sfx('checkpoint');credits+=500;stats();toast('CHECKPOINT '+checkpointCount+'/'+TOTAL_CHECKPOINTS+'　+¢500');if(checkpointCount===TOTAL_CHECKPOINTS){level++;stats();toast('FINAL SPRINT!')}}}
  const current=roadFrameAt(routeProgress),ahead=roadFrameAt(Math.min(routeTotal,routeProgress+28+Math.min(34,speed*.24)));yaw=Math.atan2(current.forward.x,-current.forward.z)+steeringOffset;setVehicleRoadPose(current,steeringOffset,dt);
- const camPos=car.position.clone().addScaledVector(current.forward,-(19+Math.min(5,speed*.045))).addScaledVector(current.up,7.5),safeCam=camPos.clone();for(let k=1;k<=7;k++){const probe=car.position.clone().lerp(camPos,k/7);if(hitsBuilding(probe)){safeCam.copy(car.position).lerp(camPos,Math.max(.12,(k-1)/7));break}}
- const target=car.position.clone().lerp(ahead.center,.22).addScaledVector(current.up,2.1),cameraUp=current.up.clone().lerp(new T.Vector3(0,1,0),.38).normalize();camera.position.lerp(safeCam,1-Math.exp(-dt*8.5));camera.up.lerp(cameraUp,1-Math.exp(-dt*4.2)).normalize();camera.lookAt(target);
+ const camPos=car.position.clone().addScaledVector(current.forward,-(16.5+Math.min(3.8,speed*.038))).addScaledVector(current.up,7.1),safeCam=camPos.clone();for(let k=1;k<=12;k++){const probe=car.position.clone().lerp(camPos,k/12);if(hitsBuilding(probe)){safeCam.copy(car.position).lerp(camPos,Math.max(.16,(k-1)/12));break}}
+ const target=car.position.clone().lerp(ahead.center,.26).addScaledVector(current.up,2.25),cameraUp=current.up.clone().lerp(new T.Vector3(0,1,0),.38).normalize();camera.position.lerp(safeCam,1-Math.exp(-dt*8.5));camera.up.lerp(cameraUp,1-Math.exp(-dt*4.2)).normalize();camera.lookAt(target);
  const ratio=T.MathUtils.clamp(speed/92,0,1);camera.fov=T.MathUtils.lerp(camera.fov,baseFov+10*ratio+(boosting?6:0),1-Math.exp(-dt*3.2));camera.updateProjectionMatrix();
  $('speedfx').style.opacity=String(Math.min(.78,Math.max(0,(ratio-.12)*.48)+(boosting?.32:0)));$('speedfx').style.transform='scale('+(1+ratio*.16+(boosting?.1:0))+')';$('speed').textContent=String(Math.round(speed*2.7)).padStart(3,'0');$('fill').style.width=boost+'%';$('fill').style.background=boost<=20?'linear-gradient(90deg,#ff2929,#ff7138)':'linear-gradient(90deg,#20eaff,#f43cc8)';$('fill').style.boxShadow=boost<=20?'0 0 10px #ff3030':'none';
  if(nextCheckpoint===TOTAL_CHECKPOINTS&&routeProgress>=routeTotal-18&&!finished){finished=true;paused=true;sfx('finish');setBgm('menu');const time=(clock.elapsedTime-raceStart).toFixed(2);credits+=1500;stats();panel('RACE COMPLETE','<p>FINISH LINE　//　COMPLETE!<br>TIME：'+time+' 秒<br>CHECKPOINT：'+TOTAL_CHECKPOINTS+' / '+TOTAL_CHECKPOINTS+'<br>レース完走報酬：¢1,500</p><button class="act" id="retry">もう一度レース</button><button class="act" id="home">タイトルへ</button>');$('retry').onclick=()=>start(mode);$('home').onclick=home}
