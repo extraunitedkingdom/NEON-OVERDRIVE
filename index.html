@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.4.0.0</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.4.0.1</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,7 +28,7 @@
 </style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.4.0.0</b></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.4.0.1</b></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -41,7 +41,7 @@ scene.add(new T.HemisphereLight(0x9bdcff,0x111322,1.8));const sun=new T.Directio
 const material=(c,m=.25,r=.55)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
 const basicC=new T.MeshBasicMaterial({color:0x29eaff}),basicP=new T.MeshBasicMaterial({color:0xff39c5}),road=material(0x101c2c,.4,.4);
 function cube(w,h,d,mat,x,y,z,parent=scene){let o=new T.Mesh(new T.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-cube(1800,2,3400,material(0x070e1b),0,-10,-1120);
+cube(3600,2,3800,material(0x070e1b),0,-10,-1120);
 // City-layout helper only. Obsolete flat race-road meshes, markings and cross streets are removed.
 // The elevated course below is now the only visible race-road geometry.
 const turnBlend=(z,a,b)=>{const t=T.MathUtils.clamp((a-z)/(a-b),0,1);return t*t*(3-2*t)};
@@ -198,10 +198,10 @@ function cityBuild(data){
    const radius=Math.min(w,d)*.515;
    cityMatrix(cityRoundTrimBuckets[matIndex],x,yy,z,radius*2,.18,radius*2,yaw);
   }else{
-   cityAddTrim(x,0,z,0,yy-base, -d*.505,w*1.02,.18,.22,yaw,matIndex);
+   cityAddTrim(x,base,z,0,yy-base, -d*.505,w*1.02,.18,.22,yaw,matIndex);
    cityAddTrim(x,0,z,0,yy-base, d*.505,w*1.02,.18,.22,yaw,matIndex);
-   cityAddTrim(x,0,z,-w*.505,yy-base,0,.22,.18,d*1.02,yaw,matIndex);
-   cityAddTrim(x,0,z,w*.505,yy-base,0,.22,.18,d*1.02,yaw,matIndex);
+   cityAddTrim(x,base,z,-w*.505,yy-base,0,.22,.18,d*1.02,yaw,matIndex);
+   cityAddTrim(x,base,z,w*.505,yy-base,0,.22,.18,d*1.02,yaw,matIndex);
   }
  }
  if(layer===0&&index%3!==0){
@@ -250,7 +250,7 @@ function cityCreateLandmark(distance,side,offset,index){
  const beaconRing=new T.Mesh(new T.TorusGeometry(4,.5,6,24),cyanMat);beaconRing.rotation.x=Math.PI/2;beaconRing.position.y=h+12;group.add(beaconRing);
  cityAnimated.push({mesh:beacon,material:beaconMat,phase:index*1.7,baseRotation:0});
 }
-const cityNearStep=108,cityMidStep=82,cityFarStep=94;
+const cityNearStep=108,cityMidStep=108,cityFarStep=128;
 for(let distance=48;distance<cityRouteLength-28;distance+=cityNearStep){
  for(const side of [-1,1]){
   const w=cityRange(25,47),d=cityRange(22,43),spot=citySpot(distance+cityRange(-22,22),side,cityRange(170,285),w,d);
