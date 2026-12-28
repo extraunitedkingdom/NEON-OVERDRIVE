@@ -180,7 +180,7 @@ const garageCamera=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,250);
 const garageModel=car.clone(true);garageModel.position.set(0,0,0);garageModel.rotation.set(0,0,0);garageScene.add(garageModel);
 const garageBounds=new T.Box3().setFromObject(garageModel),garageCenter=garageBounds.getCenter(new T.Vector3()),garageSize=garageBounds.getSize(new T.Vector3());
 garageModel.position.copy(garageCenter).multiplyScalar(-1);garageModel.updateMatrixWorld(true);
-const garageRadius=Math.max(garageSize.x,garageSize.y,garageSize.z)*.5;
+const garageRadius=Math.max(garageSize.x,garageSize.y,garageSize.z)*.5,garageFitRadius=garageBounds.getBoundingSphere(new T.Sphere()).radius;
 const garageFloorY=-garageSize.y*.5-.48;
 const garageFloor=new T.Mesh(new T.CircleGeometry(garageRadius*2.7,80),new T.MeshStandardMaterial({color:0x0a1727,metalness:.62,roughness:.32}));
 garageFloor.rotation.x=-Math.PI/2;garageFloor.position.y=garageFloorY;garageScene.add(garageFloor);
@@ -190,8 +190,9 @@ const garageRing2=new T.Mesh(new T.TorusGeometry(garageRadius*1.82,.012,6,100),n
 garageRing2.rotation.x=Math.PI/2;garageRing2.position.y=garageFloorY+.02;garageScene.add(garageRing2);
 let garageActive=false,garageWasStarted=false,garageWasPaused=false,garageTheta=.82,garagePhi=1.18,garageDistance=garageRadius*3.35,garageMinDistance=garageRadius*2.15,garageMaxDistance=garageRadius*7.2;
 const garagePointers=new Map();let garagePinchDistance=0;
+function garageFitDistance(){const verticalHalf=T.MathUtils.degToRad(garageCamera.fov*.5),horizontalHalf=Math.atan(Math.tan(verticalHalf)*Math.min(garageCamera.aspect,1));return garageFitRadius/Math.sin(Math.min(verticalHalf,horizontalHalf))*1.08}
 function updateGarageCamera(){const sin=Math.sin(garagePhi);garageCamera.position.set(garageDistance*sin*Math.sin(garageTheta),garageDistance*Math.cos(garagePhi),garageDistance*sin*Math.cos(garageTheta));garageCamera.lookAt(0,0,0);garageCamera.updateProjectionMatrix()}
-function resetGarageView(){garageTheta=.82;garagePhi=1.18;garageDistance=garageRadius*3.35;updateGarageCamera()}
+function resetGarageView(){garageTheta=.82;garagePhi=1.18;garageMinDistance=garageFitDistance();garageMaxDistance=Math.max(garageMinDistance*3.6,garageRadius*7.2);garageDistance=garageMinDistance*1.2;updateGarageCamera()}
 resetGarageView();
 const rainN=1300,rg=new T.BufferGeometry(),rp=new Float32Array(rainN*3);for(let i=0;i<rainN;i++){rp[i*3]=(Math.random()-.5)*250;rp[i*3+1]=Math.random()*100-5;rp[i*3+2]=Math.random()*400-220}rg.setAttribute('position',new T.BufferAttribute(rp,3));const rain=new T.Points(rg,new T.PointsMaterial({color:0x9bdfff,size:.22,transparent:true,opacity:.55}));scene.add(rain);
 const routeTotal=courseSegments.reduce((sum,seg)=>sum+seg.len,0);
@@ -250,7 +251,7 @@ $('modal').onclick=e=>{if(e.target===$('modal'))close()};
 addEventListener('keydown',e=>{let k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();keys.add(k);if(k==='r'&&started&&!garageActive)reset();if(k==='escape'&&garageActive){closeGarage();return}if(k==='escape'&&started){paused=!paused;if(paused){panel('PAUSED','<p>レースを一時停止しました。</p><button class="act" id="resume">再開</button><button class="act" id="home">タイトルへ</button>');$('resume').onclick=()=>{paused=false;close()};$('home').onclick=home}else close()}});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 document.querySelectorAll('.pad').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys.add(k)};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();garageCamera.aspect=innerWidth/innerHeight;garageCamera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();garageCamera.aspect=innerWidth/innerHeight;garageCamera.updateProjectionMatrix();garageMinDistance=garageFitDistance();garageMaxDistance=Math.max(garageMinDistance*3.6,garageRadius*7.2);garageDistance=T.MathUtils.clamp(garageDistance,garageMinDistance,garageMaxDistance);updateGarageCamera();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
 camera.position.set(0,15,42);camera.lookAt(0,7,-20);
 function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;rain.position.z+=dt*34;if(rain.position.z>100)rain.position.z=-250;
 if(started&&!paused&&!garageActive){let f=keys.has('w')||keys.has('arrowup'),bk=keys.has('s')||keys.has('arrowdown'),l=keys.has('a')||keys.has('arrowleft'),r=keys.has('d')||keys.has('arrowright'),boostKey=keys.has(' '),drifting=keys.has('shift');
