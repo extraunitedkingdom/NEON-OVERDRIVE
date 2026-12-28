@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.0.11</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.1.0</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,7 +28,7 @@
 #fpsMonitor{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:5;padding:6px 9px;border:1px solid #42eaff66;border-radius:5px;background:#041326d9;color:#52f0ff;font:700 12px Orbitron;letter-spacing:1px;text-shadow:0 0 9px #22dfff88;pointer-events:none;backdrop-filter:blur(6px)}#fpsMonitor span{color:#eafaff}#fpsMonitor.low{color:#ffbd55;border-color:#ffbd5588;text-shadow:0 0 9px #ff9c5588}@media(max-width:700px){#fpsMonitor{top:10px;font-size:10px;padding:5px 7px}}\n</style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.0.11</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.1.0</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button><button class="pad vup" data-k="e">ALT ↑</button><button class="pad vdown" data-k="q">ALT ↓</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -155,9 +155,10 @@ const cityMassGeo=new T.BoxGeometry(1,1,1),cityMassBucket=[];
 const cityRoofMat=new T.MeshStandardMaterial({color:0x24394b,metalness:.78,roughness:.3,vertexColors:true});
 const cityRoofBucket=[];
 const cityDummy=new T.Object3D();
+let cityCurrentRouteDistance=0;
 function cityMatrix(bucket,x,y,z,sx,sy,sz,ry=0,color=null){
  cityDummy.position.set(x,y,z);cityDummy.rotation.set(0,ry,0);cityDummy.scale.set(sx,sy,sz);cityDummy.updateMatrix();
- bucket.push({matrix:cityDummy.matrix.clone(),color:color?color.clone():null});
+ bucket.push({matrix:cityDummy.matrix.clone(),color:color?color.clone():null,routeDistance:cityCurrentRouteDistance});
 }
 function cityLocalPoint(x,z,lx,lz,yaw){
  const c=Math.cos(yaw),sn=Math.sin(yaw);
@@ -201,12 +202,24 @@ const cityLandmarkSpots=[
 function cityCourseClearance(x,z){
  let nearest=Infinity;
  const gx=Math.floor(x/CITY_CLEARANCE_CELL),gz=Math.floor(z/CITY_CLEARANCE_CELL),seen=new Set();
- // Two neighboring cells cover the maximum building clearance radius with margin.
  for(let ox=-3;ox<=3;ox++)for(let oz=-3;oz<=3;oz++){
   const bucket=cityCourseGrid.get(cityGridKey(gx+ox,gz+oz));if(!bucket)continue;
   for(const index of bucket){if(seen.has(index))continue;seen.add(index);const seg=courseSegments[index],den=seg.dx*seg.dx+seg.dz*seg.dz,t=T.MathUtils.clamp(((x-seg.a.x)*seg.dx+(z-seg.a.z)*seg.dz)/den,0,1),px=seg.a.x+seg.dx*t,pz=seg.a.z+seg.dz*t;nearest=Math.min(nearest,Math.hypot(x-px,z-pz))}
  }
  return nearest;
+}
+const CITY_BUILDING_CELL=96,cityBuildingGrid=new Map();
+function cityBuildingKey(x,z){return Math.floor(x/CITY_BUILDING_CELL)+','+Math.floor(z/CITY_BUILDING_CELL)}
+function cityBuildingClear(x,z,radius){
+ const gx=Math.floor(x/CITY_BUILDING_CELL),gz=Math.floor(z/CITY_BUILDING_CELL),reach=Math.ceil(radius/CITY_BUILDING_CELL)+1;
+ for(let ox=-reach;ox<=reach;ox++)for(let oz=-reach;oz<=reach;oz++){
+  const bucket=cityBuildingGrid.get(cityBuildingKey((gx+ox)*CITY_BUILDING_CELL,(gz+oz)*CITY_BUILDING_CELL));if(!bucket)continue;
+  for(const b of bucket)if(Math.hypot(x-b.x,z-b.z)<radius+b.radius)return false;
+ }
+ return true;
+}
+function cityRegisterBuilding(x,z,radius){
+ const key=cityBuildingKey(x,z);let bucket=cityBuildingGrid.get(key);if(!bucket)cityBuildingGrid.set(key,bucket=[]);bucket.push({x,z,radius});
 }
 function citySpot(distance,side,offset,w,d,skipLandmark=false){
  const route=cityRouteSample(distance),normal=new T.Vector3(-route.forward.z,0,route.forward.x);
@@ -221,13 +234,31 @@ function citySpot(distance,side,offset,w,d,skipLandmark=false){
   clearance=cityCourseClearance(x,z);attempts++;
  }
  if(clearance<safeRadius)return null;
- return {x,z,yaw:Math.atan2(route.forward.x,-route.forward.z),routeY:route.y,clearance,distance};
+ const footprintRadius=Math.hypot(w,d)*.5+8;
+ if(!cityBuildingClear(x,z,footprintRadius))return null;
+ return {x,z,yaw:Math.atan2(route.forward.x,-route.forward.z),routeY:route.y,clearance,distance,footprintRadius};
 }
 const cityAdSites=[];
+const cityDistrictProfiles=[
+ {name:'CENTRAL CORE',from:0,to:.18,types:[0,1,2,3],height:[125,255],width:[34,52],depth:[30,48]},
+ {name:'COMMERCIAL',from:.18,to:.38,types:[0,0,1,2,3],height:[82,190],width:[28,46],depth:[28,44]},
+ {name:'RESIDENTIAL',from:.38,to:.58,types:[0,1,1,2],height:[62,145],width:[25,40],depth:[26,40]},
+ {name:'TECH DISTRICT',from:.58,to:.78,types:[0,1,2,3],height:[105,230],width:[30,48],depth:[28,46]},
+ {name:'INDUSTRIAL',from:.78,to:1,types:[0,0,1,2,3],height:[68,175],width:[32,54],depth:[34,52]}
+];
+function cityDistrictAt(distance){const p=distance/cityRouteLength;return cityDistrictProfiles.find(d=>p>=d.from&&p<d.to)||cityDistrictProfiles[cityDistrictProfiles.length-1]}
+const cityDistrictStats=Object.fromEntries(cityDistrictProfiles.map(d=>[d.name,{buildings:0,footprintArea:0,types:[0,0,0,0],rows:0}]));
+const cityLayerStats={near:0,middle:0,far:0};
+const cityTypeStats=[0,0,0,0];
+let cityBuildingTotal=0,cityBuildingFootprint=0,cityRejectedForOverlap=0;
 function cityBuild(data){
- const {x,z,yaw,w,h,d,type,layer,index,routeDistance}=data,base=-8,coreColor=new T.Color().setHSL(cityRange(.53,.68),cityRange(.28,.48),cityRange(.12,.22));
+ const {x,z,yaw,w,h,d,type,layer,index,routeDistance,district,blockId}=data,base=-8,coreColor=new T.Color().setHSL(cityRange(.53,.68),cityRange(.28,.48),cityRange(.12,.22));
+ cityCurrentRouteDistance=routeDistance||0;
  cityMatrix(cityCoreBuckets[type],x,base+h*.5,z,w,h,d,yaw,coreColor);
  const boundRadius=Math.hypot(w,d)*.5+5;buildingColliders.push({minX:x-boundRadius,maxX:x+boundRadius,minZ:z-boundRadius,maxZ:z+boundRadius,bottom:base-2,top:base+h+18});
+ const footprintRadius=Math.hypot(w,d)*.5+8;cityRegisterBuilding(x,z,footprintRadius);
+ const districtName=district||cityDistrictAt(routeDistance||0).name,ds=cityDistrictStats[districtName]||cityDistrictStats['CENTRAL CORE'];
+ ds.buildings++;ds.footprintArea+=w*d;ds.types[type]++;cityLayerStats[layer===0?'near':layer===1?'middle':'far']++;cityTypeStats[type]++;cityBuildingTotal++;cityBuildingFootprint+=w*d;
  const floors=Math.max(3,Math.min(layer===0?15:layer===1?11:7,Math.floor(h/(layer===0?8.5:10.5))));
  const cols=Math.max(2,Math.min(8,Math.floor(w/(layer===0?5.2:7.5))));
  const sideCols=Math.max(2,Math.min(7,Math.floor(d/(layer===0?5:7.5))));
@@ -291,16 +322,22 @@ function cityBuild(data){
  }
  cityAdSites.push({x,z,yaw,w,h,d,layer,index,routeDistance});
 }
+const CITY_RENDER_CHUNK_LENGTH=3000;
+let cityRenderBatchCount=0;
 function cityFlush(bucket,geometry,mat){
  if(!bucket.length)return;
- const mesh=new T.InstancedMesh(geometry,mat,bucket.length);
- mesh.instanceMatrix.setUsage(T.StaticDrawUsage);
- for(let i=0;i<bucket.length;i++){mesh.setMatrixAt(i,bucket[i].matrix);if(bucket[i].color)mesh.setColorAt(i,bucket[i].color)}
- mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
- mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=true;mesh.computeBoundingSphere();cityRoot.add(mesh);
+ const chunks=new Map();
+ for(const item of bucket){const key=Math.floor((item.routeDistance||0)/CITY_RENDER_CHUNK_LENGTH);let list=chunks.get(key);if(!list)chunks.set(key,list=[]);list.push(item)}
+ for(const records of chunks.values()){
+  const mesh=new T.InstancedMesh(geometry,mat,records.length);
+  mesh.instanceMatrix.setUsage(T.StaticDrawUsage);
+  for(let i=0;i<records.length;i++){mesh.setMatrixAt(i,records[i].matrix);if(records[i].color)mesh.setColorAt(i,records[i].color)}
+  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+  mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=true;mesh.computeBoundingSphere();cityRoot.add(mesh);cityRenderBatchCount++;
+ }
 }
 function cityCreateLandmark(distance,side,offset,index){
- const spot=citySpot(distance,side,offset,190,190,true);if(!spot)return;const x=spot.x,z=spot.z,base=-8,h=index===1?360:300;buildingColliders.push({minX:x-92,maxX:x+92,minZ:z-92,maxZ:z+92,bottom:base-5,top:base+h+25});
+ const spot=citySpot(distance,side,offset,190,190,true);if(!spot)return;const x=spot.x,z=spot.z,base=-8,h=index===1?360:300;buildingColliders.push({minX:x-92,maxX:x+92,minZ:z-92,maxZ:z+92,bottom:base-5,top:base+h+25});cityRegisterBuilding(x,z,132);
  const group=new T.Group();group.position.set(x,base,z);group.rotation.y=spot.yaw;cityRoot.add(group);
  const dark=new T.MeshPhysicalMaterial({color:0x142c42,metalness:.82,roughness:.2,clearcoat:.8});
  const glass=new T.MeshPhysicalMaterial({color:0x0b4057,metalness:.58,roughness:.14,clearcoat:1,clearcoatRoughness:.1});
@@ -322,32 +359,51 @@ function cityCreateLandmark(distance,side,offset,index){
  const beaconRing=new T.Mesh(new T.TorusGeometry(4,.5,6,24),cyanMat);beaconRing.rotation.x=Math.PI/2;beaconRing.position.y=h+12;group.add(beaconRing);
  cityAnimated.push({mesh:beacon,material:beaconMat,phase:index*1.7,baseRotation:0});
 }
-const cityNearStep=142,cityMidStep=214,cityFarStep=286;
-for(let distance=48;distance<cityRouteLength-28;distance+=cityNearStep){
- for(const side of [-1,1]){
-  const w=cityRange(25,47),d=cityRange(22,43),spot=citySpot(distance+cityRange(-22,22),side,cityRange(232,345),w,d);
-  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(72,218),d,type:Math.floor(cityRange(0,4)),layer:0,index:Math.floor(distance/10)+side+1,routeDistance:spot.distance});
- }
-}
-for(let distance=28;distance<cityRouteLength-20;distance+=cityMidStep){
- for(const side of [-1,1]){
-  const w=cityRange(30,68),d=cityRange(27,62),spot=citySpot(distance+cityRange(-20,20),side,cityRange(492,705),w,d);
-  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(105,285),d,type:Math.floor(cityRange(0,4)),layer:1,index:Math.floor(distance/8)+side+3,routeDistance:spot.distance});
- }
-}
-for(let distance=22;distance<cityRouteLength-15;distance+=cityFarStep){
- for(const side of [-1,1]){
-  const w=cityRange(38,88),d=cityRange(34,82),spot=citySpot(distance+cityRange(-18,18),side,cityRange(900,1260),w,d);
-  if(spot)cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:cityRange(105,345),d,type:Math.floor(cityRange(0,4)),layer:2,index:Math.floor(distance/7)+side+7,routeDistance:spot.distance});
+// Dense parcel grid: two near rows, three middle rows and four outer rows on both sides.
+const cityParcelRows=[
+ {layer:0,name:'NEAR',offsets:[208,326],step:68,stepJitter:9,w:[28,43],d:[27,43],heightScale:1},
+ {layer:1,name:'MIDDLE',offsets:[476,590,710],step:104,stepJitter:15,w:[32,54],d:[34,58],heightScale:1},
+ {layer:2,name:'FAR',offsets:[858,1050,1242,1440],step:148,stepJitter:20,w:[42,70],d:[46,76],heightScale:1}
+];
+for(const row of cityParcelRows){
+ for(let sideIndex=0;sideIndex<2;sideIndex++){
+  const side=sideIndex===0?-1:1;
+  for(let rowIndex=0;rowIndex<row.offsets.length;rowIndex++){
+   const offset=row.offsets[rowIndex],phase=(rowIndex*31+sideIndex*19+row.layer*13)%row.step;
+   for(let distance=phase+36;distance<cityRouteLength-30;distance+=row.step){
+    const district=cityDistrictAt(distance),w=cityRange(row.w[0],row.w[1]),d=cityRange(row.d[0],row.d[1]);
+    const jitter=cityRange(-row.stepJitter,row.stepJitter),spot=citySpot(distance+jitter,side,offset+cityRange(-13,13),w,d);
+    if(!spot){cityRejectedForOverlap++;continue}
+    const type=district.types[Math.floor(cityRange(0,district.types.length))],height=cityRange(district.height[0],district.height[1])*(row.layer===0?1:row.layer===1?1.12:1.2);
+    const index=Math.floor(distance/10)+side+rowIndex*17+row.layer*31;
+    cityBuild({x:spot.x,z:spot.z,yaw:spot.yaw,w,h:height,d,type,layer:row.layer,index,routeDistance:spot.distance,district:district.name,blockId:row.name+'-'+rowIndex+'-'+side});
+   }
+  }
  }
 }
 cityLandmarkSpots.forEach((p,i)=>cityCreateLandmark(p.distance,p.side,p.offset,i));
+window.NEON_CITY_STATS={
+ version:'BETA.7.1.0',
+ totalBuildings:cityBuildingTotal,
+ districts:cityDistrictStats,
+ layers:cityLayerStats,
+ buildingTypes:cityTypeStats,
+ totalBuildingFootprint:Math.round(cityBuildingFootprint),
+ occupiedBuildingCells:cityBuildingGrid.size,
+ rejectedOverlaps:cityRejectedForOverlap,
+ instancedRenderBatches:cityRenderBatchCount,
+ renderChunkLength:CITY_RENDER_CHUNK_LENGTH,
+ parcelRows:cityParcelRows.map(r=>({layer:r.name,rowsPerSide:r.offsets.length,offsets:r.offsets.slice(),step:r.step}))
+};
 for(let i=0;i<cityCoreBuckets.length;i++)cityFlush(cityCoreBuckets[i],cityCoreGeos[i],cityFacadeMat);
 for(let i=0;i<cityWindowBuckets.length;i++)cityFlush(cityWindowBuckets[i],cityWindowGeo,cityWindowMats[i]);
 for(let i=0;i<cityTrimBuckets.length;i++){cityFlush(cityTrimBuckets[i],cityTrimGeo,cityTrimMats[i]);cityFlush(cityRoundTrimBuckets[i],cityRoundTrimGeo,cityTrimMats[i])}
 cityFlush(cityMassBucket,cityMassGeo,cityMassMat);
 
 cityFlush(cityRoofBucket,cityMassGeo,cityRoofMat);
+window.NEON_CITY_STATS.instancedRenderBatches=cityRenderBatchCount;
+window.NEON_CITY_STATS.renderableBuildingCount=cityBuildingTotal;
+window.NEON_CITY_STATS.estimatedBuildingFootprint=Math.round(cityBuildingFootprint);
 
 
 const cityStreetRoot=new T.Group();scene.add(cityStreetRoot);
