@@ -186,7 +186,7 @@ function cityCourseClearance(x,z){
  let nearest=Infinity;
  const gx=Math.floor(x/CITY_CLEARANCE_CELL),gz=Math.floor(z/CITY_CLEARANCE_CELL),seen=new Set();
  // Two neighboring cells cover the maximum building clearance radius with margin.
- for(let ox=-2;ox<=2;ox++)for(let oz=-2;oz<=2;oz++){
+ for(let ox=-3;ox<=3;ox++)for(let oz=-3;oz<=3;oz++){
   const bucket=cityCourseGrid.get(cityGridKey(gx+ox,gz+oz));if(!bucket)continue;
   for(const index of bucket){if(seen.has(index))continue;seen.add(index);const seg=courseSegments[index],den=seg.dx*seg.dx+seg.dz*seg.dz,t=T.MathUtils.clamp(((x-seg.a.x)*seg.dx+(z-seg.a.z)*seg.dz)/den,0,1),px=seg.a.x+seg.dx*t,pz=seg.a.z+seg.dz*t;nearest=Math.min(nearest,Math.hypot(x-px,z-pz))}
  }
