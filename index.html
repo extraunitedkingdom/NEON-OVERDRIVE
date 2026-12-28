@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.2.3.4</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.2.3.5</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -11,7 +11,7 @@
 </style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.2.3.4</b></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.2.3.5</b></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -42,6 +42,19 @@ for(let i=0;i<coursePoints.length-1;i++){
  const wallLength=Math.max(0,len-COURSE_WIDTH);for(const side of [-1,1]){const offset=right.clone().multiplyScalar(side*(COURSE_WIDTH/2+1));if(wallLength>4){const wallPos=mid.clone().add(offset).addScaledVector(up,8.6),wall=cube(1,18,wallLength,wallMat,wallPos.x,wallPos.y,wallPos.z);orientTrackObject(wall,forward,right,up);const edgePos=mid.clone().add(offset).addScaledVector(up,17.7),edge=cube(1.2,.22,wallLength,side<0?basicP:basicC,edgePos.x,edgePos.y,edgePos.z);orientTrackObject(edge,forward,right,up)}}
  const dir=forward;for(let d=28;d<len-10;d+=42){const p=a.clone().lerp(b,d/len);const arrow=new T.ArrowHelper(dir,p.clone().addScaledVector(up,1),17,0x35eaff,5,3.2);scene.add(arrow)}
 }
+// Fill every course vertex with a shared, overlapping junction deck.
+// The previous road pieces ended as separate rectangular slabs; at sharp turns
+// their corners could leave visible and traversable gaps. These decks overlap
+// both neighboring slabs and provide one continuous road surface through turns.
+for(let i=1;i<coursePoints.length-1;i++){
+ const p=coursePoints[i],incoming=coursePoints[i].clone().sub(coursePoints[i-1]).normalize(),outgoing=coursePoints[i+1].clone().sub(coursePoints[i]).normalize();
+ const forward=incoming.add(outgoing);
+ if(forward.lengthSq()<1e-6)forward.copy(outgoing);else forward.normalize();
+ const right=forward.clone().cross(new T.Vector3(0,1,0)).normalize(),up=right.clone().cross(forward).normalize();
+ const deck=cube(COURSE_WIDTH,.9,COURSE_WIDTH,road,p.x-up.x*.45,p.y-up.y*.45,p.z-up.z*.45);
+ orientTrackObject(deck,forward,right,up);
+}
+
 function hitsBuilding(p){for(const b of buildingColliders){if(p.y>b.top||p.y<b.bottom)continue;if(p.x>b.minX-3&&p.x<b.maxX+3&&p.z>b.minZ-3&&p.z<b.maxZ+3)return true}return false}
 const facadeMats=[material(0x10253b,.72,.22),material(0x17243c,.65,.28),material(0x211b39,.62,.25),material(0x0c3040,.7,.2)];
 const windowMats=[0x27eaff,0xff3cbf,0xffc86b,0x8a7bff,0x17364a].map(c=>new T.MeshBasicMaterial({color:c}));
