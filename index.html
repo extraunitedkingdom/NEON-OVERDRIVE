@@ -97,7 +97,7 @@ const cityTrimMats=[
  new T.MeshStandardMaterial({color:0x6deaff,emissive:0x22bfe8,emissiveIntensity:.65,metalness:.65,roughness:.25}),
  new T.MeshStandardMaterial({color:0xd36dff,emissive:0x9b32d8,emissiveIntensity:.5,metalness:.62,roughness:.28})
 ];
-const cityTrimGeo=new T.BoxGeometry(1,1,1),cityTrimBuckets=cityTrimMats.map(()=>[]);
+const cityTrimGeo=new T.BoxGeometry(1,1,1),cityTrimBuckets=cityTrimMats.map(()=>[]);const cityRoundTrimGeo=new T.CylinderGeometry(.5,.5,1,24,1,true),cityRoundTrimBuckets=cityTrimMats.map(()=>[]);
 const cityMassMat=new T.MeshStandardMaterial({color:0x14283b,metalness:.82,roughness:.24,vertexColors:true});
 const cityMassGeo=new T.BoxGeometry(1,1,1),cityMassBucket=[];
 const cityRoofMat=new T.MeshStandardMaterial({color:0x24394b,metalness:.78,roughness:.3,vertexColors:true});
@@ -146,11 +146,11 @@ const cityLandmarkSpots=[
  {distance:cityRouteLength*.52,side:1,offset:850},
  {distance:cityRouteLength*.82,side:-1,offset:820}
 ];
-function citySpot(distance,side,offset,w,d){
+function citySpot(distance,side,offset,w,d,skipLandmark=false){
  const route=cityRouteSample(distance),normal=new T.Vector3(-route.forward.z,0,route.forward.x);
  let x=route.x+normal.x*side*offset,z=route.z+normal.z*side*offset;
  for(let n=0;n<7&&insideCourse(x,z,-(58+Math.max(w,d)*.5));n++){x+=normal.x*side*88;z+=normal.z*side*88}
- for(const lm of cityLandmarkSpots)if(lm.side===side&&Math.abs(lm.distance-distance)<155){x+=normal.x*side*235;z+=normal.z*side*235}
+ if(!skipLandmark)for(const lm of cityLandmarkSpots)if(lm.side===side&&Math.abs(lm.distance-distance)<155){x+=normal.x*side*235;z+=normal.z*side*235}
  return {x,z,yaw:Math.atan2(route.forward.x,-route.forward.z),routeY:route.y};
 }
 function cityBuild(data){
@@ -196,7 +196,7 @@ function cityBuild(data){
   const yy=base+h*b/(bandCount+1),matIndex=(b+index)%4===0?1:0;
   if(type===1||type===2||type===3){
    const radius=Math.min(w,d)*.515;
-   const band=new T.Mesh(new T.TorusGeometry(radius,.12,5,32),cityTrimMats[matIndex]);band.rotation.x=Math.PI/2;band.position.set(x,yy,z);cityRoot.add(band);
+   cityMatrix(cityRoundTrimBuckets[matIndex],x,yy,z,radius*2,.18,radius*2,yaw);
   }else{
    cityAddTrim(x,0,z,0,yy-base, -d*.505,w*1.02,.18,.22,yaw,matIndex);
    cityAddTrim(x,0,z,0,yy-base, d*.505,w*1.02,.18,.22,yaw,matIndex);
@@ -228,7 +228,7 @@ function cityFlush(bucket,geometry,mat){
  mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=true;mesh.computeBoundingSphere();cityRoot.add(mesh);
 }
 function cityCreateLandmark(distance,side,offset,index){
- const spot=citySpot(distance,side,offset,110,110),x=spot.x,z=spot.z,base=-8,h=index===1?360:300;
+ const spot=citySpot(distance,side,offset,110,110,true),x=spot.x,z=spot.z,base=-8,h=index===1?360:300;
  const group=new T.Group();group.position.set(x,base,z);group.rotation.y=spot.yaw;cityRoot.add(group);
  const dark=new T.MeshPhysicalMaterial({color:0x142c42,metalness:.82,roughness:.2,clearcoat:.8});
  const glass=new T.MeshPhysicalMaterial({color:0x0b4057,metalness:.58,roughness:.14,clearcoat:1,clearcoatRoughness:.1});
@@ -250,7 +250,7 @@ function cityCreateLandmark(distance,side,offset,index){
  const beaconRing=new T.Mesh(new T.TorusGeometry(4,.5,6,24),cyanMat);beaconRing.rotation.x=Math.PI/2;beaconRing.position.y=h+12;group.add(beaconRing);
  cityAnimated.push({mesh:beacon,material:beaconMat,phase:index*1.7,baseRotation:0});
 }
-const cityNearStep=104,cityMidStep=72,cityFarStep=52;
+const cityNearStep=108,cityMidStep=82,cityFarStep=94;
 for(let distance=48;distance<cityRouteLength-28;distance+=cityNearStep){
  for(const side of [-1,1]){
   const w=cityRange(25,47),d=cityRange(22,43),spot=citySpot(distance+cityRange(-22,22),side,cityRange(170,285),w,d);
@@ -272,7 +272,7 @@ for(let distance=22;distance<cityRouteLength-15;distance+=cityFarStep){
 cityLandmarkSpots.forEach((p,i)=>cityCreateLandmark(p.distance,p.side,p.offset,i));
 for(let i=0;i<cityCoreBuckets.length;i++)cityFlush(cityCoreBuckets[i],cityCoreGeos[i],cityFacadeMat);
 for(let i=0;i<cityWindowBuckets.length;i++)cityFlush(cityWindowBuckets[i],cityWindowGeo,cityWindowMats[i]);
-for(let i=0;i<cityTrimBuckets.length;i++)cityFlush(cityTrimBuckets[i],cityTrimGeo,cityTrimMats[i]);
+for(let i=0;i<cityTrimBuckets.length;i++){cityFlush(cityTrimBuckets[i],cityTrimGeo,cityTrimMats[i]);cityFlush(cityRoundTrimBuckets[i],cityRoundTrimGeo,cityTrimMats[i])}
 cityFlush(cityMassBucket,cityMassGeo,cityMassMat);
 cityFlush(cityRoofBucket,cityMassGeo,cityRoofMat);
 
