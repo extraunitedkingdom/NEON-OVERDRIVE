@@ -58,14 +58,15 @@ const COURSE_WIDTH=120,coursePoints=[new T.Vector3(0,0,20),new T.Vector3(0,0,-18
 const wallMat=new T.MeshBasicMaterial({color:0x32dff5,transparent:true,opacity:.075,depthWrite:false,side:T.DoubleSide});
 function routeHeightAt(x,z){let best=null;for(const seg of courseSegments){const vx=seg.dx,vz=seg.dz,den=seg.len*seg.len,t=T.MathUtils.clamp(((x-seg.a.x)*vx+(z-seg.a.z)*vz)/den,0,1),px=seg.a.x+vx*t,pz=seg.a.z+vz*t,dist=(x-px)**2+(z-pz)**2;if(!best||dist<best.dist)best={dist,y:seg.a.y+(seg.b.y-seg.a.y)*t}}return best?best.y:0}
 function insideCourse(x,z,margin=7){const half=COURSE_WIDTH/2-margin;for(const seg of courseSegments){const vx=seg.dx,vz=seg.dz,den=seg.len*seg.len,t=T.MathUtils.clamp(((x-seg.a.x)*vx+(z-seg.a.z)*vz)/den,0,1),cx=seg.a.x+vx*t,cz=seg.a.z+vz*t;if((x-cx)*(x-cx)+(z-cz)*(z-cz)<=half*half)return true}for(const p of coursePoints)if(Math.abs(x-p.x)<=half&&Math.abs(z-p.z)<=half)return true;return false}
+function orientTrackObject(object,forward,right,up){const basis=new T.Matrix4().makeBasis(right,up,forward);object.quaternion.setFromRotationMatrix(basis)}
 for(let i=0;i<coursePoints.length-1;i++){
- const a=coursePoints[i],b=coursePoints[i+1],dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,len=Math.hypot(dx,dz),yaw=Math.atan2(dx,-dz),pitch=-Math.atan2(dy,len),midX=(a.x+b.x)/2,midY=(a.y+b.y)/2,midZ=(a.z+b.z)/2;
- courseSegments.push({a,b,dx,dz,len,yaw});
- const surface=cube(COURSE_WIDTH,.85,len+4,road,midX,midY-.42,midZ);surface.rotation.set(pitch,yaw,0);
- const wallLength=Math.max(0,len-COURSE_WIDTH);for(const side of [-1,1]){const wx=Math.cos(yaw)*(side*(COURSE_WIDTH/2+1)),wz=-Math.sin(yaw)*(side*(COURSE_WIDTH/2+1));if(wallLength>4){const wall=cube(1,18,wallLength,wallMat,midX+wx,midY+8.6,midZ+wz);wall.rotation.set(pitch,yaw,0);const edge=cube(1.2,.22,wallLength,side<0?basicP:basicC,midX+wx,midY+17.7,midZ+wz);edge.rotation.set(pitch,yaw,0);}}
- const dir=new T.Vector3(dx/len,dy/len,dz/len);for(let d=28;d<len-10;d+=42){const p=a.clone().lerp(b,d/len);const arrow=new T.ArrowHelper(dir,new T.Vector3(p.x,p.y+1,p.z),17,0x35eaff,5,3.2);scene.add(arrow)}
+ const a=coursePoints[i],b=coursePoints[i+1],dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,len=Math.hypot(dx,dy,dz),horizontalLen=Math.hypot(dx,dz),mid=a.clone().add(b).multiplyScalar(.5);
+ const forward=new T.Vector3(dx,dy,dz).normalize(),right=forward.clone().cross(new T.Vector3(0,1,0)).normalize(),up=right.clone().cross(forward).normalize();
+ courseSegments.push({a,b,dx,dz,len:horizontalLen,yaw:Math.atan2(dx,-dz)});
+ const surface=cube(COURSE_WIDTH,.85,len+4,road,mid.x-up.x*.425,mid.y-up.y*.425,mid.z-up.z*.425);orientTrackObject(surface,forward,right,up);
+ const wallLength=Math.max(0,len-COURSE_WIDTH);for(const side of [-1,1]){const offset=right.clone().multiplyScalar(side*(COURSE_WIDTH/2+1));if(wallLength>4){const wallPos=mid.clone().add(offset).addScaledVector(up,8.6),wall=cube(1,18,wallLength,wallMat,wallPos.x,wallPos.y,wallPos.z);orientTrackObject(wall,forward,right,up);const edgePos=mid.clone().add(offset).addScaledVector(up,17.7),edge=cube(1.2,.22,wallLength,side<0?basicP:basicC,edgePos.x,edgePos.y,edgePos.z);orientTrackObject(edge,forward,right,up)}}
+ const dir=forward;for(let d=28;d<len-10;d+=42){const p=a.clone().lerp(b,d/len);const arrow=new T.ArrowHelper(dir,p.clone().addScaledVector(up,1),17,0x35eaff,5,3.2);scene.add(arrow)}
 }
-for(const p of coursePoints){cube(COURSE_WIDTH,.86,COURSE_WIDTH,road,p.x,p.y-.42,p.z);}
 function hitsBuilding(p){for(const b of buildingColliders){if(p.y>b.top||p.y<b.bottom)continue;if(p.x>b.minX-3&&p.x<b.maxX+3&&p.z>b.minZ-3&&p.z<b.maxZ+3)return true}return false}
 const facadeMats=[material(0x10253b,.72,.22),material(0x17243c,.65,.28),material(0x211b39,.62,.25),material(0x0c3040,.7,.2)];
 const windowMats=[0x27eaff,0xff3cbf,0xffc86b,0x8a7bff,0x17364a].map(c=>new T.MeshBasicMaterial({color:c}));
