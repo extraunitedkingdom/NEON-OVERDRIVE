@@ -142,6 +142,7 @@ boostingLastFrame=boosting;
 yaw+=((l?1:0)-(r?1:0))*dt*(drifting?1.8:1.35)*(0.55+Math.min(speed,90)/90);
 const oldPos=car.position.clone(),forward=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
 const candidate=car.position.clone().addScaledVector(forward,speed*dt*.78);
+ const roadY=routeHeightAt(candidate.x,candidate.z);candidate.y=roadY+7;
  if(insideCourse(candidate.x,candidate.z,7)&&!hitsBuilding(candidate)){car.position.copy(candidate)}
  else{speed=Math.min(speed,7)}
  if(nextCheckpoint<checkpoints.length){
