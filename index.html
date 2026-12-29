@@ -178,8 +178,15 @@ function updateRaceCamera(carPosition,forward,up,ahead,dt,speed){
  const desiredLength=desiredOffset.length(),clearance=findCameraClearance(carPosition,desiredOffset);
  cameraCollisionActive=clearance.blocked;cameraBlocker=clearance.blocker;cameraLastHitDistance=clearance.hitDistance;
  const previousArm=cameraArmLength??desiredLength;
- if(clearance.blocked){cameraCollisionHold=.24;cameraArmLength=Math.min(previousArm,clearance.safeDistance)}
- else{cameraCollisionHold=Math.max(0,cameraCollisionHold-dt);if(cameraArmLength===null)cameraArmLength=desiredLength;else if(cameraCollisionHold<=0)cameraArmLength+=(desiredLength-cameraArmLength)*(1-Math.exp(-dt*2.4))}
+ if(clearance.blocked){
+  cameraCollisionHold=.24;
+  if(cameraArmLength===null||clearance.safeDistance<cameraArmLength)cameraArmLength=clearance.safeDistance;
+  else cameraArmLength+=(clearance.safeDistance-cameraArmLength)*(1-Math.exp(-dt*3.2));
+ }else{
+  cameraCollisionHold=Math.max(0,cameraCollisionHold-dt);
+  if(cameraArmLength===null)cameraArmLength=desiredLength;
+  else if(cameraCollisionHold<=0)cameraArmLength+=(desiredLength-cameraArmLength)*(1-Math.exp(-dt*2.4));
+ }
  cameraArmLength=T.MathUtils.clamp(cameraArmLength,.5,desiredLength);
  cameraTargetPosition.copy(carPosition).add(desiredOffset);
  cameraSafePosition.copy(carPosition).addScaledVector(desiredOffset,cameraArmLength/Math.max(1e-6,desiredLength));
