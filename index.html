@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.8.0.1</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.8.0.2</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -895,17 +895,18 @@ let itemProjectiles=[],gravityTraps=[],itemRingGroups=[],itemPreviousPosition=ca
 const itemRoot=new T.Group();scene.add(itemRoot);
 const itemRingMat=new T.MeshStandardMaterial({color:0x22eaff,emissive:0x0798bb,emissiveIntensity:1.35,metalness:.55,roughness:.2});
 const itemRingCoreMat=new T.MeshBasicMaterial({color:0x8ff8ff});
-const itemRingGeometry=new T.TorusGeometry(25.2,2.8,10,48);
-const itemDoubleGeometry=new T.TorusGeometry(25.2,2.8,10,48);
 const itemPickupCooldown=.5;
-const itemVehicleLength=16;
+const itemVehicleLength=6.2;
+const itemRingInnerRadius=itemVehicleLength*1.4,itemRingOuterRadius=itemVehicleLength*1.75,itemRingMajor=(itemRingInnerRadius+itemRingOuterRadius)*.5,itemRingTube=(itemRingOuterRadius-itemRingInnerRadius)*.5;
+const itemRingGeometry=new T.TorusGeometry(itemRingMajor,itemRingTube,10,48);
+const itemDoubleGeometry=new T.TorusGeometry(itemRingMajor,itemRingTube,10,48);
 const itemRingDistances=[420,1120,1820,2520,3220,3920];
 function createItemRing(distance,double=false,index=0){
- const frame=roadFrameAt(distance),group=new T.Group();group.position.copy(frame.center).addScaledVector(frame.up,27);group.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(frame.right,frame.up,frame.forward));
+ const frame=roadFrameAt(distance),group=new T.Group();group.position.copy(frame.center).addScaledVector(frame.up,15);group.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(frame.right,frame.up,frame.forward));
  const rings=[];
- if(double){for(const side of [-1,1]){const mesh=new T.Mesh(itemDoubleGeometry,itemRingMat);mesh.position.x=side*13;group.add(mesh);rings.push(mesh)}}
+ if(double){for(const side of [-1,1]){const mesh=new T.Mesh(itemDoubleGeometry,itemRingMat);mesh.position.x=side*5.5;group.add(mesh);rings.push(mesh)}}
  else{const mesh=new T.Mesh(itemRingGeometry,itemRingMat);group.add(mesh);rings.push(mesh)}
- const core=new T.Mesh(new T.TorusGeometry(double?26:22.4,.38,6,64),itemRingCoreMat);group.add(core);
+ const core=new T.Mesh(new T.TorusGeometry(itemRingMajor,.22,6,64),itemRingCoreMat);group.add(core);
  itemRoot.add(group);const obj={id:'ring-'+index,distance,center:group.position.clone(),right:frame.right.clone(),up:frame.up.clone(),forward:frame.forward.clone(),double,group,rings,availableAt:new Map(),lastCross:new Map(),cooldown:itemPickupCooldown};itemRingGroups.push(obj);
 }
 itemRingDistances.forEach((d,i)=>createItemRing(d,i===3,i));
@@ -963,15 +964,17 @@ function createItemProjectileMesh(kind){const g=new T.Group(),body=new T.Mesh(ne
 function createGravityTrapMesh(pos){const g=new T.Group();const ring=new T.Mesh(new T.TorusGeometry(8,1.1,8,36),new T.MeshBasicMaterial({color:0xff4bcf,transparent:true,opacity:.9}));ring.rotation.x=Math.PI/2;g.add(ring);const core=new T.Mesh(new T.SphereGeometry(2.2,12,8),new T.MeshBasicMaterial({color:0x8b4dff}));g.add(core);g.position.copy(pos);scene.add(g);return g}
 function showItemShield(on){if(on&&!itemShieldVisual){itemShieldVisual=new T.Mesh(new T.SphereGeometry(12,18,14),new T.MeshBasicMaterial({color:0x35eaff,transparent:true,opacity:.14,wireframe:true,depthWrite:false}));car.add(itemShieldVisual)}else if(!on&&itemShieldVisual){car.remove(itemShieldVisual);itemShieldVisual.geometry.dispose();itemShieldVisual.material.dispose();itemShieldVisual=null}}
 function updateItemRings(dt,previous,current){
+ localRacer.routeProgress=routeProgress;localRacer.position=car.position;
  for(const ring of itemRingGroups){ring.group.rotation.z=clock.elapsedTime*.22+ring.distance*.0003;for(const racer of itemPlayers.values()){
   const available=ring.availableAt.get(racer.id)||0;if(clock.elapsedTime<available||racer.inventory.length>=2)continue;
-  const before=previous||racer.lastPosition||racer.position,after=current||racer.position,da=before.clone().sub(ring.center).dot(ring.forward),db=after.clone().sub(ring.center).dot(ring.forward);
+  const before=racer.isLocal?(previous||racer.lastPosition||racer.position):(racer.lastPosition||racer.position),after=racer.isLocal?(current||racer.position):racer.position,da=before.clone().sub(ring.center).dot(ring.forward),db=after.clone().sub(ring.center).dot(ring.forward);
   if(!((da<0&&db>=0)||(da>0&&db<=0)))continue;
   const den=da-db,t=Math.abs(den)>1e-6?T.MathUtils.clamp(da/den,0,1):0,hit=before.clone().lerp(after,t),offset=hit.clone().sub(ring.center),x=offset.dot(ring.right),y=offset.dot(ring.up),radius=Math.hypot(x,y);
-  const capture=ring.double?33:30;if(radius>capture)continue;
+  const capture=ring.double?itemRingOuterRadius+7:itemRingOuterRadius+2;if(radius>capture)continue;
   const free=2-racer.inventory.length,take=Math.min(free,ring.double?2:1);let got=0;
   for(let n=0;n<take;n++){const rank=itemRankFor(racer);if(grantItem(racer,drawItemForRank(rank)))got++}
   if(got){ring.availableAt.set(racer.id,clock.elapsedTime+ring.cooldown);ring.lastCross.set(racer.id,clock.elapsedTime);if(racer.isLocal){sfx('checkpoint');itemToast((ring.double?'DOUBLE RING':'ITEM RING')+'　+'+got);updateItemHud()}}
+  if(!racer.isLocal)racer.lastPosition.copy(racer.position);
  }}
 }
 function updateItemEffects(dt){
@@ -1005,7 +1008,7 @@ function resetItemRace(){
 window.NEON_ITEMS={
  definitions:ITEM_DEFS,rankPools:ITEM_RANK_POOLS,invincibilityChance:INVINCIBILITY_CHANCE,
  registerPlayer(data){if(!data||!data.id||data.id==='local')throw new Error('A unique remote player id is required');const p={id:String(data.id),isLocal:false,position:data.position?.clone?.()||new T.Vector3(),routeProgress:Number(data.routeProgress)||0,rank:1,inventory:Array.isArray(data.inventory)?data.inventory:[],shieldTimer:0,invincibleTimer:0,slipTimer:0,slowTimer:0,boostDisableTimer:0,boostItemTimer:0,rocketTimer:0,lastPosition:data.position?.clone?.()||new T.Vector3()};itemPlayers.set(p.id,p);return p},
- updatePlayer(id,data){const p=itemPlayers.get(String(id));if(!p)return false;if(Number.isFinite(data.routeProgress))p.routeProgress=data.routeProgress;if(data.position)p.position.copy(data.position);return true},
+ updatePlayer(id,data){const p=itemPlayers.get(String(id));if(!p)return false;if(Number.isFinite(data.routeProgress))p.routeProgress=data.routeProgress;if(data.position){p.lastPosition.copy(p.position);p.position.copy(data.position)}if(Array.isArray(data.inventory))p.inventory=data.inventory;if(Number.isFinite(data.shieldTimer))p.shieldTimer=data.shieldTimer;if(Number.isFinite(data.invincibleTimer))p.invincibleTimer=data.invincibleTimer;return true},
  removePlayer(id){return itemPlayers.delete(String(id))},
  use(){return useRacerItem(localRacer)},
  getState(){return {inventory:localRacer.inventory.map(x=>({...x})),rank:itemRankFor(localRacer),players:[...itemPlayers.values()].map(p=>({id:p.id,routeProgress:p.routeProgress,inventory:p.inventory.length,shield:p.shieldTimer,invincible:p.invincibleTimer})),rings:itemRingGroups.length,projectiles:itemProjectiles.length,traps:gravityTraps.length,slipstream:itemSlipstream}},
