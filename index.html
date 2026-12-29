@@ -968,8 +968,9 @@ function showItemShield(on){if(on&&!itemShieldVisual){itemShieldVisual=new T.Mes
 function updateItemRings(dt,previous,current){
  localRacer.routeProgress=routeProgress;localRacer.position=car.position;
  for(const ring of itemRingGroups){ring.group.rotation.z=clock.elapsedTime*.22+ring.distance*.0003;for(const racer of itemPlayers.values()){
+  const before=(racer.isLocal?(previous||racer.lastPosition||racer.position):(racer.lastPosition||racer.position)).clone(),after=(racer.isLocal?(current||racer.position):racer.position);if(!racer.isLocal)racer.lastPosition.copy(racer.position);
   const available=ring.availableAt.get(racer.id)||0;if(clock.elapsedTime<available||racer.inventory.length>=2)continue;
-  const before=(racer.isLocal?(previous||racer.lastPosition||racer.position):(racer.lastPosition||racer.position)).clone(),after=(racer.isLocal?(current||racer.position):racer.position);if(!racer.isLocal)racer.lastPosition.copy(racer.position);const da=before.clone().sub(ring.center).dot(ring.forward),db=after.clone().sub(ring.center).dot(ring.forward);
+  const da=before.clone().sub(ring.center).dot(ring.forward),db=after.clone().sub(ring.center).dot(ring.forward);
   if(!(da<0&&db>=0))continue;
   const den=da-db,t=Math.abs(den)>1e-6?T.MathUtils.clamp(da/den,0,1):0,hit=before.clone().lerp(after,t),offset=hit.clone().sub(ring.center),x=offset.dot(ring.right),y=offset.dot(ring.up),radius=Math.hypot(x,y);
   const capture=ring.double?itemRingOuterRadius+7:itemRingOuterRadius+2;if(radius>capture)continue;
@@ -1007,7 +1008,7 @@ function resetItemRace(){
 }
 window.NEON_ITEMS={
  definitions:ITEM_DEFS,rankPools:ITEM_RANK_POOLS,invincibilityChance:INVINCIBILITY_CHANCE,
- registerPlayer(data){if(!data||!data.id||data.id==='local')throw new Error('A unique remote player id is required');const p={id:String(data.id),isLocal:false,position:itemVector(data.position),routeProgress:Number(data.routeProgress)||0,rank:1,inventory:Array.isArray(data.inventory)?data.inventory:[],shieldTimer:0,invincibleTimer:0,slipTimer:0,slowTimer:0,boostDisableTimer:0,boostItemTimer:0,rocketTimer:0,pushTimer:0,pushDirection:1,pushStrength:0,lastPosition:itemVector(data.position)};itemPlayers.set(p.id,p);return p},
+ registerPlayer(data){if(!data||!data.id||data.id==='local')throw new Error('A unique remote player id is required');if(itemPlayers.has(String(data.id)))throw new Error('Player id is already registered');if(itemPlayers.size>=8)throw new Error('NEON OVERDRIVE supports up to 8 racers');const p={id:String(data.id),isLocal:false,position:itemVector(data.position),routeProgress:Number(data.routeProgress)||0,rank:1,inventory:Array.isArray(data.inventory)?data.inventory:[],shieldTimer:0,invincibleTimer:0,slipTimer:0,slowTimer:0,boostDisableTimer:0,boostItemTimer:0,rocketTimer:0,pushTimer:0,pushDirection:1,pushStrength:0,lastPosition:itemVector(data.position)};itemPlayers.set(p.id,p);return p},
  updatePlayer(id,data){const p=itemPlayers.get(String(id));if(!p)return false;if(Number.isFinite(data.routeProgress))p.routeProgress=data.routeProgress;if(data.position){p.lastPosition.copy(p.position);p.position.copy(itemVector(data.position))}if(Array.isArray(data.inventory))p.inventory=data.inventory;if(Number.isFinite(data.shieldTimer))p.shieldTimer=data.shieldTimer;if(Number.isFinite(data.invincibleTimer))p.invincibleTimer=data.invincibleTimer;return true},
  removePlayer(id){return itemPlayers.delete(String(id))},
  use(){return useRacerItem(localRacer)},usePlayer(id){const p=itemPlayers.get(String(id));return p?useRacerItem(p):false},setInventory(id,inventory){const p=itemPlayers.get(String(id));if(!p||!Array.isArray(inventory))return false;p.inventory=inventory.slice(0,2).map(x=>typeof x==='string'?{type:x,charges:x==='TRIPLE_BOOST'||x==='TURBO_MASH'?3:1}:{type:x.type,charges:Math.max(1,Number(x.charges)||1)}).filter(x=>ITEM_DEFS[x.type]);return true},
