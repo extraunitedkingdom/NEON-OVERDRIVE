@@ -831,6 +831,7 @@ function buildGarageColorPicker(){
  for(const def of RACER_COLOR_PALETTE){const button=document.createElement('button');button.type='button';button.className='color-swatch';button.dataset.colorId=def.id;button.title=def.name;button.setAttribute('aria-label',def.name);button.style.setProperty('--swatch',def.css);button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>setLocalRacerColor(def.id));root.appendChild(button)}
  root.dataset.ready='1';setLocalRacerColor(selectedRacerColorId);
 }
+setLocalRacerColor(selectedRacerColorId);
 
 const carDark=new T.MeshStandardMaterial({color:0x07111d,metalness:.72,roughness:.34});
 const carCarbon=new T.MeshStandardMaterial({color:0x101923,metalness:.48,roughness:.58});
