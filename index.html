@@ -1150,7 +1150,7 @@ function updateItemEffects(dt){
  const local=localRacer;local.routeProgress=routeProgress;local.position=car.position;
  const rocketWasActive=local.rocketTimer>0;for(const p of itemPlayers.values()){for(const k of ['shieldTimer','invincibleTimer','slipTimer','slowTimer','boostDisableTimer','boostItemTimer','rocketTimer'])p[k]=Math.max(0,(p[k]||0)-dt)}if(rocketWasActive&&local.rocketTimer<=0)local.rocketExitTimer=.55;local.rocketExitTimer=Math.max(0,(local.rocketExitTimer||0)-dt);
  if(local.shieldTimer<=0)showItemShield(false);if(local.invincibleTimer>0)showItemShield(false);else if(local.shieldTimer>0)showItemShield(true);
- itemBoostPulse=Math.max(0,itemBoostPulse-dt);if(local.boostItemTimer>0){const itemCap=local.boostItemCap||145,itemAcceleration=itemCap===138?65:38;speed=Math.min(itemCap,speed+itemAcceleration*dt);if(itemCap>=145)plasmaFlash=Math.max(plasmaFlash,.12)}
+ itemBoostPulse=Math.max(0,itemBoostPulse-dt);if(local.boostItemTimer>0){const itemCap=local.boostItemCap||145,itemAcceleration=itemCap===138?65:38;if(!itemTestMode.active||speed>=0)speed=Math.min(itemCap,speed+itemAcceleration*dt);if(itemCap>=145)plasmaFlash=Math.max(plasmaFlash,.12)}
  if(local.slowTimer>0)speed=Math.max(8,speed-34*dt);if(local.pushTimer>0){steeringOffset=T.MathUtils.clamp(steeringOffset+(local.pushDirection||1)*dt*1.35,-.78,.78);speed=Math.max(12,speed-20*dt)}
  if(local.slipTimer>0)steeringOffset*=Math.exp(-dt*2.4);
  if(local.boostDisableTimer>0&&boostingLastFrame){boostingLastFrame=false;speed=Math.min(speed,92)}
