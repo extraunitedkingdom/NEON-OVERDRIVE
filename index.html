@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.3.1</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON OVERDRIVE — RAIN CITY | BETA.7.3.2</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eafaff;font-family:'Noto Sans JP',sans-serif}#world{position:fixed;inset:0}#speedfx{position:fixed;inset:-8%;z-index:1;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#48dfff66 7.2deg 7.38deg,transparent 7.7deg 15deg);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 78%);mix-blend-mode:screen;transition:opacity .12s}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020916e8,transparent 70%),linear-gradient(0deg,#02071399,transparent 50%)}
@@ -28,7 +28,7 @@
 #fpsMonitor{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:5;padding:6px 9px;border:1px solid #42eaff66;border-radius:5px;background:#041326d9;color:#52f0ff;font:700 12px Orbitron;letter-spacing:1px;text-shadow:0 0 9px #22dfff88;pointer-events:none;backdrop-filter:blur(6px)}#fpsMonitor span{color:#eafaff}#fpsMonitor.low{color:#ffbd55;border-color:#ffbd5588;text-shadow:0 0 9px #ff9c5588}@media(max-width:700px){#fpsMonitor{top:10px;font-size:10px;padding:5px 7px}}\n</style></head><body>
 <div id="world"></div><div id="speedfx"></div><div id="veil"></div><div id="brand">NEON OVERDRIVE　//　RAIN CITY</div>
 <section id="menu"><div id="city">新東京 2097　/　SKYLINE RACING</div><h1>NEON<br>OVERDRIVE<i>_</i></h1><div id="sub">RAIN CITY　//　NEON STREET RACING</div><nav>
-<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.3.1</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
+<button class="active" data-mode="race">レースを始める　 ›</button><button data-mode="time">タイムアタック</button><button data-mode="rush">デイリーラッシュ</button><button data-mode="cruise">ナイトクルーズ</button><button data-mode="garage">ガレージ</button><button data-mode="help">遊び方</button><button data-mode="settings">設定</button><button data-mode="credits">クレジット</button></nav><div id="foot">WASD / ARROWS : RACE　・　SPACE : BOOST<br>チェックポイントを制覇し、ネオンの街の頂点へ。</div></section><div id="version">VERSION　<b>BETA.7.3.2</b></div><div id="fpsMonitor">FPS <span id="fpsValue">--</span></div>
 <section id="hud"><div id="mission" class="glass"><small>ACTIVE CONTRACT</small><b id="mt">FIRST FLIGHT</b><p id="md">チェックポイントを順番に通過し、最速タイムでゴールしよう。</p></div><div id="stats"><div class="stat glass"><small>CREDITS</small><b id="credits">¢ 0</b></div><div class="stat glass"><small>DRIVER LV</small><b id="level">01</b></div></div><div id="speedbox"><span id="speed">000</span> <small>KM/H</small><div id="bar"><div id="fill"></div></div></div><div id="hint" class="glass">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A / ← LEFT　 D / → RIGHT　 Q / E ALTITUDE　 SPACE BOOST　 R RESET</div><div id="actions"><button class="act" id="garage">GARAGE</button><button class="act" id="pause">PAUSE</button></div><div id="toast"></div></section>
 <div id="touch"><button class="pad l" data-k="a">◀</button><button class="pad r" data-k="d">▶</button><button class="pad u" data-k="w">▲</button><button class="pad b" data-k=" ">BOOST</button><button class="pad vup" data-k="e">ALT ↑</button><button class="pad vdown" data-k="q">ALT ↓</button></div>
 <div id="modal"><div id="dialog"></div></div>
@@ -128,6 +128,7 @@ const wallMat=shieldMat;
 const BUILDING_COLLISION_CELL=256,buildingCollisionGrid=new Map();
 function buildingCollisionKey(x,z){return Math.floor(x/BUILDING_COLLISION_CELL)+','+Math.floor(z/BUILDING_COLLISION_CELL)}
 function registerBuildingCollider(b){
+ b.cameraColliderId=buildingColliders.length;b.cameraColliderName=b.name||'building-'+b.cameraColliderId;
  buildingColliders.push(b);
  const c=Math.cos(b.yaw||0),sn=Math.sin(b.yaw||0),ex=Math.abs(c)*b.w*.5+Math.abs(sn)*b.d*.5+4,ez=Math.abs(sn)*b.w*.5+Math.abs(c)*b.d*.5+4;
  const minX=Math.floor((b.x-ex)/BUILDING_COLLISION_CELL),maxX=Math.floor((b.x+ex)/BUILDING_COLLISION_CELL),minZ=Math.floor((b.z-ez)/BUILDING_COLLISION_CELL),maxZ=Math.floor((b.z+ez)/BUILDING_COLLISION_CELL);
@@ -144,6 +145,57 @@ function hitsBuilding(p){
  }
  return false;
 }
+// Camera blockers are only registered solid buildings and landmarks.
+// Holograms, particles, shields, roads and tunnel visuals are intentionally excluded.
+let cameraArmLength=null,cameraCollisionHold=0,cameraCollisionActive=false,cameraBlocker=null;
+let cameraLastDistance=0,cameraDistanceDelta=0,cameraTargetPosition=new T.Vector3(),cameraSafePosition=new T.Vector3(),cameraPositionCandidate=new T.Vector3();
+let cameraCollisionQueries=0,cameraCollisionTests=0,cameraLastHitDistance=null,cameraLastCorrection=0;
+function cameraBuildingHit(p,radius=2.25){
+ cameraCollisionQueries++;
+ const bucket=buildingCollisionGrid.get(buildingCollisionKey(p.x,p.z));if(!bucket)return null;
+ for(const b of bucket){
+  cameraCollisionTests++;
+  if(p.y>b.top+radius||p.y<b.bottom-radius)continue;
+  const dx=p.x-b.x,dz=p.z-b.z,c=Math.cos(b.yaw||0),sn=Math.sin(b.yaw||0),lx=dx*c-dz*sn,lz=dx*sn+dz*c;
+  if(Math.abs(lx)<b.w*.5+radius&&Math.abs(lz)<b.d*.5+radius)return {id:b.cameraColliderId??-1,name:b.cameraColliderName||'building collider',center:[b.x,(b.bottom+b.top)*.5,b.z],bounds:{width:b.w,depth:b.d,bottom:b.bottom,top:b.top}};
+ }
+ return null;
+}
+function findCameraClearance(origin,offset){
+ const length=offset.length();if(length<1e-5)return {blocked:false,safeDistance:0,hitDistance:null,blocker:null};
+ const direction=offset.clone().multiplyScalar(1/length),probe=new T.Vector3(),steps=24;let lastClear=0;
+ for(let i=1;i<=steps;i++){
+  const t=i/steps;probe.copy(origin).addScaledVector(direction,length*t);
+  const hit=cameraBuildingHit(probe);if(!hit){lastClear=t;continue}
+  let lo=lastClear,hi=t;
+  for(let j=0;j<12;j++){const mid=(lo+hi)*.5;probe.copy(origin).addScaledVector(direction,length*mid);if(cameraBuildingHit(probe))hi=mid;else lo=mid}
+  return {blocked:true,safeDistance:Math.max(.5,length*lo-.45),hitDistance:length*hi,blocker:hit};
+ }
+ return {blocked:false,safeDistance:length,hitDistance:null,blocker:null};
+}
+function updateRaceCamera(carPosition,forward,up,ahead,dt,speed){
+ const desiredOffset=forward.clone().multiplyScalar(-(16.5+Math.min(3.8,speed*.038))).addScaledVector(up,7.1);
+ const desiredLength=desiredOffset.length(),clearance=findCameraClearance(carPosition,desiredOffset);
+ cameraCollisionActive=clearance.blocked;cameraBlocker=clearance.blocker;cameraLastHitDistance=clearance.hitDistance;
+ const previousArm=cameraArmLength??desiredLength;
+ if(clearance.blocked){cameraCollisionHold=.24;cameraArmLength=Math.min(previousArm,clearance.safeDistance)}
+ else{cameraCollisionHold=Math.max(0,cameraCollisionHold-dt);if(cameraArmLength===null)cameraArmLength=desiredLength;else if(cameraCollisionHold<=0)cameraArmLength+=(desiredLength-cameraArmLength)*(1-Math.exp(-dt*2.4))}
+ cameraArmLength=T.MathUtils.clamp(cameraArmLength,.5,desiredLength);
+ cameraTargetPosition.copy(carPosition).add(desiredOffset);
+ cameraSafePosition.copy(carPosition).addScaledVector(desiredOffset,cameraArmLength/Math.max(1e-6,desiredLength));
+ cameraLastCorrection=Math.max(0,desiredLength-cameraArmLength);
+ const oldDistance=cameraLastDistance;
+ if(clearance.blocked)camera.position.copy(cameraSafePosition);
+ else{
+  cameraPositionCandidate.copy(camera.position).lerp(cameraSafePosition,1-Math.exp(-dt*8.5));
+  if(cameraBuildingHit(cameraPositionCandidate))camera.position.copy(cameraSafePosition);
+  else camera.position.copy(cameraPositionCandidate);
+ }
+ cameraDistanceDelta=oldDistance?camera.position.distanceTo(carPosition)-oldDistance:0;cameraLastDistance=camera.position.distanceTo(carPosition);
+ const target=carPosition.clone().lerp(ahead.center,.26).addScaledVector(up,2.25),cameraUp=up.clone().lerp(new T.Vector3(0,1,0),.38).normalize();
+ camera.up.lerp(cameraUp,1-Math.exp(-dt*4.2)).normalize();camera.lookAt(target);
+}
+function cameraDiagnostics(){return {target:cameraTargetPosition.toArray(),actual:camera.position.toArray(),carDistance:cameraLastDistance,distanceDelta:cameraDistanceDelta,armLength:cameraArmLength,collisionActive:cameraCollisionActive,blocker:cameraBlocker,hitDistance:cameraLastHitDistance,correction:cameraLastCorrection,holdRemaining:cameraCollisionHold,queries:cameraCollisionQueries,candidateTests:cameraCollisionTests};}
 
 // FUTURISTIC MEGACITY: deterministic, route-aware architecture built independently of race geometry.
 const cityRoot=new T.Group();scene.add(cityRoot);
@@ -417,7 +469,7 @@ for(const row of cityParcelRows){
 }
 cityLandmarkSpots.forEach((p,i)=>cityCreateLandmark(p.distance,p.side,p.offset,i));
 window.NEON_CITY_STATS={
- version:'BETA.7.3.1',
+ version:'BETA.7.3.2',
  totalBuildings:cityBuildingTotal,landmarks:cityLandmarkCount,
  districts:cityDistrictStats,
  layers:cityLayerStats,
@@ -826,8 +878,8 @@ function updateEngineAudio(isDriving,boosting){if(!audioCtx||audioCtx.state!=='r
 function updateAudioSetting(key,value){audioSettings[key]=value;applyAudioLevels();saveAudioSettings();const el=$('audio-'+key);if(el&&key!=='muted')el.value=String(Math.round(value*100));const out=$('audio-'+key+'-value');if(out)out.textContent=Math.round(value*100)+'%';const mute=$('audio-muted');if(mute)mute.textContent=audioSettings.muted?'ミュート解除':'ミュート'}
 document.addEventListener('pointerdown',initAudio,{once:true,capture:true});document.addEventListener('keydown',initAudio,{once:true,capture:true});document.addEventListener('click',e=>{if(e.target.closest('button')){const n=performance.now();if(n-lastUiSoundAt>65){lastUiSoundAt=n;sfx('ui')}}},true);
 
-function reset(){const p=roadFrameAt(0);car.position.copy(p.center).addScaledVector(p.up,7);yaw=Math.atan2(p.forward.x,-p.forward.z);setVehicleRoadPose(p,0);speed=0;boost=100;boostLocked=false;boostMustRelease=false;boostingLastFrame=false;finished=false;checkpointCount=0;nextCheckpoint=0;routeProgress=0;flightAltitude=0;steeringOffset=0;offCourseTime=0;lastSafeCheckpointDistance=0;lastRouteProjection=projectToRoute(car.position,0,240);checkpoints.forEach(c=>c.done=false);raceStart=racePhase==='racing'?clock.elapsedTime:0}
-function respawnAtCheckpoint(){const p=roadFrameAt(Math.min(routeTotal-20,lastSafeCheckpointDistance+8));car.position.copy(p.center).addScaledVector(p.up,7);yaw=Math.atan2(p.forward.x,-p.forward.z);setVehicleRoadPose(p,0);routeProgress=p.distance;flightAltitude=0;steeringOffset=0;speed=Math.min(speed,18);offCourseTime=0;lastRouteProjection=projectToRoute(car.position,routeProgress,180);toast('COURSE RECOVERY　//　CHECKPOINT')}
+function reset(){const p=roadFrameAt(0);car.position.copy(p.center).addScaledVector(p.up,7);yaw=Math.atan2(p.forward.x,-p.forward.z);setVehicleRoadPose(p,0);speed=0;boost=100;boostLocked=false;boostMustRelease=false;boostingLastFrame=false;finished=false;checkpointCount=0;nextCheckpoint=0;routeProgress=0;flightAltitude=0;steeringOffset=0;offCourseTime=0;lastSafeCheckpointDistance=0;lastRouteProjection=projectToRoute(car.position,0,240);checkpoints.forEach(c=>c.done=false);cameraArmLength=null;cameraCollisionHold=0;cameraCollisionActive=false;cameraBlocker=null;cameraLastDistance=0;cameraDistanceDelta=0;cameraLastHitDistance=null;cameraLastCorrection=0;raceStart=racePhase==='racing'?clock.elapsedTime:0}
+function respawnAtCheckpoint(){const p=roadFrameAt(Math.min(routeTotal-20,lastSafeCheckpointDistance+8));car.position.copy(p.center).addScaledVector(p.up,7);yaw=Math.atan2(p.forward.x,-p.forward.z);setVehicleRoadPose(p,0);routeProgress=p.distance;flightAltitude=0;steeringOffset=0;speed=Math.min(speed,18);offCourseTime=0;lastRouteProjection=projectToRoute(car.position,routeProgress,180);cameraArmLength=null;cameraCollisionHold=0;cameraCollisionActive=false;cameraBlocker=null;cameraLastDistance=0;cameraDistanceDelta=0;cameraLastHitDistance=null;cameraLastCorrection=0;toast('COURSE RECOVERY　//　CHECKPOINT')}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');toastTime=2}
 function stats(){$('credits').textContent='¢ '+credits.toLocaleString();$('level').textContent=String(level).padStart(2,'0')}
 function panel(title,html){$('dialog').innerHTML='<h2>'+title+'</h2>'+html;$('modal').style.display='flex'}
@@ -872,8 +924,7 @@ if(started&&!garageActive&&!paused&&racePhase==='racing'){
  }else offCourseTime+=dt;
  if(nextCheckpoint<checkpoints.length){const cp=checkpoints[nextCheckpoint],b=before.clone().sub(cp.p).dot(cp.dir),a=car.position.clone().sub(cp.p).dot(cp.dir),off=car.position.clone().sub(cp.p),lat=Math.abs(off.dot(cp.side)),h=off.dot(cp.up);if(b<0&&a>=0&&lat<56&&h>-8&&h<70){cp.done=true;nextCheckpoint++;checkpointCount++;lastSafeCheckpointDistance=cp.distance;sfx('checkpoint');credits+=500;stats();toast('CHECKPOINT '+checkpointCount+'/'+TOTAL_CHECKPOINTS+'　+¢500');if(checkpointCount===TOTAL_CHECKPOINTS){level++;stats();toast('FINAL SPRINT!')}}}
  const current=roadFrameAt(routeProgress),ahead=roadFrameAt(Math.min(routeTotal,routeProgress+28+Math.min(34,speed*.24)));yaw=Math.atan2(current.forward.x,-current.forward.z)+steeringOffset;setVehicleRoadPose(current,steeringOffset,dt);
- const camPos=car.position.clone().addScaledVector(current.forward,-(16.5+Math.min(3.8,speed*.038))).addScaledVector(current.up,7.1),safeCam=camPos.clone();for(let k=1;k<=12;k++){const probe=car.position.clone().lerp(camPos,k/12);if(hitsBuilding(probe)){safeCam.copy(car.position).lerp(camPos,Math.max(.16,(k-1)/12));break}}
- const target=car.position.clone().lerp(ahead.center,.26).addScaledVector(current.up,2.25),cameraUp=current.up.clone().lerp(new T.Vector3(0,1,0),.38).normalize();camera.position.lerp(safeCam,1-Math.exp(-dt*8.5));camera.up.lerp(cameraUp,1-Math.exp(-dt*4.2)).normalize();camera.lookAt(target);
+ updateRaceCamera(car.position,current.forward,current.up,ahead,dt,speed);
  const ratio=T.MathUtils.clamp(speed/92,0,1);camera.fov=T.MathUtils.lerp(camera.fov,baseFov+10*ratio+(boosting?6:0),1-Math.exp(-dt*3.2));camera.updateProjectionMatrix();
  $('speedfx').style.opacity=String(Math.min(.78,Math.max(0,(ratio-.12)*.48)+(boosting?.32:0)));$('speedfx').style.transform='scale('+(1+ratio*.16+(boosting?.1:0))+')';$('speed').textContent=String(Math.round(speed*2.7)).padStart(3,'0');$('fill').style.width=boost+'%';$('fill').style.background=boost<=20?'linear-gradient(90deg,#ff2929,#ff7138)':'linear-gradient(90deg,#20eaff,#f43cc8)';$('fill').style.boxShadow=boost<=20?'0 0 10px #ff3030':'none';
  if(nextCheckpoint===TOTAL_CHECKPOINTS&&routeProgress>=routeTotal-18&&!finished){finished=true;paused=true;sfx('finish');setBgm('menu');const time=(clock.elapsedTime-raceStart).toFixed(2);credits+=1500;stats();panel('RACE COMPLETE','<p>FINISH LINE　//　COMPLETE!<br>TIME：'+time+' 秒<br>CHECKPOINT：'+TOTAL_CHECKPOINTS+' / '+TOTAL_CHECKPOINTS+'<br>レース完走報酬：¢1,500</p><button class="act" id="retry">もう一度レース</button><button class="act" id="home">タイトルへ</button>');$('retry').onclick=()=>start(mode);$('home').onclick=home}
@@ -901,9 +952,9 @@ function diagPollGpu(){if(!diagGpuExt)return;for(let i=diagGpuPending.length-1;i
 function diagGroupStats(root){let objects=0,meshes=0,points=0,lines=0,instances=0,vertices=0,triangles=0;const geos=new Set(),mats=new Set(),textures=new Set();root.traverse(o=>{objects++;if(!(o.isMesh||o.isPoints||o.isLine||o.isLineSegments)||!o.geometry)return;if(o.isMesh)meshes++;if(o.isPoints)points++;if(o.isLine||o.isLineSegments)lines++;const g=o.geometry;geos.add(g);const n=g.attributes.position?.count||0,k=o.isInstancedMesh?o.count:1;instances+=k;vertices+=n*k;if(o.isMesh)triangles+=(g.index?g.index.count/3:n/3)*k;for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){mats.add(m);for(const key of ['map','normalMap','bumpMap','emissiveMap','roughnessMap','metalnessMap','alphaMap'])if(m[key])textures.add(m[key])}});return {objects,meshes,points,lines,instances,geometries:geos.size,materials:mats.size,textures:textures.size,textureResolutions:[...textures].map(t=>({width:t.image?.width||t.image?.videoWidth||t.source?.data?.width||0,height:t.image?.height||t.image?.videoHeight||t.source?.data?.height||0})),vertices:Math.round(vertices),triangles:Math.round(triangles)}}
 function diagSummary(label,c){const f=c.frames;if(!f.length)return {label,error:'No frames captured'};const sort=k=>f.map(x=>x[k]).filter(Number.isFinite).sort((a,b)=>a-b),mean=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length),pct=(a,p)=>a[Math.min(a.length-1,Math.floor((a.length-1)*p))]??0,ms=sort('gap'),first=f.slice(0,Math.min(180,f.length)).map(x=>x.gap).filter(Number.isFinite),steady=f.slice(180).map(x=>x.gap).filter(Number.isFinite),out={label,samples:f.length,frameMs:{mean:+mean(ms).toFixed(2),median:+pct(ms,.5).toFixed(2),p95:+pct(ms,.95).toFixed(2),max:+Math.max(...ms).toFixed(2)},fps:{average:+(1000/mean(ms)).toFixed(1),median:+(1000/pct(ms,.5)).toFixed(1),minimum:+(1000/Math.max(...ms)).toFixed(1),below30:f.filter(x=>x.gap>33.33).length},warmup:{first180FrameMeanMs:+mean(first).toFixed(2),after180FrameMeanMs:steady.length?+mean(steady).toFixed(2):null},cpuMs:{updateMean:+mean(sort('update')).toFixed(2),renderSubmitMean:+mean(sort('render')).toFixed(2)},render:{callsMean:+mean(sort('calls')).toFixed(1),trianglesMean:Math.round(mean(sort('triangles'))),trianglesMax:Math.max(...sort('triangles')),pointsMean:+mean(sort('points')).toFixed(1),linesMean:+mean(sort('lines')).toFixed(1)},collision:{queriesPerFrame:+mean(sort('collisionQueries')).toFixed(1),candidateTestsPerFrame:+mean(sort('collisionCandidates')).toFixed(1),maxCandidateTests:Math.max(...sort('collisionCandidates'))},memory:{geometries:f.at(-1).geometries,textures:f.at(-1).textures,jsHeap:c.memory||null},gpu:{supported:!!diagGpuExt,samples:c.gpuMs.length,meanMs:c.gpuMs.length?+mean(c.gpuMs).toFixed(2):null}};return out}
 function diagSetFeature(name,on){on=!!on;switch(name){case'buildings':cityRoot.visible=on;diagState.buildings=on;break;case'ads':for(const a of cityAds)a.group.visible=on;diagState.ads=on;break;case'holograms':for(const c of envCreatures)c.anchor.visible=on;diagState.holograms=on;break;case'kineticFX':for(const a of envAnimators)a.group.visible=on;diagState.kineticFX=on;break;case'drones':for(const d of envDrones)d.group.visible=on;diagState.drones=on;break;case'particles':envParticles.visible=on;rain.visible=on;diagState.particles=on;break;case'glow':for(const m of diagGlowMaterials)m.visible=on?diagOriginalGlow.get(m):false;diagState.glow=on;break;case'shadows':renderer.shadowMap.enabled=on;renderer.shadowMap.needsUpdate=true;diagState.shadows=on;break;case'backgroundAnimations':diagState.backgroundAnimations=on;break;case'adsAnimation':diagState.adsAnimation=on;break;case'rainAnimation':diagState.rainAnimation=on;break;case'postprocess':return {supported:false,reason:'No post-processing pipeline is present in this build.'};default:return {supported:false,reason:'Unknown feature'};}return {supported:true,feature:name,enabled:on}}
-function diagSnapshot(){const all=diagGroupStats(scene);return {version:'BETA.7.3.1-DIAGNOSTIC',camera:{fov:camera.fov,near:camera.near,far:camera.far,pixelRatio:renderer.getPixelRatio(),canvasWidth:renderer.domElement.width,canvasHeight:renderer.domElement.height,dpr:devicePixelRatio,position:camera.position.toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray()},player:{routeProgress,speed,phase:racePhase},renderer:{drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length||null,shadowMap:renderer.shadowMap.enabled,gpuTimerSupported:!!diagGpuExt,isWebGL2:renderer.capabilities.isWebGL2,maxTextureSize:renderer.capabilities.maxTextureSize,maxAnisotropy:renderer.capabilities.getMaxAnisotropy()},groups:{scene:all,buildings:diagGroupStats(cityRoot),streetsAndAds:diagGroupStats(cityStreetRoot),environment:diagGroupStats(environmentFX),vehicle:diagGroupStats(car),rain:diagGroupStats(rain),ads:cityAds.length,adsAnimated:cityAdAnimatedCount,adsPaused:cityAdPausedCount,holograms:envCreatures.length,creatureAnimation:{full:envCreatureFullCount,reduced:envCreatureReducedCount,paused:envCreaturePausedCount},environmentAnimators:envAnimators.length,drones:envDrones.length,cityAnimated:cityAnimated.length,vehiclePlasmaUnits:plasmaUnits.length,vehiclePlasmaParticles:plasmaUnits.reduce((n,u)=>n+u.particleSeed.length,0)},features:{...diagState},city:window.NEON_CITY_STATS,cityRoads:{...window.NEON_CITY_ROAD_STATS,visibility:cityRoadVisibilityStats(camera)},adsInfo:window.NEON_CITY_AD_STATS}}
+function diagSnapshot(){const all=diagGroupStats(scene);return {version:'BETA.7.3.2-DIAGNOSTIC',camera:{fov:camera.fov,near:camera.near,far:camera.far,pixelRatio:renderer.getPixelRatio(),canvasWidth:renderer.domElement.width,canvasHeight:renderer.domElement.height,dpr:devicePixelRatio,position:camera.position.toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray(),follow:cameraDiagnostics()},player:{routeProgress,speed,phase:racePhase},renderer:{drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length||null,shadowMap:renderer.shadowMap.enabled,gpuTimerSupported:!!diagGpuExt,isWebGL2:renderer.capabilities.isWebGL2,maxTextureSize:renderer.capabilities.maxTextureSize,maxAnisotropy:renderer.capabilities.getMaxAnisotropy()},groups:{scene:all,buildings:diagGroupStats(cityRoot),streetsAndAds:diagGroupStats(cityStreetRoot),environment:diagGroupStats(environmentFX),vehicle:diagGroupStats(car),rain:diagGroupStats(rain),ads:cityAds.length,adsAnimated:cityAdAnimatedCount,adsPaused:cityAdPausedCount,holograms:envCreatures.length,creatureAnimation:{full:envCreatureFullCount,reduced:envCreatureReducedCount,paused:envCreaturePausedCount},environmentAnimators:envAnimators.length,drones:envDrones.length,cityAnimated:cityAnimated.length,vehiclePlasmaUnits:plasmaUnits.length,vehiclePlasmaParticles:plasmaUnits.reduce((n,u)=>n+u.particleSeed.length,0)},features:{...diagState},city:window.NEON_CITY_STATS,cityRoads:{...window.NEON_CITY_ROAD_STATS,visibility:cityRoadVisibilityStats(camera)},adsInfo:window.NEON_CITY_AD_STATS}}
 async function diagCaptureRun(label='sample',durationMs=10000){if(diagCapture)throw new Error('A capture is already running');const c={label,frames:[],gpuMs:[],memory:null};diagCapture=c;await new Promise(resolve=>setTimeout(resolve,Math.max(1000,durationMs)));diagCapture=null;return {summary:diagSummary(label,c),snapshot:diagSnapshot()}}
-window.NEON_DIAG={snapshot:diagSnapshot,capture:diagCaptureRun,setFeature:diagSetFeature,resetFeatures:()=>{for(const k of Object.keys(diagState))diagSetFeature(k,true);renderer.shadowMap.enabled=true},features:()=>({...diagState}),gpuTimerSupported:!!diagGpuExt};
+window.NEON_DIAG={snapshot:diagSnapshot,capture:diagCaptureRun,setFeature:diagSetFeature,resetFeatures:()=>{for(const k of Object.keys(diagState))diagSetFeature(k,true);renderer.shadowMap.enabled=true},features:()=>({...diagState}),gpuTimerSupported:!!diagGpuExt};window.NEON_CAMERA_DIAG={snapshot:cameraDiagnostics};
 reset();animate();
 window.__NEON_BOOT_READY__=true;
 }catch(error){
