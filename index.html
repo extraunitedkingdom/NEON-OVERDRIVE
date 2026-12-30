@@ -1039,10 +1039,10 @@ function chooseCPULane(r){
    else if(gap>0&&gap<105&&sideGap<20){cost+=Math.max(0,20-sideGap)*(.65+r.aggression*.9);if(sideGap<13&&x*otherLane<=0)cost-=r.overtakeSkill*8}
    else if(gap<0&&gap>-30&&sideGap<13)cost+=22;
   }
-  if(r.ringTargetId)cost+=Math.abs(x-r.ringTargetX)*.9;
+  if(r.ringTargetId)cost+=Math.abs(x-r.ringTargetX)*1.35;
   if(cost<bestCost){bestCost=cost;best=x}
  }
- return r.ringTargetId?T.MathUtils.clamp(r.ringTargetX,-46,46):best;
+ return best;
 }
 function updateCPUItemAI(r,dt){
  r.itemDecision-=dt;if(r.itemDecision>0)return;r.itemDecision=r.decisionInterval;
