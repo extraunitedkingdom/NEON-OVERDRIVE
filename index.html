@@ -1149,9 +1149,11 @@ const itemRingGeometry=new T.TorusGeometry(itemRingMajor,itemRingTube,14,72);
 const itemDoubleGeometry=new T.TorusGeometry(itemRingMajor,itemRingTube,14,72);
 const itemRingAccentGeometry=new T.TorusGeometry(itemRingMajor*.82,.22,8,64),itemRingOuterGeometry=new T.TorusGeometry(itemRingOuterRadius+1.05,.16,6,72),itemRingArcGeometry=new T.TorusGeometry(itemRingMajor*1.12,.12,6,48,Math.PI*1.28);
 const itemRingParticleGeometry=new T.BufferGeometry();{const p=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=itemRingOuterRadius+2.2+(i%3)*.8;p.push(Math.cos(a)*r,Math.sin(a)*r,((i%5)-2)*.55)}itemRingParticleGeometry.setAttribute('position',new T.Float32BufferAttribute(p,3))}const itemRingParticleMat=new T.PointsMaterial({color:0x9bfbff,size:.72,transparent:true,opacity:.82,blending:T.AdditiveBlending,depthWrite:false});
-const itemRingTargetInterval=18*72; // リング間隔を少し広げ、約12秒間隔を基準に全コースへ均等配置。
-const itemRingSegments=Math.max(2,Math.round(routeTotal/itemRingTargetInterval));
-const itemRingDistances=Array.from({length:itemRingSegments-1},(_,i)=>routeTotal*(i+1)/itemRingSegments);
+const itemRingBaseSegments=Math.max(2,Math.round(routeTotal/(12*72)));
+const itemRingBaseInterval=routeTotal/itemRingBaseSegments; // 変更前に実際に使われていたコース進行距離間隔。
+const itemRingTargetInterval=itemRingBaseInterval*1.5; // 変更前の実間隔に対して正確に1.5倍。
+const itemRingSegments=Math.max(0,Math.ceil(routeTotal/itemRingTargetInterval)-1);
+const itemRingDistances=Array.from({length:itemRingSegments},(_,i)=>itemRingTargetInterval*(i+1));
 const itemRingPhysicalPerZone=5;
 const itemRingNormalOffsets=[{x:0,y:22},{x:-30,y:0},{x:0,y:-18}];
 const itemRingBaseHeight=25;
