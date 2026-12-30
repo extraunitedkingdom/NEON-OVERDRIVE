@@ -1053,7 +1053,8 @@ function updateCPUItemAI(r,dt){
  let chosen=-1;
  for(let i=0;i<r.inventory.length;i++){
   const type=r.inventory[i].type;let use=false;
-  if(type==='BOOST'||type==='TRIPLE_BOOST')use=curve<.29&&r.speed>r.maxSpeed*.55&&(r.speed<r.maxSpeed*.96||!!ahead&&ahead.routeProgress-r.routeProgress<45);
+  if(type==='BOOST')use=curve<.29&&r.speed>r.maxSpeed*.55&&r.boostItemTimer<=.2&&r.rocketTimer<=0;
+  else if(type==='TRIPLE_BOOST')use=curve<.29&&r.speed>r.maxSpeed*.55&&r.boostItemTimer<=.2;
   else if(type==='HOMING_MISSILE')use=!!ahead&&ahead.routeProgress-r.routeProgress<520;
   else if(type==='BLUE_MISSILE')use=!!leader;
   else if(type==='SHIELD')use=incoming||warning||near.some(p=>p.routeProgress>r.routeProgress&&p.routeProgress-r.routeProgress<65);
