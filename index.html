@@ -1139,7 +1139,7 @@ function updateCPURacers(dt){
   const targetPosition=frame.center.clone().addScaledVector(frame.right,r.lane).addScaledVector(frame.up,7+r.flightOffset+r.jumpOffset);
   if(r.routeProgress<0)targetPosition.addScaledVector(frame.forward,r.routeProgress);
   r.position.copy(targetPosition);
-  r.car.quaternion.slerp(buildVehicleRoadQuaternion(frame,0),1-Math.exp(-dt*16));if(r.rocketTimer<=0&&r.hitReactionDuration>0)r.car.quaternion.multiply(new T.Quaternion().setFromEuler(new T.Euler(r.hitPitch||0,r.hitYaw||0,r.hitRoll||0,'XYZ')));
+  const cpuSteerYaw=T.MathUtils.clamp(-r.lateralVelocity*.0055,-.1,.1);r.car.quaternion.slerp(buildVehicleRoadQuaternion(frame,cpuSteerYaw),1-Math.exp(-dt*16));if(r.rocketTimer<=0&&r.hitReactionDuration>0)r.car.quaternion.multiply(new T.Quaternion().setFromEuler(new T.Euler(r.hitPitch||0,r.hitYaw||0,r.hitRoll||0,'XYZ')));
   if(stageLightningState.activeUntil>now&&Math.abs(r.routeProgress-stageLightningState.distance)<22){
    const sf=roadFrameAt(stageLightningState.distance),strike=sf.center.clone().addScaledVector(sf.right,stageLightningState.lane).addScaledVector(sf.up,7);
    if(r.position.distanceToSquared(strike)<14*14&&now>(r.lastLightningHit||0)){applyItemHit(r,'slow',localRacer);r.lastLightningHit=now+1.2}
@@ -1484,7 +1484,7 @@ function useRacerItem(racer){
  else if(type==='GRAVITY_TRAP'){
   const f=itemTestMode.active?null:roadFrameAt(racer.routeProgress-40);const pos=itemTestMode.active?racer.position.clone().add(new T.Vector3(0,-2,45)):f.center.clone().addScaledVector(f.up,7);if(gravityTraps.length>=32){const oldest=gravityTraps.shift(),oldFx=gravityTrapEffect(oldest.mesh);if(oldFx){oldFx.group.visible=false;oldFx.busy=false}}gravityTraps.push({ownerId:racer.id,position:pos,routeProgress:itemTestMode.active?racer.routeProgress:Math.max(0,racer.routeProgress-40),life:18,mesh:createGravityTrapMesh(pos)});itemToast('GRAVITY TRAP DEPLOYED')
  }else if(type==='SONIC_BURST'){for(const p of opponents)if(p.position.distanceTo(racer.position)<240)applyItemHit(p,'push',racer);itemToast('SONIC BURST')}
- else if(type==='NUKE'){startNukeApocalypse(racer);for(const p of opponents){if((p.invincibleTimer||0)<=0)spawnNukeMeteorImpact(p)}itemToast('NUCLEAR APOCALYPSE')}
+ else if(type==='NUKE'){startNukeApocalypse(racer);for(const p of opponents){if((p.invincibleTimer||0)<=0&&(p.rocketTimer||0)<=0)spawnNukeMeteorImpact(p)}itemToast('NUCLEAR APOCALYPSE')}
  else if(type==='INVINCIBILITY'){racer.invincibleTimer=Math.max(racer.invincibleTimer,12);itemToast('INVINCIBILITY ACTIVE')}
  if(consumed)racer.inventory.shift();updateItemHud();return true;
 }
